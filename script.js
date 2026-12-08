@@ -8,6 +8,16 @@
   let current = 0;
 
   slides.forEach((slide, index) => {
+    for (let spiderIndex = 0; spiderIndex < 8; spiderIndex++) {
+      const spider = document.createElement("span");
+      spider.className = "slide-spider";
+      spider.setAttribute("aria-hidden", "true");
+      spider.textContent = "🕷️";
+      spider.style.setProperty("--spider-delay", `${-spiderIndex * 4}s`);
+      spider.style.setProperty("--spider-lane", `${42 + (spiderIndex % 3) * 12}px`);
+      slide.append(spider);
+    }
+
     const dot = document.createElement("button");
     dot.className = "slide-dot";
     dot.type = "button";
