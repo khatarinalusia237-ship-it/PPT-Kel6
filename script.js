@@ -5,9 +5,20 @@
   const next = document.getElementById("next-slide");
   const currentNumber = document.getElementById("current-number");
   const progress = document.getElementById("progress-fill");
+  const humanTemplate = document.getElementById("human-avatar-template");
+  const monsterTypes = ["🐲", "🐺", "🦖", "🦇", "🐉", "🦈", "🦂", "🐙", "🦍", "🐊"];
   let current = 0;
 
   slides.forEach((slide, index) => {
+    const human = humanTemplate.content.firstElementChild.cloneNode(true);
+    slide.append(human);
+
+    const beast = document.createElement("span");
+    beast.className = "slide-beast";
+    beast.setAttribute("aria-hidden", "true");
+    beast.textContent = monsterTypes[index % monsterTypes.length];
+    slide.append(beast);
+
     for (let spiderIndex = 0; spiderIndex < 8; spiderIndex++) {
       const spider = document.createElement("span");
       spider.className = "slide-spider";
