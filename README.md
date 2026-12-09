@@ -2,6 +2,10 @@
 
 Proyek presentasi Kelompok 6 untuk mata kuliah Sistem Terdistribusi.
 
+## Presentasi Online
+
+Buka presentasi interaktif secara gratis di [GitHub Pages](https://khatarinalusia237-ship-it.github.io/PPT-Kel6/).
+
 ## Struktur Proyek
 
 ```text
