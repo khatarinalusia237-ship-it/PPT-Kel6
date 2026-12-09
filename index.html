@@ -1,122 +1,128 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#08122d">
-  <title>API Security, OAuth 2.0, dan JWT — Kelompok 6</title>
-  <link rel="stylesheet" href="styles.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>API Security, OAuth 2.0, dan JWT — Presentasi Interaktif Kelompok 6</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/presentation.css" />
+  <link rel="stylesheet" href="css/animation.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
 </head>
 <body>
-  <main class="deck" aria-label="Presentasi API Security, OAuth 2.0, dan JWT">
-    <div class="ambient ambient-red" aria-hidden="true"></div>
-    <div class="ambient ambient-blue" aria-hidden="true"></div>
+  <div id="app" data-theme="api">
+    <!-- Progress Bar -->
+    <div class="progress-track">
+      <div id="progress-fill" class="progress-fill"></div>
+    </div>
 
-    <header class="topbar">
-      <a class="brand" href="#slide-1" aria-label="Kembali ke halaman pertama">
-        <span class="brand-mark">✦</span>
-        <span>KELOMPOK <b>6</b></span>
-      </a>
-      <div class="course-tag">SISTEM TERDISTRIBUSI <span>/</span> API SECURITY</div>
-      <div class="top-count"><span id="current-number">01</span><span class="count-divider">/</span><span id="total-number">10</span></div>
+    <!-- Top Bar -->
+    <header class="top-bar">
+      <div class="top-bar-left">
+        <span class="brand-dot"></span>
+        <strong>API Security • OAuth 2.0 • JWT</strong>
+        <span id="section-pill" class="section-pill">PEMBUKAAN</span>
+      </div>
+      <div class="top-bar-right">
+        <button id="btn-lab" class="icon-btn" title="Buka Menu LAB / DEMO">LAB / DEMO</button>
+        <button id="btn-kuis" class="icon-btn" title="Langsung ke Kuis Interaktif">KUIS</button>
+        <button id="btn-toc" class="icon-btn" title="Daftar Isi 33 Slide">Daftar Isi</button>
+        <button id="btn-notes" class="icon-btn" title="Speaker Notes (Tekan N)">Notes (N)</button>
+        <button id="btn-present-mode" class="icon-btn" title="Mode Presentasi">Present Mode</button>
+        <button id="btn-fullscreen" class="icon-btn" title="Fullscreen (Tekan F)">Fullscreen (F)</button>
+      </div>
     </header>
 
-    <div class="progress-track" aria-hidden="true"><div class="progress-fill" id="progress-fill"></div></div>
+    <!-- Main Slide Stage -->
+    <main class="stage-wrapper">
+      <section id="slide-canvas" class="slide-canvas"></section>
+    </main>
 
-    <section class="slide cover-slide active" id="slide-1" aria-labelledby="title-1">
-      <div class="cover-glow" aria-hidden="true"></div>
-      <img class="cover-photo" src="background/background1.jpg" alt="" aria-hidden="true">
-      <div class="cover-shade" aria-hidden="true"></div>
-      <div class="cover-copy">
-        <p class="eyebrow"><span class="eyebrow-line"></span> MATA KULIAH SISTEM TERDISTRIBUSI</p>
-        <h1 id="title-1"><span>API</span> <span class="title-accent">Security</span></h1>
-        <p class="hero-subtitle">OAuth 2.0 <span>·</span> JWT</p>
-        <p class="team-heading">KELOMPOK 6 <i></i> ANGGOTA &amp; DOSEN PENGAMPU</p>
-        <ol class="team-list">
-          <li><span>01</span><b>Khatarina Lusia Ose</b><small>24102033</small></li>
-          <li><span>02</span><b>Arya Anugrah Saputra</b><small>24102027</small></li>
-          <li><span>03</span><b>Salma Nurul Aliyah</b><small>24102036</small></li>
-          <li><span>04</span><b>Dewi Nafiatul Khusnaini</b><small>24102031</small></li>
-          <li><span>05</span><b>Anggun Tri Pratiwi</b><small>24102026</small></li>
-          <li><span>06</span><b>Veronica Ananda</b><small>24102021</small></li>
-          <li><span>07</span><b>Devita Dwi Putri</b><small>24102024</small></li>
-        </ol>
-        <p class="lecturer"><span>DOSEN PENGAMPU</span><b>Ahsanun Naseh Khudori, S.Kom., M.Kom.</b></p>
-        <a class="start-link" href="#slide-2" data-go="1">Mulai presentasi <span aria-hidden="true">→</span></a>
+    <!-- Bottom Minimal Navigation -->
+    <nav class="bottom-nav" aria-label="Navigasi Slide">
+      <button id="btn-home" class="nav-btn" title="Slide 1 (Home)">⌂</button>
+      <button id="btn-prev" class="nav-btn" title="Slide Sebelumnya (←)">←</button>
+      <span id="slide-counter" class="slide-counter">1 / 33</span>
+      <button id="btn-next" class="nav-btn" title="Slide Berikutnya (→)">→</button>
+    </nav>
+
+    <!-- Speaker Notes Drawer -->
+    <aside id="notes-drawer" class="notes-drawer" aria-label="Speaker Notes">
+      <div class="notes-header">
+        <div>
+          <strong id="notes-slide-title">Slide 1</strong>
+          <span id="notes-duration" class="badge" style="margin-left:8px;">Est. 1 menit</span>
+        </div>
+        <button id="btn-notes-close" class="icon-btn">Tutup</button>
       </div>
-      <div class="cover-caption" aria-hidden="true"><span>API SECURITY</span><i></i><span>OAUTH 2.0</span><i></i><span>JWT</span></div>
-    </section>
+      <div id="notes-content" class="notes-body"></div>
+    </aside>
 
-    <section class="slide image-slide" id="slide-2" aria-label="Halaman 2" hidden>
-      <img class="slide-photo" src="background/background2.jpeg" alt="" aria-hidden="true">
-      <div class="slide-shade" aria-hidden="true"></div>
-      <div class="slide-label" aria-hidden="true"><span>API SECURITY</span><b>02</b></div>
-    </section>
-    <section class="slide image-slide" id="slide-3" aria-label="Halaman 3" hidden>
-      <img class="slide-photo" src="background/background3.jpeg" alt="" aria-hidden="true">
-      <div class="slide-shade" aria-hidden="true"></div>
-      <div class="slide-label" aria-hidden="true"><span>API SECURITY</span><b>03</b></div>
-    </section>
-    <section class="slide image-slide" id="slide-4" aria-label="Halaman 4" hidden>
-      <img class="slide-photo" src="background/background4.jpeg" alt="" aria-hidden="true">
-      <div class="slide-shade" aria-hidden="true"></div>
-      <div class="slide-label" aria-hidden="true"><span>API SECURITY</span><b>04</b></div>
-    </section>
-    <section class="slide image-slide" id="slide-5" aria-label="Halaman 5" hidden>
-      <img class="slide-photo" src="background/background5.jpeg" alt="" aria-hidden="true">
-      <div class="slide-shade" aria-hidden="true"></div>
-      <div class="slide-label" aria-hidden="true"><span>API SECURITY</span><b>05</b></div>
-    </section>
-    <section class="slide image-slide" id="slide-6" aria-label="Halaman 6" hidden>
-      <img class="slide-photo" src="background/background6.jpeg" alt="" aria-hidden="true">
-      <div class="slide-shade" aria-hidden="true"></div>
-      <div class="slide-label" aria-hidden="true"><span>API SECURITY</span><b>06</b></div>
-    </section>
-    <section class="slide image-slide" id="slide-7" aria-label="Halaman 7" hidden>
-      <img class="slide-photo" src="background/background7.jpeg" alt="" aria-hidden="true">
-      <div class="slide-shade" aria-hidden="true"></div>
-      <div class="slide-label" aria-hidden="true"><span>API SECURITY</span><b>07</b></div>
-    </section>
-    <section class="slide image-slide" id="slide-8" aria-label="Halaman 8" hidden>
-      <img class="slide-photo" src="background/background8.jpeg" alt="" aria-hidden="true">
-      <div class="slide-shade" aria-hidden="true"></div>
-      <div class="slide-label" aria-hidden="true"><span>API SECURITY</span><b>08</b></div>
-    </section>
-    <section class="slide image-slide" id="slide-9" aria-label="Halaman 9" hidden>
-      <img class="slide-photo" src="background/background9.jpeg" alt="" aria-hidden="true">
-      <div class="slide-shade" aria-hidden="true"></div>
-      <div class="slide-label" aria-hidden="true"><span>API SECURITY</span><b>09</b></div>
-    </section>
-    <section class="slide image-slide" id="slide-10" aria-label="Halaman 10" hidden>
-      <img class="slide-photo" src="background/background10.jpeg" alt="" aria-hidden="true">
-      <div class="slide-shade" aria-hidden="true"></div>
-      <div class="slide-label" aria-hidden="true"><span>API SECURITY</span><b>10</b></div>
-    </section>
-
-    <template id="human-avatar-template">
-      <svg class="slide-human" viewBox="0 0 100 132" aria-hidden="true" focusable="false">
-        <path d="M31 47c-10-4-17 0-21 9L3 74c-2 6 1 11 6 12 4 1 7-2 9-6l10-14 3 21 9-3-1-26-8-11zm38 0c10-4 17 0 21 9l7 18c2 6-1 11-6 12-4 1-7-2-9-6L70 66l-3 21-9-3 1-26 8-11z" fill="#43bd59" stroke="#153a28" stroke-width="3" stroke-linejoin="round"/>
-        <path d="M36 81h29l3 22 7 17c2 4 0 7-4 7H62c-3 0-5-2-5-5l-6-20-5 20c-1 3-3 5-6 5H29c-4 0-6-3-4-7l8-17 3-22z" fill="#274332" stroke="#153a28" stroke-width="3" stroke-linejoin="round"/>
-        <path d="M35 43c4-5 9-7 15-7s12 2 16 7l7 28-8 15H35l-8-15 8-28z" fill="#54d36a" stroke="#153a28" stroke-width="3" stroke-linejoin="round"/>
-        <path d="M37 70c5-5 9-7 13-7s9 2 14 7M50 46v17m-11 0-5 12m27-12 5 12" fill="none" stroke="#238841" stroke-width="3" stroke-linecap="round"/>
-        <path d="M31 24C30 10 39 4 50 4s20 6 19 20l-2 12c-2 9-9 14-17 14s-15-5-17-14l-2-12z" fill="#63dc72" stroke="#153a28" stroke-width="3"/>
-        <path d="M31 15 26 9l2 15m41-9 5-6-2 15" fill="#43bd59" stroke="#153a28" stroke-width="3" stroke-linejoin="round"/>
-        <path d="m35 25 11 3m19-3-11 3" fill="none" stroke="#153a28" stroke-width="4" stroke-linecap="round"/>
-        <path d="M37 31c4-3 8-3 11 0-3 4-7 5-11 2zm26 0c-4-3-8-3-11 0 3 4 7 5 11 2z" fill="#ecf4c8" stroke="#153a28" stroke-width="1.5"/>
-        <path d="M48 33h4l-2 6zm-8 9c6-3 14-3 20 0l-4 5H44z" fill="#173322"/>
-        <path d="m45 43 2 3m8-3-2 3" stroke="#f2f0cf" stroke-width="2" stroke-linecap="round"/>
-      </svg>
-    </template>
-
-    <footer class="controls">
-      <span class="keyboard-hint"><kbd>←</kbd><kbd>→</kbd> navigasi <span class="hint-separator">·</span> <kbd>F</kbd> layar penuh</span>
-      <nav class="slide-dots" id="slide-dots" aria-label="Pilih halaman"></nav>
-      <div class="nav-buttons">
-        <button id="prev-slide" type="button" aria-label="Halaman sebelumnya" disabled>←</button>
-        <button id="next-slide" type="button" aria-label="Halaman selanjutnya">→</button>
+    <!-- Table of Contents Modal -->
+    <div id="toc-modal" class="toc-modal" role="dialog" aria-modal="true" aria-label="Daftar Isi">
+      <div class="toc-panel">
+        <div class="toc-header">
+          <div>
+            <h3 style="font-size:1.15rem;">Daftar Isi — 33 Slide</h3>
+            <span class="text-soft" style="font-size:0.82rem;">Klik slide mana saja untuk langsung melompat</span>
+          </div>
+          <button id="btn-toc-close" class="icon-btn">Tutup (Esc)</button>
+        </div>
+        <div id="toc-grid" class="toc-grid"></div>
       </div>
-    </footer>
-  </main>
-  <script src="script.js"></script>
+    </div>
+  </div>
+
+  <!-- LAB / DEMO Modal -->
+  <div id="lab-modal" class="toc-modal" role="dialog" aria-modal="true" aria-label="LAB / DEMO">
+    <div class="toc-panel" style="max-width:720px;">
+      <div class="toc-header">
+        <div>
+          <h3 style="font-size:1.15rem;">LAB / DEMO Interaktif</h3>
+          <span class="text-soft" style="font-size:0.82rem;">Pilih simulasi yang ingin dicoba langsung</span>
+        </div>
+        <button id="btn-lab-close" class="icon-btn">Tutup</button>
+      </div>
+      <div class="toc-grid" style="grid-template-columns:1fr 1fr;">
+        <button class="toc-item lab-jump" data-slide="3"><div class="toc-item-num">DEMO 1 • SLIDE 4</div><div class="toc-item-title">Cara Kerja API (GET/POST/PUT/DELETE)</div></button>
+        <button class="toc-item lab-jump" data-slide="5"><div class="toc-item-num">DEMO 2 • SLIDE 6</div><div class="toc-item-title">Authentication vs Authorization</div></button>
+        <button class="toc-item lab-jump" data-slide="6"><div class="toc-item-num">DEMO 3 • SLIDE 7</div><div class="toc-item-title">OWASP API Top 10 Interaktif</div></button>
+        <button class="toc-item lab-jump" data-slide="9"><div class="toc-item-num">DEMO 4 • SLIDE 10</div><div class="toc-item-title">Live BOLA: Budi (101) vs Sari (102)</div></button>
+        <button class="toc-item lab-jump" data-slide="13"><div class="toc-item-num">DEMO 5 • SLIDE 14</div><div class="toc-item-title">Scope Permission Simulator</div></button>
+        <button class="toc-item lab-jump" data-slide="14"><div class="toc-item-num">DEMO 6 • SLIDE 15</div><div class="toc-item-title">OAuth 2.0 + PKCE Step-by-Step</div></button>
+        <button class="toc-item lab-jump" data-slide="16"><div class="toc-item-num">DEMO 7 • SLIDE 17</div><div class="toc-item-title">OAuth 2.0 Flow Simulator</div></button>
+        <button class="toc-item lab-jump" data-slide="17"><div class="toc-item-num">DEMO 8 • SLIDE 18</div><div class="toc-item-title">Token Expiry, Refresh &amp; Revoke</div></button>
+        <button class="toc-item lab-jump" data-slide="20"><div class="toc-item-num">DEMO 9 • SLIDE 21</div><div class="toc-item-title">JWT Decoder (Bukan Enkripsi)</div></button>
+        <button class="toc-item lab-jump" data-slide="21"><div class="toc-item-num">DEMO 10 • SLIDE 22</div><div class="toc-item-title">JWT Playground &amp; Tampering (HS256)</div></button>
+        <button class="toc-item lab-jump" data-slide="22"><div class="toc-item-num">DEMO 11 • SLIDE 23</div><div class="toc-item-title">JWT Validation Checklist</div></button>
+        <button class="toc-item lab-jump" data-slide="27"><div class="toc-item-num">DEMO 12 • SLIDE 28</div><div class="toc-item-title">Event-Driven Architecture</div></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quiz Results Modal -->
+  <div id="quiz-results-modal" class="toc-modal" role="dialog" aria-modal="true" aria-label="Hasil Kuis">
+    <div class="toc-panel" style="max-width:560px; padding:24px;">
+      <div id="quiz-results-body"></div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/navigation.js"></script>
+  <script src="js/speaker-notes.js"></script>
+  <script src="js/api-demo.js"></script>
+  <script src="js/auth-demo.js"></script>
+  <script src="js/bola-demo.js"></script>
+  <script src="js/oauth-demo.js"></script>
+  <script src="js/scope-demo.js"></script>
+  <script src="js/token-demo.js"></script>
+  <script src="js/jwt-playground.js"></script>
+  <script src="js/demos-extra.js"></script>
+  <script src="js/quiz.js"></script>
+  <script src="js/slides.js"></script>
+  <script src="js/script.js"></script>
 </body>
 </html>

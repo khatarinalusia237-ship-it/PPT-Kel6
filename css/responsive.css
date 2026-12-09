@@ -1,0 +1,40 @@
+/* ==========================================================================
+   RESPONSIVE ADJUSTMENTS
+   ========================================================================== */
+
+@media (max-width: 1080px) {
+  .slide-content {
+    padding: 24px 28px;
+  }
+  .split-2, .split-equal {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+  .grid-4 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .grid-3 {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 720px) {
+  .top-bar {
+    padding: 10px 14px;
+  }
+  .stage-wrapper {
+    padding: 6px 10px 64px;
+  }
+  .slide-content {
+    padding: 18px 16px;
+  }
+  .grid-4 {
+    grid-template-columns: 1fr;
+  }
+  .notes-drawer {
+    right: 10px;
+    left: 10px;
+    width: auto;
+  }
+}
+
