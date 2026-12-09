@@ -4,7 +4,7 @@
 
 window.PresentationNav = (function () {
   let currentIndex = 0;
-  let totalSlides = 27;
+  let totalSlides = 34;
   let onSlideChangeCallback = null;
 
   function init(total, onChange) {
@@ -133,4 +133,3 @@ window.PresentationNav = (function () {
 
   return { init, goTo, next, prev, getCurrent: () => currentIndex };
 })();
-

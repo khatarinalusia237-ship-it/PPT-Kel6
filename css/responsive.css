@@ -31,10 +31,12 @@
   .grid-4 {
     grid-template-columns: 1fr;
   }
+  .slide-content.slide-compact .e2e-layout {
+    grid-template-columns: 1fr;
+  }
   .notes-drawer {
     right: 10px;
     left: 10px;
     width: auto;
   }
 }
-

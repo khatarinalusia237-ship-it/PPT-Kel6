@@ -29,9 +29,9 @@
       <div class="top-bar-right">
         <button id="btn-lab" class="icon-btn" title="Buka Menu LAB / DEMO">LAB / DEMO</button>
         <button id="btn-kuis" class="icon-btn" title="Langsung ke Kuis Interaktif">KUIS</button>
-        <button id="btn-toc" class="icon-btn" title="Daftar Isi 33 Slide">Daftar Isi</button>
+        <button id="btn-toc" class="icon-btn" title="Daftar Isi Presentasi">Daftar Isi</button>
         <button id="btn-notes" class="icon-btn" title="Speaker Notes (Tekan N)">Notes (N)</button>
-        <button id="btn-present-mode" class="icon-btn" title="Mode Presentasi">Present Mode</button>
+        <button id="btn-references" class="icon-btn" title="Buka seluruh referensi">Referensi</button>
         <button id="btn-fullscreen" class="icon-btn" title="Fullscreen (Tekan F)">Fullscreen (F)</button>
       </div>
     </header>
@@ -45,7 +45,8 @@
     <nav class="bottom-nav" aria-label="Navigasi Slide">
       <button id="btn-home" class="nav-btn" title="Slide 1 (Home)">⌂</button>
       <button id="btn-prev" class="nav-btn" title="Slide Sebelumnya (←)">←</button>
-      <span id="slide-counter" class="slide-counter">1 / 33</span>
+      <button id="btn-audio" class="nav-btn audio-nav-btn" type="button" aria-pressed="false" title="Aktifkan instrumen orisinal" aria-label="Audio mati">♫</button>
+      <span id="slide-counter" class="slide-counter">1 / 35</span>
       <button id="btn-next" class="nav-btn" title="Slide Berikutnya (→)">→</button>
     </nav>
 
@@ -66,13 +67,27 @@
       <div class="toc-panel">
         <div class="toc-header">
           <div>
-            <h3 style="font-size:1.15rem;">Daftar Isi — 33 Slide</h3>
+            <h3 style="font-size:1.15rem;">Daftar Isi — <span id="toc-slide-count">35</span> Slide</h3>
             <span class="text-soft" style="font-size:0.82rem;">Klik slide mana saja untuk langsung melompat</span>
           </div>
           <button id="btn-toc-close" class="icon-btn">Tutup (Esc)</button>
         </div>
         <div id="toc-grid" class="toc-grid"></div>
       </div>
+    </div>
+  </div>
+
+  <!-- References Modal -->
+  <div id="references-modal" class="toc-modal" role="dialog" aria-modal="true" aria-label="Seluruh Referensi">
+    <div class="toc-panel references-panel">
+      <div class="toc-header">
+        <div>
+          <h3>15 Referensi API Security, OAuth 2.0, dan JWT</h3>
+          <span class="text-soft">Sumber acuan materi presentasi</span>
+        </div>
+        <button id="btn-references-close" class="icon-btn">Tutup</button>
+      </div>
+      <div id="references-list" class="reference-list" aria-label="Daftar 15 referensi"></div>
     </div>
   </div>
 
@@ -90,7 +105,7 @@
         <button class="toc-item lab-jump" data-slide="3"><div class="toc-item-num">DEMO 1 • SLIDE 4</div><div class="toc-item-title">Cara Kerja API (GET/POST/PUT/DELETE)</div></button>
         <button class="toc-item lab-jump" data-slide="5"><div class="toc-item-num">DEMO 2 • SLIDE 6</div><div class="toc-item-title">Authentication vs Authorization</div></button>
         <button class="toc-item lab-jump" data-slide="6"><div class="toc-item-num">DEMO 3 • SLIDE 7</div><div class="toc-item-title">OWASP API Top 10 Interaktif</div></button>
-        <button class="toc-item lab-jump" data-slide="9"><div class="toc-item-num">DEMO 4 • SLIDE 10</div><div class="toc-item-title">Live BOLA: Budi (101) vs Sari (102)</div></button>
+        <button class="toc-item lab-jump" data-slide="9"><div class="toc-item-num">DEMO 4 • SLIDE 10</div><div class="toc-item-title">Live BOLA: Khatarina (101) vs Arya (102)</div></button>
         <button class="toc-item lab-jump" data-slide="13"><div class="toc-item-num">DEMO 5 • SLIDE 14</div><div class="toc-item-title">Scope Permission Simulator</div></button>
         <button class="toc-item lab-jump" data-slide="14"><div class="toc-item-num">DEMO 6 • SLIDE 15</div><div class="toc-item-title">OAuth 2.0 + PKCE Step-by-Step</div></button>
         <button class="toc-item lab-jump" data-slide="16"><div class="toc-item-num">DEMO 7 • SLIDE 17</div><div class="toc-item-title">OAuth 2.0 Flow Simulator</div></button>
@@ -99,6 +114,7 @@
         <button class="toc-item lab-jump" data-slide="21"><div class="toc-item-num">DEMO 10 • SLIDE 22</div><div class="toc-item-title">JWT Playground &amp; Tampering (HS256)</div></button>
         <button class="toc-item lab-jump" data-slide="22"><div class="toc-item-num">DEMO 11 • SLIDE 23</div><div class="toc-item-title">JWT Validation Checklist</div></button>
         <button class="toc-item lab-jump" data-slide="27"><div class="toc-item-num">DEMO 12 • SLIDE 28</div><div class="toc-item-title">Event-Driven Architecture</div></button>
+        <button class="toc-item lab-jump" data-slide="33"><div class="toc-item-num">DEMO 13 • SLIDE 34</div><div class="toc-item-title">Simulasi Terpadu: Login hingga Otorisasi Objek</div></button>
       </div>
     </div>
   </div>
@@ -111,6 +127,7 @@
   </div>
 
   <!-- Scripts -->
+  <script src="js/presentation-audio.js"></script>
   <script src="js/navigation.js"></script>
   <script src="js/speaker-notes.js"></script>
   <script src="js/api-demo.js"></script>

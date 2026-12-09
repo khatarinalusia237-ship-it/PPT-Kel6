@@ -1,6 +1,6 @@
 // ==========================================================================
-// 33 SLIDES — LENGKAP & TERSTRUKTUR:
-// PEMBUKAAN (1-3) -> API SECURITY (4-12) -> OAUTH 2.0 (13-19) -> JWT (20-25) -> SINTESIS & KUIS (26-34)
+// 35 SLIDES — LENGKAP & TERSTRUKTUR:
+// PEMBUKAAN (1-3) -> API SECURITY (4-12) -> OAUTH 2.0 (13-19) -> JWT (20-25) -> SINTESIS & KUIS (26-34) -> PENUTUP (35)
 // ==========================================================================
 
 window.SLIDES_DATA = [
@@ -10,34 +10,34 @@ window.SLIDES_DATA = [
     theme: "api",
     title: "API Security, OAuth 2.0 & JWT",
     html: `
-      <div class="split-2" style="align-items:center; flex:1;">
-        <div class="stagger">
-          <span class="badge">MATERI 2 · PERTEMUAN 14 · SISTEM TERDISTRIBUSI</span>
-          <h1 style="font-size:clamp(2.4rem,4vw,3.6rem); font-weight:900; line-height:1.08; margin:14px 0 10px; background:linear-gradient(135deg,#fff,#22d3ee); -webkit-background-clip:text; -webkit-text-fill-color:transparent;">
-            API SECURITY, OAuth 2.0 &amp; JWT
-          </h1>
-          <p class="text-soft" style="font-size:1.02rem; max-width:560px; margin-bottom:18px;">
-            Mengidentifikasi risiko API modern dan menjelaskan alur autentikasi serta otorisasi yang aman untuk aplikasi web/mobile.
-          </p>
-          <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:20px;">
-            <span class="badge">1. API Security</span>
-            <span class="badge" style="color:var(--violet); border-color:var(--violet);">2. OAuth 2.0</span>
-            <span class="badge badge-success">3. JWT</span>
-          </div>
-          <div class="glass-panel" style="padding:14px 18px; font-size:0.86rem; line-height:1.65;">
-            <div><strong>Kelompok 6</strong> &nbsp;|&nbsp; Anggota: <span contenteditable="true" style="border-bottom:1px dashed var(--text-soft); outline:none;">____________________________</span> &nbsp;|&nbsp; Tanggal: <span contenteditable="true" style="border-bottom:1px dashed var(--text-soft); outline:none;">____________</span></div>
-            <div class="text-soft">Program Studi Informatika · ITSK RS dr. Soepraoen Malang · Semester Ganjil 2026</div>
-            <div class="text-soft">Dosen pengampu: <strong>Ahsanun Naseh Khudori, M. Kom</strong></div>
-          </div>
+      <div class="legacy-cover">
+        <div class="legacy-cover-topbar">
+          <div class="legacy-cover-brand"><span class="legacy-brand-mark">✦</span><b>KELOMPOK 6</b></div>
+          <div class="legacy-course">SISTEM TERDISTRIBUSI <span>/</span> API SECURITY</div>
+          <div class="legacy-cover-count"><strong>01</strong><span>/</span><span>35</span></div>
         </div>
-        <div style="display:flex; justify-content:center; align-items:center;">
-          <svg viewBox="0 0 340 300" width="100%" style="max-width:360px;" class="animate-float">
-            <circle cx="170" cy="150" r="115" fill="none" stroke="rgba(34,211,238,0.18)" stroke-width="1.5" stroke-dasharray="6 6"/>
-            <path d="M170 42 L255 78 V148 C255 204 218 248 170 268 C122 248 85 204 85 148 V78 Z" fill="rgba(34,211,238,0.14)" stroke="#22d3ee" stroke-width="2.5"/>
-            <rect x="138" y="128" width="64" height="50" rx="10" fill="#050b18" stroke="#22d3ee" stroke-width="2"/>
-            <circle cx="170" cy="153" r="7" fill="#22d3ee"/>
-            <text x="170" y="212" fill="#94a3b8" font-size="11" text-anchor="middle">Mobile/Web • API • Auth • DB</text>
-          </svg>
+        <div class="legacy-cover-progress"><span></span></div>
+        <div class="legacy-cover-stage">
+          <img class="legacy-cover-photo" src="archive/legacy-presentation/background/background1.jpg" alt="" />
+          <div class="legacy-cover-shade"></div>
+          <div class="legacy-cover-copy">
+            <p class="legacy-eyebrow"><span></span>MATA KULIAH SISTEM TERDISTRIBUSI</p>
+            <h1>API <b>Security</b></h1>
+            <p class="legacy-subtitle">OAuth 2.0 <span>·</span> JWT</p>
+            <p class="legacy-team-heading">KELOMPOK 6 <i></i> ANGGOTA &amp; DOSEN PENGAMPU</p>
+            <ol class="legacy-team-list">
+              <li><span>01</span><b>Khatarina Lusia Ose         (24102033)</b></li>
+              <li><span>02</span><b>Arya Anugrah Saputra        (24102027)</b></li>
+              <li><span>03</span><b>Anggun Tri Pratiwi          (24102026)</b></li>
+              <li><span>04</span><b>Salma Nurul Aliyah          (24102036)</b></li>
+              <li><span>05</span><b>Dewi Nafiatul Khusnaini     (24102031)</b></li>
+              <li><span>06</span><b>Veronica Ananda             (24102021)</b></li>
+              <li><span>07</span><b>Devita Dwi Putri            (24102024)</b></li>
+            </ol>
+            <p class="legacy-lecturer"><span>DOSEN PENGAMPU</span><b>Ahsanun Naseh Khudori, S.Kom., M.Kom.</b></p>
+            <button class="legacy-start" type="button" onclick="window.PresentationNav.goTo(1)">Mulai presentasi <span>→</span></button>
+          </div>
+          <div class="legacy-cover-caption"><span>API SECURITY</span><i></i><span>OAUTH 2.0</span><i></i><span>JWT</span></div>
         </div>
       </div>
     `
@@ -53,8 +53,8 @@ window.SLIDES_DATA = [
         <span class="badge">Apa yang harus bisa kamu jelaskan setelah materi ini</span>
         <h2 class="slide-title">Capaian dan Pokok Bahasan</h2>
       </div>
-      <div class="split-equal" style="flex:1; align-items:stretch;">
-        <div style="display:flex; flex-direction:column; gap:12px; justify-content:space-between;">
+      <div class="split-equal learning-objectives-layout" style="flex:1; align-items:stretch;">
+        <div class="learning-objectives-column" style="display:flex; flex-direction:column; gap:12px; justify-content:space-between;">
           <div class="glass-panel" style="padding:16px; border-left:4px solid var(--cyan); flex:1;">
             <strong class="text-cyan">Capaian pembelajaran</strong>
             <p class="text-soft" style="font-size:0.9rem; margin-top:6px;">Mengidentifikasi risiko API modern dan menjelaskan alur autentikasi serta otorisasi yang aman untuk aplikasi web/mobile.</p>
@@ -68,7 +68,7 @@ window.SLIDES_DATA = [
             <p class="text-soft" style="font-size:0.9rem; margin-top:6px;"><strong>Utama:</strong> OWASP API Security Top 10 – 2023.<br><strong>Pendamping:</strong> Microsoft Entra – Autentikasi dan otorisasi menggunakan OAuth 2.0.</p>
           </div>
         </div>
-        <div style="display:flex; flex-direction:column; gap:12px; justify-content:space-between;">
+        <div class="learning-objectives-column" style="display:flex; flex-direction:column; gap:12px; justify-content:space-between;">
           <div class="glass-panel" style="padding:16px; flex:1;"><strong class="text-cyan">Pokok 1 — AuthN, AuthZ &amp; Token</strong><p class="text-soft" style="font-size:0.88rem; margin-top:4px;">Authentication vs authorization, access token, refresh token, scope, dan expiry.</p></div>
           <div class="glass-panel" style="padding:16px; flex:1;"><strong class="text-coral">Pokok 2 — Risiko BOLA</strong><p class="text-soft" style="font-size:0.88rem; margin-top:4px;">Risiko BOLA (Broken Object Level Authorization) dan validasi akses per objek.</p></div>
           <div class="glass-panel" style="padding:16px; flex:1;"><strong class="text-violet">Pokok 3 — OAuth 2.0 Flow</strong><p class="text-soft" style="font-size:0.88rem; margin-top:4px;">Alur login/token dari mobile/web ke authorization server dan API.</p></div>
@@ -139,7 +139,7 @@ window.SLIDES_DATA = [
         <span><strong>Analogi Restoran:</strong> Pengguna = Pelanggan · Aplikasi = Pemesan · <strong class="text-cyan">API = Pelayan</strong> · Backend = Dapur · Database = Gudang Bahan</span>
         <span class="text-soft">Client mengirim <code>HTTP Request</code> → Server memproses → mengembalikan <code>JSON Response</code></span>
       </div>
-      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+      <div class="api-method-buttons">
         <button id="api-btn-get" class="btn btn-primary">GET /api/menu (Baca)</button>
         <button id="api-btn-post" class="btn btn-success">POST /api/menu (Tambah)</button>
         <button id="api-btn-put" class="btn">PUT /api/menu/1 (Ubah)</button>
@@ -161,10 +161,10 @@ window.SLIDES_DATA = [
     onMount: () => {
       const out = document.getElementById('h4-demo-out');
       document.getElementById('h4-btn-101')?.addEventListener('click', () => {
-        if (out) out.innerHTML = `<span class="badge badge-success">200 OK (Milik Budi)</span><pre class="code-block" style="margin-top:6px;">{"orderId":101,"nama":"Budi","alamat":"Jl. Veteran 12"}</pre>`;
+        if (out) out.innerHTML = `<span class="badge badge-success">200 OK (Milik Khatarina)</span><pre class="code-block" style="margin-top:6px;">{"orderId":101,"nama":"Khatarina","alamat":"Jl. Veteran 12"}</pre>`;
       });
       document.getElementById('h4-btn-102')?.addEventListener('click', () => {
-        if (out) out.innerHTML = `<span class="badge badge-danger">200 OK (Milik SARI! — BOLA!)</span><pre class="code-block" style="margin-top:6px;">{"nama":"Sari","alamat":"Jl. Ijen 7","hp":"0812xxxx"}</pre>`;
+        if (out) out.innerHTML = `<span class="badge badge-danger">200 OK (Milik ARYA! — BOLA!)</span><pre class="code-block" style="margin-top:6px;">{"nama":"Arya","alamat":"Jl. Ijen 7","hp":"0812xxxx"}</pre>`;
       });
     },
     html: `
@@ -174,16 +174,16 @@ window.SLIDES_DATA = [
       </div>
       <div class="split-equal" style="flex:1; min-height:0;">
         <div class="glass-panel" style="padding:14px; display:flex; flex-direction:column; gap:8px;">
-          <div class="demo-label">Demo Klik: Budi Iseng Mengubah URL 101 → 102</div>
+          <div class="demo-label">Demo Klik: Khatarina Mengubah URL 101 → 102</div>
           <div style="display:flex; gap:8px;">
             <button id="h4-btn-101" class="btn btn-primary">GET /api/orders/101</button>
             <button id="h4-btn-102" class="btn btn-danger">GET /api/orders/102</button>
           </div>
-          <div id="h4-demo-out" style="flex:1;"><pre class="code-block">GET /api/orders/101 → 200 OK (pesanan milik Budi)\nGET /api/orders/102 → 200 OK (pesanan milik SARI!)\n{"nama":"Sari","alamat":"Jl. Ijen 7","hp":"0812xxxx"}</pre></div>
+          <div id="h4-demo-out" style="flex:1;"><pre class="code-block">GET /api/orders/101 → 200 OK (pesanan milik Khatarina)\nGET /api/orders/102 → 200 OK (pesanan milik ARYA!)\n{"nama":"Arya","alamat":"Jl. Ijen 7","hp":"0812xxxx"}</pre></div>
         </div>
         <div style="display:flex; flex-direction:column; gap:10px; justify-content:space-between; font-size:0.84rem;">
           <div class="glass-panel" style="padding:12px; border-left:4px solid var(--coral);">
-            <strong class="text-coral">Apa yang terjadi?</strong> Token Budi valid sehingga login berhasil (authentication ok). Tetapi server tidak bertanya: "Apakah pesanan 102 milik Budi?" (authorization per objek hilang). Inilah BOLA, risiko #1 OWASP API Top 10 – 2023.
+            <strong class="text-coral">Apa yang terjadi?</strong> Token Khatarina valid sehingga login berhasil (authentication ok). Tetapi server tidak bertanya: "Apakah pesanan 102 milik Khatarina?" (authorization per objek hilang). Inilah BOLA, risiko #1 OWASP API Top 10 – 2023.
           </div>
           <div class="glass-panel" style="padding:12px;">
             <strong>Gejala:</strong><br>
@@ -225,7 +225,7 @@ window.SLIDES_DATA = [
         <div class="demo-panel">
           <div class="demo-label">Demo: Simulasi Login (AuthN) &amp; Hak Akses (AuthZ)</div>
           <select id="auth-account" class="form-control">
-            <option value="salma">Budi / Salma (Role: user biasa)</option>
+            <option value="salma">Salma (Role: user biasa)</option>
             <option value="admin">Admin (Role: admin)</option>
           </select>
           <div style="display:flex; gap:8px;">
@@ -251,7 +251,7 @@ window.SLIDES_DATA = [
     title: "OWASP API Security Top 10 – 2023",
     onMount: () => {
       const owasp = [
-        { t: "API1 — Otorisasi Level Objek Rusak (BOLA)", d: "Endpoint menerima ID objek; cek otorisasi harus ada di setiap fungsi yang mengakses data lewat ID.", ex: "Contoh: Budi ganti /orders/101 menjadi /orders/102 dan data Sari terbuka. Mitigasi: cek userId dari token di query." },
+        { t: "API1 — Otorisasi Level Objek Rusak (BOLA)", d: "Endpoint menerima ID objek; cek otorisasi harus ada di setiap fungsi yang mengakses data lewat ID.", ex: "Contoh: Khatarina mengganti /orders/101 menjadi /orders/102 dan data Arya terbuka. Mitigasi: cek userId dari token di query." },
         { t: "API2 — Autentikasi Rusak", d: "Mekanisme autentikasi salah implementasi; penyerang mengambil token atau identitas pengguna lain.", ex: "Contoh: Brute force login tanpa rate limit atau JWT tidak diverifikasi. Mitigasi: MFA, rate limit, expiry pendek." },
         { t: "API3 — Otorisasi Tingkat Properti Objek Rusak (BOPLA)", d: "Gabungan data exposure berlebih dan mass assignment: tidak ada validasi otorisasi per properti.", ex: "Contoh: API kirim password_hash atau terima field role:'admin' dari body JSON. Mitigasi: Response DTO & allow-list properti." },
         { t: "API4 — Konsumsi Sumber Daya Tak Terbatas", d: "CPU, memori, bandwidth, biaya SMS/email tanpa batas: risiko DoS dan biaya membengkak.", ex: "Contoh: Spam request OTP atau upload file raksasa. Mitigasi: Rate limiting, kuota, dan batas ukuran payload." },
@@ -327,24 +327,24 @@ window.SLIDES_DATA = [
         <div class="glass-panel" style="padding:14px; border-top:4px solid var(--coral); display:flex; flex-direction:column; justify-content:space-between;">
           <strong class="text-coral" style="font-size:0.95rem;">API rentan (tanpa cek kepemilikan)</strong>
           <div style="display:grid; gap:6px; margin:8px 0;">
-            <div>1. Penyerang (Budi) → API: <code>GET /orders/101 + Bearer(Budi)</code></div>
+            <div>1. Penyerang (Khatarina) → API: <code>GET /orders/101 + Bearer(Khatarina)</code></div>
             <div>2. API → DB: <code>SELECT * WHERE id=101</code></div>
-            <div>3. API → Budi: 200 pesanan Budi</div>
-            <div>4. Budi ganti ID: <code>GET /orders/102</code></div>
+            <div>3. API → Khatarina: 200 pesanan Khatarina</div>
+            <div>4. Khatarina mengganti ID: <code>GET /orders/102</code></div>
             <div>5. Token valid ✔ tapi pemilik tidak dicek</div>
             <div>6. API → DB: <code>SELECT * WHERE id=102</code></div>
-            <div>7. DB → API: baris milik Sari</div>
-            <div class="text-coral"><strong>8. API → Budi: 200 data Sari BOCOR</strong></div>
+            <div>7. DB → API: baris milik Arya</div>
+            <div class="text-coral"><strong>8. API → Khatarina: 200 data Arya BOCOR</strong></div>
           </div>
         </div>
         <div class="glass-panel" style="padding:14px; border-top:4px solid var(--emerald); display:flex; flex-direction:column; justify-content:space-between;">
           <strong class="text-emerald" style="font-size:0.95rem;">API aman (cek per objek di query)</strong>
           <div style="display:grid; gap:6px; margin:8px 0;">
-            <div>1. Budi → API: <code>GET /orders/102 + Bearer(Budi)</code></div>
-            <div>2. Ambil <code>sub=Budi</code> dari token terverifikasi</div>
-            <div>3. API → DB: <code>WHERE id=102 AND user_id=Budi</code></div>
+            <div>1. Khatarina → API: <code>GET /orders/102 + Bearer(Khatarina)</code></div>
+            <div>2. Ambil <code>sub=Khatarina</code> dari token terverifikasi</div>
+            <div>3. API → DB: <code>WHERE id=102 AND user_id=Khatarina</code></div>
             <div>4. DB → API: 0 baris</div>
-            <div class="text-emerald"><strong>5. API → Budi: 404 / 403 tidak ditemukan</strong></div>
+            <div class="text-emerald"><strong>5. API → Khatarina: 404 / 403 tidak ditemukan</strong></div>
             <div>6. Catat log + alert pola enumerasi</div>
           </div>
           <div class="code-block" style="font-size:0.78rem;">Aset: data pesanan · Pelaku: pengguna sah · Celah: tidak ada otorisasi level objek · Dampak: kebocoran data pribadi.</div>
@@ -361,15 +361,15 @@ window.SLIDES_DATA = [
     onMount: () => window.BolaDemo && window.BolaDemo.init(),
     html: `
       <div class="slide-header" style="margin-bottom:8px;">
-        <span class="badge">Simulasi Langsung Budi (101) &amp; Sari (102)</span>
+        <span class="badge">Simulasi Langsung Khatarina (101) &amp; Arya (102)</span>
         <h2 class="slide-title">Uji Coba Serangan BOLA &amp; Mitigasinya</h2>
       </div>
-      <div style="display:grid; grid-template-columns:0.9fr 1.1fr; gap:14px; flex:1; min-height:0;">
+      <div class="bola-demo-layout" style="display:grid; grid-template-columns:0.9fr 1.1fr; gap:14px; flex:1; min-height:0;">
         <div class="demo-panel">
           <div class="demo-label">Konfigurasi Request</div>
           <select id="bola-user" class="form-control">
-            <option value="101">Budi (sub: 101 • Pemilik Order 101)</option>
-            <option value="102">Sari (sub: 102 • Pemilik Order 102)</option>
+            <option value="101">Khatarina (sub: 101 • Pemilik Order 101)</option>
+            <option value="102">Arya (sub: 102 • Pemilik Order 102)</option>
           </select>
           <input id="bola-order-id" type="number" class="form-control" value="102" placeholder="Masukkan Order ID (101 atau 102)" />
           <select id="bola-mode" class="form-control">
@@ -1067,7 +1067,7 @@ code_challenge = BASE64URL( SHA256(code_verifier) )</pre>
         <h2 class="slide-title">Kunci Jawaban Kuis</h2>
       </div>
       <div style="display:grid; gap:8px; font-size:0.8rem; flex:1;">
-        <div class="glass-panel" style="padding:10px 14px;"><strong>Jawaban 1:</strong> AuthN membuktikan identitas (login/token valid); AuthZ menentukan hak (boleh melihat pesanan itu?). Contoh: Budi login (AuthN) tetapi hanya boleh membuka pesanannya (AuthZ).</div>
+        <div class="glass-panel" style="padding:10px 14px;"><strong>Jawaban 1:</strong> AuthN membuktikan identitas (login/token valid); AuthZ menentukan hak (boleh melihat pesanan itu?). Contoh: Khatarina login (AuthN) tetapi hanya boleh membuka pesanannya sendiri (AuthZ).</div>
         <div class="glass-panel" style="padding:10px 14px;"><strong>Jawaban 2:</strong> BOLA (Broken Object Level Authorization). Penyebab: API hanya memeriksa token, tidak memeriksa pemilik objek. Perbaikan: query dengan id DAN user_id dari token (sub), balas 404/403, tambah test dan alert.</div>
         <div class="glass-panel" style="padding:10px 14px;"><strong>Jawaban 3:</strong> PKCE mengikat authorization code ke client yang memulai alur lewat code_challenge/code_verifier. Jika code dicegat, penyerang tidak bisa menukarnya. Penting karena aplikasi mobile tidak bisa menyimpan client secret.</div>
         <div class="glass-panel" style="padding:10px 14px;"><strong>Jawaban 4:</strong> JWT hanya di-encode/ditandatangani, isinya terbaca siapa saja; menjamin keutuhan, bukan kerahasiaan. Simpan hanya sub/role/scope di token, data sensitif di server, atau gunakan JWE bila terpaksa.</div>
@@ -1082,21 +1082,147 @@ code_challenge = BASE64URL( SHA256(code_verifier) )</pre>
     theme: "api",
     title: "Referensi dan Catatan Penggunaan AI",
     html: `
-      <div class="slide-header" style="margin-bottom:8px;">
+      <div class="slide-header">
         <span class="badge">Sumber Resmi &amp; Transparansi</span>
-        <h2 class="slide-title">Referensi dan Catatan Penggunaan AI</h2>
+        <h2 class="slide-title">15 Referensi API Security, OAuth 2.0, dan JWT</h2>
       </div>
-      <div class="glass-panel" style="padding:16px 20px; font-size:0.86rem; flex:1; display:flex; flex-direction:column; justify-content:space-between;">
-        <strong>Daftar referensi:</strong>
-        <div>1. OWASP API Security Top 10 – 2023 (bacaan utama): <code>https://api-security.owasp.org/editions/2023/id/0x11-t10/</code></div>
-        <div>2. Microsoft Entra – Autentikasi dan otorisasi menggunakan OAuth 2.0 (bacaan pendamping): <code>https://learn.microsoft.com/id-id/entra/architecture/auth-oauth2</code></div>
-        <div>3. RFC 6749 – The OAuth 2.0 Authorization Framework: <code>https://www.rfc-editor.org/rfc/rfc6749</code></div>
-        <div>4. RFC 7636 – Proof Key for Code Exchange (PKCE): <code>https://www.rfc-editor.org/rfc/rfc7636</code></div>
-        <div>5. RFC 7519 – JSON Web Token (JWT): <code>https://www.rfc-editor.org/rfc/rfc7519</code></div>
-        <div>6. RFC 8252 – OAuth 2.0 for Native Apps: <code>https://www.rfc-editor.org/rfc/rfc8252</code></div>
+      <div class="reference-list" aria-label="Daftar 15 referensi">
+        <div class="reference-item">1. OWASP Foundation. (2023). <em>OWASP API Security Top 10.</em> <a href="https://owasp.org/API-Security/editions/2023/en/0x00-header/" target="_blank" rel="noopener noreferrer">Buka sumber</a></div>
+        <div class="reference-item">2. OWASP Foundation. <em>REST Security Cheat Sheet.</em> <a href="https://cheatsheetseries.owasp.org/cheatsheets/REST_Security_Cheat_Sheet.html" target="_blank" rel="noopener noreferrer">Buka sumber</a></div>
+        <div class="reference-item">3. Hardt, D. (2012). <em>The OAuth 2.0 Authorization Framework.</em> RFC 6749. <a href="https://www.rfc-editor.org/rfc/rfc6749" target="_blank" rel="noopener noreferrer">Buka RFC</a></div>
+        <div class="reference-item">4. Lodderstedt, T., et al. (2025). <em>Best Current Practice for OAuth 2.0 Security.</em> RFC 9700. <a href="https://www.rfc-editor.org/rfc/rfc9700" target="_blank" rel="noopener noreferrer">Buka RFC</a></div>
+        <div class="reference-item">5. Sakimura, N., et al. (2015). <em>Proof Key for Code Exchange by OAuth Public Clients.</em> RFC 7636. <a href="https://www.rfc-editor.org/rfc/rfc7636" target="_blank" rel="noopener noreferrer">Buka RFC</a></div>
+        <div class="reference-item">6. Denniss, W. &amp; Bradley, J. (2017). <em>OAuth 2.0 for Native Apps.</em> RFC 8252. <a href="https://www.rfc-editor.org/rfc/rfc8252" target="_blank" rel="noopener noreferrer">Buka RFC</a></div>
+        <div class="reference-item">7. Jones, M., Bradley, J. &amp; Sakimura, N. (2015). <em>JSON Web Token (JWT).</em> RFC 7519. <a href="https://www.rfc-editor.org/rfc/rfc7519" target="_blank" rel="noopener noreferrer">Buka RFC</a></div>
+        <div class="reference-item">8. Jones, M., Bradley, J. &amp; Sakimura, N. (2015). <em>JSON Web Signature (JWS).</em> RFC 7515. <a href="https://www.rfc-editor.org/rfc/rfc7515" target="_blank" rel="noopener noreferrer">Buka RFC</a></div>
+        <div class="reference-item">9. Bertocci, V. (2021). <em>JSON Web Token (JWT) Profile for OAuth 2.0 Access Tokens.</em> RFC 9068. <a href="https://www.rfc-editor.org/rfc/rfc9068" target="_blank" rel="noopener noreferrer">Buka RFC</a></div>
+        <div class="reference-item">10. Lodderstedt, T., Dronia, S. &amp; Snyder, M. (2013). <em>OAuth 2.0 Token Revocation.</em> RFC 7009. <a href="https://www.rfc-editor.org/rfc/rfc7009" target="_blank" rel="noopener noreferrer">Buka RFC</a></div>
+        <div class="reference-item">11. Microsoft. <em>OAuth 2.0 authorization with Microsoft Entra ID.</em> Microsoft Learn. <a href="https://learn.microsoft.com/en-us/entra/architecture/auth-oauth2" target="_blank" rel="noopener noreferrer">Buka panduan</a></div>
+        <div class="reference-item">12. Jones, M. &amp; Hardt, D. (2012). <em>The OAuth 2.0 Authorization Framework: Bearer Token Usage.</em> RFC 6750. <a href="https://www.rfc-editor.org/rfc/rfc6750" target="_blank" rel="noopener noreferrer">Buka RFC</a></div>
+        <div class="reference-item">13. Temoshok, D., et al. (2025). <em>Digital Identity Guidelines: Authentication and Authenticator Management.</em> NIST SP 800-63B-4. <a href="https://csrc.nist.gov/pubs/sp/800/63/b/4/final" target="_blank" rel="noopener noreferrer">Buka publikasi</a></div>
+        <div class="reference-item">14. Fett, D., Küsters, R. &amp; Schmitz, G. (2016). <em>A Comprehensive Formal Security Analysis of OAuth 2.0.</em> ACM CCS. <a href="https://doi.org/10.1145/2976749.2978385" target="_blank" rel="noopener noreferrer">Buka DOI</a></div>
+        <div class="reference-item">15. Madden, N. (2020). <em>API Security in Action.</em> Manning Publications. <a href="https://www.manning.com/books/api-security-in-action" target="_blank" rel="noopener noreferrer">Info buku</a></div>
       </div>
-      <div class="glass-panel" style="padding:14px 18px; border-left:4px solid var(--amber); font-size:0.84rem;">
-        <strong>Catatan penggunaan AI:</strong> Alat: Claude (Anthropic). Tujuan: menyusun outline, rancangan diagram, contoh kode, dan desain visual. Bagian yang diverifikasi kelompok: daftar OWASP API Top 10 dan komponen OAuth 2.0 terhadap dua bacaan wajib; detail PKCE/JWT/RFC dan praktik penyimpanan token perlu dicek ulang ke RFC dan dokumentasi resmi sebelum presentasi.
+      <div class="reference-ai-note">
+        <strong>Catatan penggunaan AI:</strong> Claude (Anthropic) digunakan untuk membantu menyusun outline, rancangan diagram, contoh kode, dan desain visual. Isi materi dan referensi perlu ditinjau serta diverifikasi oleh kelompok sebelum presentasi.
+      </div>
+    `
+  },
+
+  // SLIDE 34 — SIMULASI TERPADU OAUTH, TOKEN, SCOPE, DAN BOLA
+  {
+    section: "BAGIAN 5 • SIMULASI TERPADU",
+    theme: "oauth",
+    title: "Simulasi Terpadu: Login hingga Otorisasi Objek",
+    onMount: () => {
+      document.querySelector('.slide-content')?.classList.add('slide-compact');
+      const steps = [
+        {
+          title: "1. Memulai login",
+          detail: "Aplikasi mengarahkan pengguna ke /authorize dengan scope orders:read, state, dan code_challenge PKCE. Untuk uji BOLA, gunakan Khatarina (sub 101) dan Order 102 milik Arya."
+        },
+        {
+          title: "2. Persetujuan dan pertukaran code",
+          detail: "Pengguna menyetujui izin. Client menukar authorization code satu kali dengan code_verifier; Authorization Server menerbitkan access token berumur pendek."
+        },
+        {
+          title: "3. Mengirim request ke API",
+          detail: "Client mengirim GET /orders/{id} dengan access token melalui HTTPS. API memvalidasi signature, exp, iss, aud, dan scope sebelum memproses request."
+        },
+        {
+          title: "4. Memeriksa kepemilikan objek",
+          detail: ""
+        }
+      ];
+      let step = 0;
+      const output = document.getElementById('e2e-output');
+      const userSelect = document.getElementById('e2e-user');
+      const orderSelect = document.getElementById('e2e-order');
+      const ownerCheck = document.getElementById('e2e-owner-check');
+
+      const render = () => {
+        if (!output) return;
+        const current = steps[step];
+        let detail = current.detail;
+
+        if (step === 3 && userSelect && orderSelect && ownerCheck) {
+          const user = userSelect.value;
+          const order = orderSelect.value;
+          const owner = order;
+          const matchesOwner = user === owner;
+          const orderNames = { "101": "Khatarina", "102": "Arya" };
+          const status = matchesOwner
+            ? "200 OK"
+            : ownerCheck.checked
+              ? "404 Not Found"
+              : "200 OK — BOLA";
+          const explanation = matchesOwner
+            ? `Order ${order} memang milik ${orderNames[order]}; API dapat mengembalikan data.`
+            : ownerCheck.checked
+              ? `Order ${order} bukan milik ${orderNames[user]}; query dengan sub dari token tidak menemukan objek, sehingga akses ditolak.`
+              : `Pemeriksaan pemilik dilewati; API mengembalikan order milik ${orderNames[order]} kepada ${orderNames[user]}.`;
+          detail = `Token Khatarina/Arya valid • scope: orders:read\nGET /orders/${order} • sub=${user}\n${explanation}\nHasil simulasi: ${status}`;
+        }
+
+        output.innerHTML = `<span class="badge ${step === 3 && !ownerCheck?.checked && userSelect?.value !== orderSelect?.value ? 'badge-danger' : 'badge-success'}">Langkah ${step + 1} / ${steps.length}</span><h3 style="margin:10px 0 6px;">${current.title}</h3><pre class="code-block" style="white-space:pre-wrap; font-size:0.82rem;">${detail}</pre>`;
+      };
+
+      document.getElementById('e2e-next')?.addEventListener('click', () => {
+        if (step < steps.length - 1) step++;
+        render();
+      });
+      document.getElementById('e2e-reset')?.addEventListener('click', () => {
+        step = 0;
+        if (userSelect) userSelect.value = "101";
+        if (orderSelect) orderSelect.value = "102";
+        if (ownerCheck) ownerCheck.checked = true;
+        render();
+      });
+      [userSelect, orderSelect, ownerCheck].forEach((control) => {
+        control?.addEventListener('change', render);
+      });
+      render();
+    },
+    html: `
+      <div class="slide-header" style="margin-bottom:8px;">
+        <span class="badge">Latihan akhir: gabungkan OAuth 2.0, PKCE, scope, JWT, dan BOLA</span>
+        <h2 class="slide-title">Simulasi Terpadu: Login hingga Otorisasi Objek</h2>
+      </div>
+      <div class="split-equal e2e-layout" style="flex:1; min-height:0;">
+        <div class="demo-panel" style="gap:8px; padding:12px;">
+          <div class="demo-label">Skenario Request</div>
+          <select id="e2e-user" class="form-control" aria-label="Pengguna dalam token (sub)">
+            <option value="101">Khatarina (sub: 101)</option>
+            <option value="102">Arya (sub: 102)</option>
+          </select>
+          <select id="e2e-order" class="form-control" aria-label="Order yang diminta">
+            <option value="101">Order 101 (milik Khatarina)</option>
+            <option value="102" selected>Order 102 (milik Arya)</option>
+          </select>
+          <label style="display:flex; gap:8px; align-items:center;"><input id="e2e-owner-check" type="checkbox" checked> API memeriksa kepemilikan objek</label>
+          <p class="text-soft" style="font-size:0.76rem; margin:0;">Khatarina + Order 102 milik Arya menguji BOLA.</p>
+          <div style="display:flex; gap:8px; margin-top:auto;">
+            <button id="e2e-next" class="btn btn-primary" style="flex:1;">Langkah Berikutnya →</button>
+            <button id="e2e-reset" class="btn">Reset</button>
+          </div>
+        </div>
+        <div id="e2e-output" class="glass-panel" style="padding:16px; font-size:0.88rem; flex:1;"></div>
+      </div>
+    `
+  },
+  // SLIDE 35 — PANTUN PENUTUP
+  {
+    section: "PENUTUP",
+    theme: "api",
+    title: "TERIMA KASIH",
+    html: `
+      <div class="closing-screen">
+        <h2 class="closing-message">
+          <span>TERIMA KASIH</span>
+          <span class="closing-recipient">Bpk Ahsanun Naseh Khudori S.Kom., M.Kom.</span>
+          <span>&amp;</span>
+          <span>GEN 5 INFORMATIKA</span>
+        </h2>
       </div>
     `
   }

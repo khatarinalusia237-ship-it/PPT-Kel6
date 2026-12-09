@@ -1,5 +1,5 @@
 // ==========================================================================
-// SPEAKER NOTES DRAWER & DATA (33 SLIDES: API SECURITY -> OAUTH 2.0 -> JWT)
+// SPEAKER NOTES DRAWER & DATA (35 SLIDES: API SECURITY -> OAUTH 2.0 -> JWT)
 // ==========================================================================
 
 window.SpeakerNotes = (function () {
@@ -15,7 +15,7 @@ window.SpeakerNotes = (function () {
     // Slide 4 — Pengenalan API & Demo Cara Kerja API
     { duration: "2 menit", text: "Sebelum masuk ke keamanan, mari pahami cara API bekerja dengan analogi restoran dan demo langsung. Klik tombol GET, POST, PUT, dan DELETE untuk melihat bagaimana aplikasi mengirim HTTP Request dan menerima JSON Response." },
     // Slide 5 — Masalah Nyata & CIA Triad
-    { duration: "2 menit", text: "Klik tombol GET /api/orders/101 lalu GET /api/orders/102 pada demo. Token Budi valid, tapi server tidak memeriksa apakah order 102 milik Budi! Data Sari langsung bocor. Inilah BOLA." },
+    { duration: "2 menit", text: "Klik tombol GET /api/orders/101 lalu GET /api/orders/102 pada demo. Token Khatarina valid, tapi server tidak memeriksa apakah order 102 milik Khatarina! Data Arya langsung bocor. Inilah BOLA." },
     // Slide 6 — AuthN vs AuthZ + Demo
     { duration: "2 menit", text: "Authentication menjawab 'Siapa kamu?' (gagal 401), sedangkan Authorization menjawab 'Boleh apa kamu?' (gagal 403). Jalankan demo di sebelah kanan: login sebagai user biasa lalu coba akses /admin." },
     // Slide 7 — OWASP API Top 10
@@ -23,9 +23,9 @@ window.SpeakerNotes = (function () {
     // Slide 8 — BOLA Detail
     { duration: "2 menit", text: "ID objek bisa dimanipulasi di path, query, header, maupun body JSON. Ingat: GUID/UUID hanya mempersulit penebakan, bukan pengganti otorisasi." },
     // Slide 9 — Threat Scenario BOLA (Produk Analisis 1)
-    { duration: "2 menit", text: "Ini Produk Analisis 1. Bandingkan alur kiri (API rentan yang langsung SELECT * WHERE id=102) dengan alur kanan (API aman yang memakai WHERE id=102 AND user_id=Budi)." },
+    { duration: "2 menit", text: "Ini Produk Analisis 1. Bandingkan alur kiri (API rentan yang langsung SELECT * WHERE id=102) dengan alur kanan (API aman yang memakai WHERE id=102 AND user_id=Khatarina)." },
     // Slide 10 — Live Demo BOLA
-    { duration: "2.5 menit", text: "Jalankan Live Demo BOLA: pilih Budi (sub 101) dan masukkan Order ID 102 dalam Mode Rentan (hasil 200 OK data Sari bocor), lalu ubah ke Mode Aman (hasil 403/404 ditolak)." },
+    { duration: "2.5 menit", text: "Jalankan Live Demo BOLA: pilih Khatarina (sub 101) dan masukkan Order ID 102 dalam Mode Rentan (hasil 200 OK data Arya bocor), lalu ubah ke Mode Aman (hasil 403/404 ditolak)." },
     // Slide 11 — Kode Rentan vs Aman
     { duration: "2 menit", text: "Lihat kode Node.js/Express: identitas user (req.user.sub) wajib diambil dari token terverifikasi, bukan dari input client." },
     // Slide 12 — API2, API3, API5
@@ -71,7 +71,11 @@ window.SpeakerNotes = (function () {
     // Slide 32 — Kunci Jawaban Kuis
     { duration: "1.5 menit", text: "Ringkasan 5 kunci jawaban resmi dari PDF." },
     // Slide 33 — Referensi & Catatan AI
-    { duration: "1 menit", text: "Daftar 6 referensi resmi dan catatan transparansi penggunaan AI. Terima kasih!" }
+    { duration: "1 menit", text: "Slide ini memuat 15 referensi: panduan OWASP, standar RFC OAuth 2.0/JWT, pedoman NIST, satu makalah akademik, dan satu buku API security. Tautan sumber dapat dibuka langsung dari slide. Jelaskan bahwa AI hanya membantu penyusunan materi dan seluruh isi tetap perlu ditinjau kelompok." },
+    // Slide 34 — Simulasi Terpadu
+    { duration: "3 menit", text: "Ikuti alur login Authorization Code + PKCE, penerbitan token, validasi scope, lalu pemeriksaan kepemilikan objek. Pilih Khatarina dan Order 102 milik Arya: tanpa cek kepemilikan menghasilkan BOLA; dengan cek, akses ditolak meskipun token valid." },
+    // Slide 35 — Pantun Penutup
+    { duration: "1 menit", text: "Bacakan pantun penutup sebagai ucapan terima kasih kepada dosen pengampu dan teman-teman kelas yang telah menyimak presentasi.<br><br>Ke taman pagi memetik melati,<br>Pulangnya singgah membeli jamu.<br>Terima kasih dari lubuk hati,<br>Kepada dosen dan teman yang menyimak ilmu.<br><br>Burung merpati terbang berdua,<br>Hinggap sebentar di pohon jati.<br>Terima kasih kepada semua,<br>Telah menyimak sepenuh hati." }
   ];
 
   function init() {
@@ -102,7 +106,7 @@ window.SpeakerNotes = (function () {
     const titleEl = document.getElementById('notes-slide-title');
     const durEl = document.getElementById('notes-duration');
     const contentEl = document.getElementById('notes-content');
-    if (titleEl) titleEl.textContent = `Slide ${slideIndex + 1} / 33`;
+    if (titleEl) titleEl.textContent = `Slide ${slideIndex + 1} / ${notesData.length}`;
     if (durEl) durEl.textContent = `Est. ${note.duration}`;
     if (contentEl) contentEl.innerHTML = `<p>${note.text}</p>`;
   }

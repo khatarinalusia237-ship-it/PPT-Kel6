@@ -1,11 +1,11 @@
 // ==========================================================================
-// LIVE DEMO BOLA (Budi Order 101 vs Sari Order 102 — Sesuai PDF)
+// LIVE DEMO BOLA (Khatarina Order 101 vs Arya Order 102)
 // ==========================================================================
 
 window.BolaDemo = (function () {
   const ordersDb = {
-    101: { orderId: 101, ownerId: 101, ownerName: "Budi", nama: "Budi", alamat: "Jl. Veteran 12", hp: "0813xxxx", item: "Paket Makan Siang" },
-    102: { orderId: 102, ownerId: 102, ownerName: "Sari", nama: "Sari", alamat: "Jl. Ijen 7", hp: "0812xxxx", item: "Laptop Stand" }
+    101: { orderId: 101, ownerId: 101, ownerName: "Khatarina", nama: "Khatarina", alamat: "Jl. Veteran 12", hp: "0813xxxx", item: "Paket Makan Siang" },
+    102: { orderId: 102, ownerId: 102, ownerName: "Arya", nama: "Arya", alamat: "Jl. Ijen 7", hp: "0812xxxx", item: "Laptop Stand" }
   };
 
   function init() {
@@ -22,7 +22,7 @@ window.BolaDemo = (function () {
     const modeSelect = document.getElementById('bola-mode');
 
     const userId = parseInt(userSelect.value, 10);
-    const userName = userId === 101 ? "Budi" : "Sari";
+    const userName = userId === 101 ? "Khatarina" : "Arya";
     const orderId = parseInt(orderInput.value, 10);
     const mode = modeSelect.value;
 
@@ -40,7 +40,7 @@ window.BolaDemo = (function () {
       statusBadge.className = 'badge badge-danger';
       statusBadge.textContent = '404 Not Found';
       resBox.textContent = JSON.stringify({ error: "not_found" }, null, 2);
-      verdictBox.innerHTML = `<span class="text-soft">Order tidak ditemukan. Coba ID <strong>101</strong> (Budi) atau <strong>102</strong> (Sari).</span>`;
+      verdictBox.innerHTML = `<span class="text-soft">Order tidak ditemukan. Coba ID <strong>101</strong> (Khatarina) atau <strong>102</strong> (Arya).</span>`;
       return;
     }
 
@@ -95,7 +95,7 @@ window.BolaDemo = (function () {
     const st = document.getElementById('bola-status');
     const res = document.getElementById('bola-res-json');
     const verd = document.getElementById('bola-verdict');
-    if (req) req.textContent = 'Klik "Kirim Request" untuk menguji GET /api/orders/102 sebagai Budi...';
+    if (req) req.textContent = 'Klik "Kirim Request" untuk menguji GET /api/orders/102 sebagai Khatarina...';
     if (chk) chk.innerHTML = '<span class="text-soft">Menunggu request...</span>';
     if (st) { st.className = 'badge'; st.textContent = 'IDLE'; }
     if (res) res.textContent = '{}';

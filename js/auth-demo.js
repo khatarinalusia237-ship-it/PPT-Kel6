@@ -6,7 +6,7 @@ window.AuthDemo = (function () {
   const accounts = {
     admin: { id: 1, name: "Admin", role: "admin", perms: ["profile", "orders", "admin_panel"] },
     salma: { id: 101, name: "Salma", role: "user", perms: ["profile", "orders"] },
-    rina: { id: 102, name: "Rina", role: "user", perms: ["profile", "orders"] }
+    anggun: { id: 102, name: "Anggun", role: "user", perms: ["profile", "orders"] }
   };
 
   let currentUser = null;
@@ -72,4 +72,3 @@ window.AuthDemo = (function () {
 
   return { init, reset };
 })();
-

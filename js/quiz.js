@@ -11,12 +11,12 @@ window.QuizSystem = (function () {
       question: "Apa beda authentication dan authorization? Beri satu contoh pada API pesanan.",
       options: [
         { key: "A", text: "AuthN menentukan hak akses pesanan; AuthZ membuktikan identitas login." },
-        { key: "B", text: "AuthN membuktikan identitas (login/token valid); AuthZ menentukan hak (boleh melihat pesanan itu?). Contoh: Budi login (AuthN) tetapi hanya boleh membuka pesanannya (AuthZ)." },
+        { key: "B", text: "AuthN membuktikan identitas (login/token valid); AuthZ menentukan hak (boleh melihat pesanan itu?). Contoh: Khatarina login (AuthN) tetapi hanya boleh membuka pesanannya (AuthZ)." },
         { key: "C", text: "AuthN dan AuthZ sama-sama dilakukan hanya saat user pertama kali mendaftar." },
         { key: "D", text: "AuthN hanya mengecek role admin; AuthZ hanya mengecek password." }
       ],
       correct: "B",
-      explanation: "Kunci Jawaban 1 (PDF): AuthN membuktikan identitas (login/token valid); AuthZ menentukan hak (boleh melihat pesanan itu?). Contoh: Budi login (AuthN) tetapi hanya boleh membuka pesanannya (AuthZ).",
+      explanation: "Kunci Jawaban 1 (PDF): AuthN membuktikan identitas (login/token valid); AuthZ menentukan hak (boleh melihat pesanan itu?). Contoh: Khatarina login (AuthN) tetapi hanya boleh membuka pesanannya (AuthZ).",
       wrongReasons: {
         A: "Terbalik: membuktikan identitas adalah Authentication, menentukan hak adalah Authorization.",
         C: "Authentication dan Authorization harus dilakukan pada sesi/request API, bukan hanya saat pendaftaran.",
@@ -27,7 +27,7 @@ window.QuizSystem = (function () {
       id: 2,
       slideIndex: 30,
       topic: "Soal 2 · Kasus",
-      question: "Budi (token valid) mengubah /orders/101 menjadi /orders/102 dan menerima data Sari dengan 200 OK. Sebutkan nama celah, penyebab, dan perbaikan di kode.",
+      question: "Khatarina (token valid) mengubah /orders/101 menjadi /orders/102 dan menerima data Arya dengan 200 OK. Sebutkan nama celah, penyebab, dan perbaikan di kode.",
       options: [
         { key: "A", text: "SSRF; penyebab: tidak ada rate limit; perbaikan: tambah CAPTCHA." },
         { key: "B", text: "BOLA (Broken Object Level Authorization); penyebab: API hanya memeriksa token, tidak memeriksa pemilik objek; perbaikan: query dengan id DAN user_id dari token (sub), balas 404/403, tambah test dan alert." },
