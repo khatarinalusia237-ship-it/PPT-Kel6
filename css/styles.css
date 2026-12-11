@@ -1,56 +1,73 @@
 /* ==========================================================================
-   API SECURITY, OAUTH 2.0 & JWT - CORE DESIGN SYSTEM
+   API SECURITY, OAUTH 2.0 & JWT - DEADPOOL THEME DESIGN SYSTEM
    ========================================================================== */
 
 :root {
-  /* Shell & Demo Palette — Clean Bright Futuristic Tech */
-  --bg-navy: #0f172a;
-  --bg-midnight: #1e293b;
-  --bg-slate: #334155;
-  --bg-surface: rgba(255, 255, 255, 0.94);
+  /* Deadpool Core Palette */
+  --dp-black: #111111;
+  --dp-charcoal: #1e1c1b;
+  --dp-dark-gray: #2b2625;
+  --dp-red: #c8102e;
+  --dp-red-bright: #e63950;
+  --dp-maroon: #7a0c1e;
+  --dp-taupe: #6b655e;
+  --dp-taupe-dark: #4a4540;
+  --dp-cream: #f0eeeb;
+  --dp-cream-soft: #eae6e1;
+  --dp-pink-tint: #f9e4e8;
+  --dp-green: #15803d;
+  --dp-green-bright: #16a34a;
+  --dp-green-tint: #dcfce7;
+
+  /* Shell & Demo Palette */
+  --bg-navy: #111111;
+  --bg-midnight: #1a1717;
+  --bg-slate: #2b2625;
+  --bg-surface: rgba(255, 255, 255, 0.96);
   --bg-surface-solid: #ffffff;
-  --bg-elevated: #f8fafc;
+  --bg-elevated: #f0eeeb;
 
   /* Material Identity Colors */
-  --api-blue: #1d4ed8;
-  --api-cyan: #2563eb;
-  --oauth-teal: #0d9488;
-  --oauth-mint: #14b8a6;
-  --jwt-pastel: #93c5fd;
-  --jwt-sky: #60a5fa;
-  --warn-orange: #d97706;
+  --api-blue: #c8102e;
+  --api-cyan: #e63950;
+  --oauth-teal: #7a0c1e;
+  --oauth-mint: #a30d24;
+  --jwt-pastel: #6b655e;
+  --jwt-sky: #4a4540;
+  --warn-orange: #c8102e;
 
   /* Aliases for compatibility */
-  --teal: #0d9488;
-  --mint: #14b8a6;
-  --orange: #d97706;
-  --blue: #2563eb;
-  --purple: #6d28d9;
-  --pink: #db2777;
-  --cyan: #0284c7;
-  --violet: #7c3aed;
-  --emerald: #059669;
-  --coral: #dc2626;
+  --teal: #7a0c1e;
+  --mint: #c8102e;
+  --orange: #c8102e;
+  --blue: #c8102e;
+  --purple: #6b655e;
+  --pink: #e63950;
+  --cyan: #e63950;
+  --violet: #7a0c1e;
+  --emerald: #15803d;
+  --coral: #c8102e;
   --amber: #d97706;
 
   /* Text */
   --text-white: #ffffff;
-  --text-soft: #475569;
-  --text-muted: #64748b;
-  --ink-dark: #1e3a8a;
-  --ink-body: #1e293b;
-  --ink-muted: #475569;
+  --text-soft: #5c5650;
+  --text-muted: #78716c;
+  --ink-dark: #111111;
+  --ink-body: #1e1c1b;
+  --ink-muted: #4a4540;
 
   /* Borders & Glass */
-  --border-subtle: #bfdbfe;
-  --border-glow: rgba(37, 99, 235, 0.3);
+  --border-subtle: #d6d1cb;
+  --border-glow: rgba(200, 16, 46, 0.35);
 
   /* Active Theme Defaults */
-  --theme-accent: #2563eb;
-  --theme-secondary: #3b82f6;
-  --theme-glow: rgba(37, 99, 235, 0.22);
+  --theme-accent: #c8102e;
+  --theme-secondary: #e63950;
+  --theme-glow: rgba(200, 16, 46, 0.28);
 
   /* Typography */
+  --font-display: 'Anton', 'Impact', 'Arial Narrow', sans-serif;
   --font-sans: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --font-mono: 'JetBrains Mono', 'Fira Code', Consolas, monospace;
 
@@ -59,37 +76,37 @@
   --radius-md: 14px;
   --radius-lg: 18px;
   --radius-xl: 24px;
-  --shadow-card: 0 10px 28px -8px rgba(15, 23, 42, 0.12);
-  --shadow-modal: 0 24px 60px -12px rgba(0, 0, 0, 0.65);
+  --shadow-card: 0 6px 18px rgba(17, 17, 17, 0.08);
+  --shadow-modal: 0 24px 60px -12px rgba(0, 0, 0, 0.8);
 }
 
 /* Section Theme Overrides for Shell Chrome */
 [data-theme="cover"] {
-  --theme-accent: var(--mint);
-  --theme-secondary: var(--blue);
-  --theme-glow: rgba(52, 211, 153, 0.22);
+  --theme-accent: #c8102e;
+  --theme-secondary: #e63950;
+  --theme-glow: rgba(200, 16, 46, 0.3);
 }
 [data-theme="intro"],
 [data-theme="synthesis"],
 [data-theme="quiz"] {
-  --theme-accent: var(--teal);
-  --theme-secondary: var(--emerald);
-  --theme-glow: rgba(13, 148, 136, 0.24);
+  --theme-accent: #c8102e;
+  --theme-secondary: #7a0c1e;
+  --theme-glow: rgba(200, 16, 46, 0.26);
 }
 [data-theme="api"] {
-  --theme-accent: var(--orange);
-  --theme-secondary: #ea580c;
-  --theme-glow: rgba(249, 115, 22, 0.25);
+  --theme-accent: #c8102e;
+  --theme-secondary: #e63950;
+  --theme-glow: rgba(200, 16, 46, 0.28);
 }
 [data-theme="oauth"] {
-  --theme-accent: var(--blue);
-  --theme-secondary: #3b82f6;
-  --theme-glow: rgba(37, 99, 235, 0.25);
+  --theme-accent: #a30d24;
+  --theme-secondary: #c8102e;
+  --theme-glow: rgba(163, 13, 36, 0.28);
 }
 [data-theme="jwt"] {
-  --theme-accent: #60a5fa;
-  --theme-secondary: #93c5fd;
-  --theme-glow: rgba(96, 165, 250, 0.25);
+  --theme-accent: #6b655e;
+  --theme-secondary: #c8102e;
+  --theme-glow: rgba(107, 101, 94, 0.28);
 }
 
 /* Reset */
@@ -103,8 +120,8 @@ html, body {
   width: 100%;
   height: 100%;
   overflow: hidden;
-  background-color: #dbeafe;
-  color: #1e293b;
+  background-color: #111111;
+  color: #1e1c1b;
   font-family: var(--font-sans);
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
@@ -123,17 +140,17 @@ button {
 }
 
 button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
-  outline: 2px solid var(--cyan);
+  outline: 2px solid var(--dp-red-bright);
   outline-offset: 2px;
 }
 
 /* Utility classes for demos & modals */
-.text-soft { color: var(--text-soft); }
-.text-emerald { color: #34d399; }
+.text-soft { color: #a8a29e; }
+.text-emerald { color: #4ade80; }
 .text-coral { color: #fb7185; }
 .text-amber { color: #fbbf24; }
-.text-cyan { color: #22d3ee; }
-.text-violet { color: #a78bfa; }
+.text-cyan { color: #f87171; }
+.text-violet { color: #fca5a5; }
 
 .badge {
   display: inline-flex;
@@ -143,29 +160,29 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
   border-radius: 999px;
   font-size: 0.75rem;
   font-weight: 600;
-  background: rgba(148, 163, 184, 0.16);
+  background: rgba(255, 255, 255, 0.1);
   color: var(--text-white);
-  border: 1px solid rgba(148, 163, 184, 0.24);
+  border: 1px solid rgba(255, 255, 255, 0.18);
 }
 .badge-success {
-  background: rgba(16, 185, 129, 0.18);
-  color: #34d399;
-  border-color: rgba(16, 185, 129, 0.4);
+  background: rgba(22, 163, 74, 0.22);
+  color: #4ade80;
+  border-color: rgba(34, 197, 94, 0.45);
 }
 .badge-danger {
-  background: rgba(239, 68, 68, 0.18);
+  background: rgba(200, 16, 46, 0.24);
   color: #fb7185;
-  border-color: rgba(239, 68, 68, 0.4);
+  border-color: rgba(230, 57, 80, 0.5);
 }
 .badge-warn {
-  background: rgba(245, 158, 11, 0.18);
+  background: rgba(217, 119, 6, 0.22);
   color: #fbbf24;
-  border-color: rgba(245, 158, 11, 0.4);
+  border-color: rgba(245, 158, 11, 0.45);
 }
 .badge-info {
-  background: rgba(37, 99, 235, 0.2);
-  color: #93c5fd;
-  border-color: rgba(59, 130, 246, 0.4);
+  background: rgba(200, 16, 46, 0.22);
+  color: #fda4af;
+  border-color: rgba(200, 16, 46, 0.45);
 }
 
 /* Demo controls */
@@ -179,7 +196,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
   font-size: 0.82rem;
   font-weight: 600;
   background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(148, 163, 184, 0.26);
+  border: 1px solid rgba(255, 255, 255, 0.18);
   color: var(--text-white);
   transition: all 0.18s ease;
 }
@@ -192,32 +209,32 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
   cursor: not-allowed;
 }
 .demo-btn-primary {
-  background: var(--blue);
-  border-color: #3b82f6;
+  background: #c8102e;
+  border-color: #e63950;
 }
 .demo-btn-primary:hover:not(:disabled) {
-  background: #1d4ed8;
+  background: #a30d24;
 }
 .demo-btn-orange {
-  background: #ea580c;
-  border-color: #f97316;
+  background: #c8102e;
+  border-color: #e63950;
 }
 .demo-btn-orange:hover:not(:disabled) {
-  background: #c2410c;
+  background: #a30d24;
 }
 .demo-btn-purple {
-  background: #7c3aed;
-  border-color: #8b5cf6;
+  background: #7a0c1e;
+  border-color: #c8102e;
 }
 .demo-btn-purple:hover:not(:disabled) {
-  background: #6d28d9;
+  background: #5e0917;
 }
 .demo-btn-emerald {
-  background: #059669;
-  border-color: #10b981;
+  background: #15803d;
+  border-color: #16a34a;
 }
 .demo-btn-emerald:hover:not(:disabled) {
-  background: #047857;
+  background: #166534;
 }
 .demo-btn-danger {
   background: #dc2626;
@@ -229,8 +246,8 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
 
 .demo-input, .demo-select, .demo-textarea {
   width: 100%;
-  background: #091124;
-  border: 1px solid rgba(148, 163, 184, 0.28);
+  background: #0d0c0c;
+  border: 1px solid rgba(255, 255, 255, 0.2);
   color: #f8fafc;
   border-radius: 8px;
   padding: 8px 11px;
@@ -245,15 +262,15 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
 }
 
 .demo-code-box {
-  background: #060b18;
-  border: 1px solid rgba(148, 163, 184, 0.2);
+  background: #0a0909;
+  border: 1px solid rgba(255, 255, 255, 0.14);
   border-radius: 10px;
   padding: 12px 14px;
   font-family: var(--font-mono);
   font-size: 0.78rem;
   line-height: 1.5;
-  color: #e2e8f0;
+  color: #e7e5e4;
+  overflow-x: auto;
   white-space: pre-wrap;
   word-break: break-word;
-  overflow-x: auto;
 }

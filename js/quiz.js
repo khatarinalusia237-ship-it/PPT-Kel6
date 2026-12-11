@@ -77,7 +77,7 @@ window.QuizSystem = (function () {
 
     const renderCard = (q, isWide = false) => {
       const chosen = answers[q.id];
-      const badgeColor = q.kasus ? '#f97316' : '#7c3aed';
+      const badgeColor = q.kasus ? '#c8102e' : '#5c5650';
       const optLayout = isWide ? 'display:grid;grid-template-columns:1fr 1fr;gap:4px 20px;' : 'display:flex;flex-direction:column;gap:2px;';
 
       const optsHtml = q.options.map(opt => {
@@ -96,7 +96,7 @@ window.QuizSystem = (function () {
               <span style="width:28px;height:28px;border-radius:50%;background:${badgeColor};color:#fff;font-size:13px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;">${q.id}</span>
               <strong style="font-size:13px;color:#0b132b;line-height:1.35;">${q.question}</strong>
             </div>
-            ${q.kasus ? '<span style="background:#f97316;color:#fff;font-size:10px;font-weight:800;padding:3px 10px;border-radius:999px;flex-shrink:0;">KASUS</span>' : ''}
+            ${q.kasus ? '<span style="background:#c8102e;color:#fff;font-size:10px;font-weight:800;padding:3px 10px;border-radius:999px;flex-shrink:0;">KASUS</span>' : ''}
           </div>
           <div style="padding-left:38px;${optLayout}">
             ${optsHtml}
@@ -127,7 +127,7 @@ window.QuizSystem = (function () {
     const pill = document.getElementById('quiz-score-pill');
     if (pill) {
       pill.textContent = `Skor: ${score} / 5`;
-      pill.style.background = score === 5 ? '#16a34a' : '#0b132b';
+      pill.style.background = score === 5 ? '#16a34a' : '#111111';
     }
 
     document.getElementById('quiz-reset-inline')?.addEventListener('click', reset);
