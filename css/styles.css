@@ -67,8 +67,8 @@
   --theme-glow: rgba(200, 16, 46, 0.28);
 
   /* Typography */
-  --font-display: 'Anton', 'Impact', 'Arial Narrow', sans-serif;
-  --font-sans: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-display: 'Syne', 'Plus Jakarta Sans', sans-serif;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --font-mono: 'JetBrains Mono', 'Fira Code', Consolas, monospace;
 
   /* Radii & Shadows */
@@ -273,4 +273,59 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
   overflow-x: auto;
   white-space: pre-wrap;
   word-break: break-word;
+}
+
+/* ==========================================================================
+   SUBTLE SPIDER-MAN BACKGROUND DECORATION & EDITORIAL SHELL POLISH
+   ========================================================================== */
+
+#app {
+  position: relative;
+  background:
+    radial-gradient(circle at 12% 18%, rgba(200, 16, 46, 0.10) 0%, transparent 42%),
+    radial-gradient(circle at 88% 82%, rgba(122, 12, 30, 0.12) 0%, transparent 45%),
+    #111111;
+}
+
+.spidey-bg-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+  color: rgba(255, 255, 255, 0.045);
+}
+
+.spidey-web {
+  position: absolute;
+  width: 340px;
+  height: 340px;
+}
+
+.spidey-web-tl {
+  top: 0;
+  left: 0;
+}
+
+.spidey-web-br {
+  right: 0;
+  bottom: 0;
+}
+
+.stage-wrapper {
+  position: relative;
+  z-index: 1;
+}
+
+.slide-canvas {
+  box-shadow:
+    0 24px 64px -16px rgba(0, 0, 0, 0.72),
+    0 0 0 1px rgba(255, 255, 255, 0.08);
+  border-radius: 14px;
+}
+
+.top-bar,
+.bottom-nav {
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
 }
