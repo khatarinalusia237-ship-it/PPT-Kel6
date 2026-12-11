@@ -94,7 +94,7 @@ window.QuizSystem = (function () {
           <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:10px;">
             <div style="display:flex;align-items:flex-start;gap:10px;">
               <span style="width:28px;height:28px;border-radius:50%;background:${badgeColor};color:#fff;font-size:13px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;">${q.id}</span>
-              <strong style="font-size:13px;color:#0b132b;line-height:1.35;">${q.question}</strong>
+              <strong style="font-size:13px;color:#111111;line-height:1.35;">${q.question}</strong>
             </div>
             ${q.kasus ? '<span style="background:#c8102e;color:#fff;font-size:10px;font-weight:800;padding:3px 10px;border-radius:999px;flex-shrink:0;">KASUS</span>' : ''}
           </div>

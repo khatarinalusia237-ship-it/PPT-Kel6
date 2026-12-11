@@ -77,7 +77,7 @@ window.OAuthDemo = (function () {
         <!-- Scope & Controls -->
         <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;background:rgba(255,255,255,0.04);border:1px solid rgba(148,163,184,0.2);border-radius:12px;padding:12px 14px;">
           <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:0.8rem;">
-            <strong style="color:#93c5fd;">Pilih Scope:</strong>
+            <strong style="color:#fca5a5;">Pilih Scope:</strong>
             <label style="display:inline-flex;align-items:center;gap:5px;cursor:pointer;"><input type="checkbox" id="scope-profile" value="profile" checked /> <code>profile</code></label>
             <label style="display:inline-flex;align-items:center;gap:5px;cursor:pointer;"><input type="checkbox" id="scope-email" value="email" checked /> <code>email</code></label>
             <label style="display:inline-flex;align-items:center;gap:5px;cursor:pointer;"><input type="checkbox" id="scope-invoice" value="invoice:read" checked /> <code>invoice:read</code></label>
@@ -107,7 +107,7 @@ window.OAuthDemo = (function () {
             <div style="font-size:0.88rem;font-weight:800;">Authorization Server</div>
             <div style="font-size:0.74rem;color:#94a3b8;">auth.kampus.id</div>
           </div>
-          <div id="oauth-actor-3" class="oauth-actor-card" style="background:rgba(13,148,136,0.16);border:2px solid #0d9488;border-radius:12px;padding:12px;text-align:center;transition:all 0.25s;">
+          <div id="oauth-actor-3" class="oauth-actor-card" style="background:rgba(200,16,46,0.16);border:2px solid #c8102e;border-radius:12px;padding:12px;text-align:center;transition:all 0.25s;">
             <div style="font-size:0.7rem;font-weight:700;color:#5eead4;">AKTOR 4</div>
             <div style="font-size:0.88rem;font-weight:800;">Resource Server</div>
             <div style="font-size:0.74rem;color:#94a3b8;">Invoice API</div>
@@ -121,7 +121,7 @@ window.OAuthDemo = (function () {
 
         <!-- Step Info & Packet -->
         <div style="background:rgba(15,27,53,0.9);border:1px solid rgba(148,163,184,0.24);border-radius:12px;padding:14px 16px;">
-          <div id="oauth-step-title" style="font-size:0.95rem;font-weight:800;color:#60a5fa;margin-bottom:4px;"></div>
+          <div id="oauth-step-title" style="font-size:0.95rem;font-weight:800;color:#e63950;margin-bottom:4px;"></div>
           <p id="oauth-step-desc" style="font-size:0.82rem;color:#cbd5e1;margin-bottom:10px;"></p>
           <div style="font-size:0.74rem;color:#94a3b8;margin-bottom:4px;">Request / Response yang berpindah:</div>
           <pre id="oauth-packet-box" class="demo-code-box"></pre>

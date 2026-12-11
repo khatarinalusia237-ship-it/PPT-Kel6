@@ -143,7 +143,7 @@ window.ExtraDemos = (function () {
   // DEMO F: PENYATUAN TIGA MATERI (Slide 20 — 6 Tahapan Request)
   // ------------------------------------------------------------------------
   const e2eSteps = [
-    { layer: 'OAuth 2.0', color: '#2563eb', title: 'Langkah 1: Login & Izin (Code + PKCE)', detail: 'Andi login di auth.kampus.id dan menyetujui scope invoice:read. Aplikasi tidak pernah melihat password Andi.' },
+    { layer: 'OAuth 2.0', color: '#7a0c1e', title: 'Langkah 1: Login & Izin (Code + PKCE)', detail: 'Andi login di auth.kampus.id dan menyetujui scope invoice:read. Aplikasi tidak pernah melihat password Andi.' },
     { layer: 'JWT', color: '#7c3aed', title: 'Langkah 2: Terima Token (JWT Access Token)', detail: 'Authorization Server mengembalikan JWT berisi sub="andi", scope="invoice:read", iss, aud, dan exp.' },
     { layer: 'JWT', color: '#7c3aed', title: 'Langkah 3: Kirim Request (Authorization: Bearer)', detail: 'Aplikasi memanggil GET /api/invoices/101 dengan menyertakan JWT di header Authorization.' },
     { layer: 'JWT', color: '#7c3aed', title: 'Langkah 4: Validasi Token', detail: 'API Gateway memverifikasi signature, exp/nbf, iss, dan aud secara stateless tanpa query database sesi.' },

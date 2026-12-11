@@ -16,7 +16,7 @@ window.AuthDemo = (function () {
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:18px;">
         <div style="background:rgba(255,255,255,0.04);border:1px solid rgba(148,163,184,0.2);border-radius:12px;padding:16px;">
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-            <strong style="color:#60a5fa;font-size:0.86rem;">Tahap 1: Autentikasi (AuthN)</strong>
+            <strong style="color:#e63950;font-size:0.86rem;">Tahap 1: Autentikasi (AuthN)</strong>
             <span id="auth-status" class="badge">Belum Login</span>
           </div>
           <p style="font-size:0.78rem;color:#94a3b8;margin-bottom:10px;">Analogi HP: masukkan PIN/login untuk membuktikan identitas ("Kamu itu siapa?").</p>

@@ -10,13 +10,13 @@
     user: (color = '#fff', size = 26) => `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="${color}"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5v1H4v-1z"/></svg>`,
     phone: (color = '#fff', size = 26) => `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none"><rect x="6" y="2.5" width="12" height="19" rx="2.5" fill="${color}"/><circle cx="12" cy="18.5" r="1" fill="#7c3aed"/></svg>`,
     server: (color = '#fff', size = 26) => `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="18" height="4.5" rx="1.2" fill="${color}"/><rect x="3" y="10" width="18" height="4.5" rx="1.2" fill="${color}"/><rect x="3" y="16" width="18" height="4.5" rx="1.2" fill="${color}"/></svg>`,
-    db: (color = '#0b132b', size = 22) => `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="${color}"><ellipse cx="12" cy="5.5" rx="8" ry="3"/><path d="M4 7.5v4c0 1.7 3.6 3 8 3s8-1.3 8-3v-4c-1.8 1.3-4.8 2-8 2s-6.2-.7-8-2z"/><path d="M4 13.5v4c0 1.7 3.6 3 8 3s8-1.3 8-3v-4c-1.8 1.3-4.8 2-8 2s-6.2-.7-8-2z"/></svg>`,
+    db: (color = '#111111', size = 22) => `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="${color}"><ellipse cx="12" cy="5.5" rx="8" ry="3"/><path d="M4 7.5v4c0 1.7 3.6 3 8 3s8-1.3 8-3v-4c-1.8 1.3-4.8 2-8 2s-6.2-.7-8-2z"/><path d="M4 13.5v4c0 1.7 3.6 3 8 3s8-1.3 8-3v-4c-1.8 1.3-4.8 2-8 2s-6.2-.7-8-2z"/></svg>`,
     gateway: (color = '#ea580c', size = 22) => `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none"><rect x="4" y="4" width="16" height="4.5" rx="1" fill="${color}"/><rect x="4" y="10" width="16" height="4.5" rx="1" fill="${color}"/><rect x="4" y="16" width="16" height="4.5" rx="1" fill="${color}"/><circle cx="7" cy="6.2" r="1" fill="#fff"/><circle cx="7" cy="12.2" r="1" fill="#fff"/><circle cx="7" cy="18.2" r="1" fill="#fff"/></svg>`
   };
 
   function footerHtml(pageNum, accent, activeDotIdx, sourceText = '') {
-    const colorMap = { teal: '#1d4ed8', orange: '#1d4ed8', blue: '#0d9488', purple: '#93c5fd' };
-    const numTextColor = accent === 'purple' ? '#0f172a' : '#ffffff';
+    const colorMap = { teal: '#c8102e', orange: '#c8102e', blue: '#7a0c1e', purple: '#fca5a5' };
+    const numTextColor = accent === 'purple' ? '#111111' : '#ffffff';
     const dotCls = `active-${accent}`;
     const dots = [0, 1, 2].map(i => `<span class="pdf-sdot ${i === activeDotIdx ? dotCls : ''}"></span>`).join('');
     return `
@@ -73,14 +73,14 @@
           <div class="cover-circle-r2"></div>
           <div class="cover-circle-r3"></div>
           <div class="cover-icons-cluster">
-            <div class="cover-icon-bubble" style="width:128px;height:128px;background:linear-gradient(135deg,#1e40af,#2563eb);left:36px;top:0;border:2px solid rgba(255,255,255,0.28);">
+            <div class="cover-icon-bubble" style="width:128px;height:128px;background:linear-gradient(135deg,#1e40af,#c8102e);left:36px;top:0;border:2px solid rgba(255,255,255,0.28);">
               ${SVG.lock('#ffffff', 62)}
             </div>
-            <div class="cover-icon-bubble" style="width:106px;height:106px;background:linear-gradient(135deg,#0f766e,#0d9488);left:156px;top:108px;border:2px solid rgba(255,255,255,0.28);">
+            <div class="cover-icon-bubble" style="width:106px;height:106px;background:linear-gradient(135deg,#7a0c1e,#7a0c1e);left:156px;top:108px;border:2px solid rgba(255,255,255,0.28);">
               ${SVG.key('#ffffff', 54)}
             </div>
-            <div class="cover-icon-bubble" style="width:94px;height:94px;background:linear-gradient(135deg,#93c5fd,#bfdbfe);left:0;top:174px;border:2px solid #ffffff;">
-              ${SVG.shield('#1e3a8a', 46)}
+            <div class="cover-icon-bubble" style="width:94px;height:94px;background:linear-gradient(135deg,#fca5a5,#f3d1d6);left:0;top:174px;border:2px solid #ffffff;">
+              ${SVG.shield('#7a0c1e', 46)}
             </div>
           </div>
           <div class="cover-content">
@@ -89,9 +89,9 @@
               <h1 class="cover-title">API Security,<br><span class="mint">OAuth 2.0, dan JWT</span></h1>
               <p class="cover-sub">Mengamankan API untuk aplikasi <strong>web &amp; mobile</strong> : siapa kamu, boleh akses apa, dan bagaimana buktinya dibawa.</p>
               <div class="cover-badges">
-                <span class="cover-badge" style="background:#1e3a8a;border:1px solid #93c5fd;">API Security</span>
-                <span class="cover-badge" style="background:#0d9488;border:1px solid #5eead4;">OAuth 2.0</span>
-                <span class="cover-badge" style="background:#dbeafe;color:#0f172a;border:1px solid #ffffff;">JWT</span>
+                <span class="cover-badge" style="background:#7a0c1e;border:1px solid #fca5a5;">API Security</span>
+                <span class="cover-badge" style="background:#7a0c1e;border:1px solid #5eead4;">OAuth 2.0</span>
+                <span class="cover-badge" style="background:#fae8ea;color:#111111;border:1px solid #ffffff;">JWT</span>
               </div>
             </div>
             <div>
@@ -133,12 +133,12 @@
           <div class="s2-grid">
             <div class="s2-phone">
               <div class="s2-phone-screen">
-                <div style="text-align:center;font-weight:800;font-size:15px;color:#0b132b;">Aplikasi Kampus</div>
+                <div style="text-align:center;font-weight:800;font-size:15px;color:#111111;">Aplikasi Kampus</div>
                 <div class="s2-url-bar">/api/invoices/101</div>
                 <div class="s2-invoice-ok">
-                  <div style="font-size:13px;font-weight:700;color:#1d4ed8;">Tagihan UKT – Andi</div>
-                  <div style="font-size:12px;color:#475569;margin:3px 0 6px;">Semester 5</div>
-                  <div style="font-size:21px;font-weight:800;color:#0b132b;">Rp 3.500.000</div>
+                  <div style="font-size:13px;font-weight:700;color:#c8102e;">Tagihan UKT – Andi</div>
+                  <div style="font-size:12px;color:#5c5650;margin:3px 0 6px;">Semester 5</div>
+                  <div style="font-size:21px;font-weight:800;color:#111111;">Rp 3.500.000</div>
                 </div>
                 <div class="s2-invoice-leak" style="margin-top:auto;">
                   <div style="text-align:center;font-size:12px;font-weight:600;color:#dc2626;">Andi ubah URL jadi</div>
@@ -152,46 +152,46 @@
             <div class="s2-right-col">
               <div class="s2-what-box">
                 <div style="font-size:16.5px;font-weight:800;color:#ea580c;margin-bottom:8px;">Apa yang terjadi?</div>
-                <ul style="list-style:none;display:flex;flex-direction:column;gap:8px;font-size:14px;color:#1e293b;">
+                <ul style="list-style:none;display:flex;flex-direction:column;gap:8px;font-size:14px;color:#1c1917;">
                   <li><span style="color:#f97316;font-weight:800;">●</span> &nbsp;Andi <strong>sudah login</strong> dan tokennya sah, tetapi server tidak mengecek <strong>siapa pemilik</strong> data nomor 102.</li>
                   <li><span style="color:#f97316;font-weight:800;">●</span> &nbsp;Penyerang tinggal mengulang 1, 2, 3, ... ribuan kali: kebocoran data <strong>massal</strong> .</li>
                   <li><span style="color:#f97316;font-weight:800;">●</span> &nbsp;Inilah <strong style="color:#dc2626;">BOLA</strong> , risiko <strong>nomor 1</strong> di OWASP API Security Top 10 (2023).</li>
                 </ul>
               </div>
               <div>
-                <div style="font-size:16.5px;font-weight:800;color:#0b132b;margin-bottom:10px;">Tiga pertanyaan yang akan kita jawab hari ini</div>
+                <div style="font-size:16.5px;font-weight:800;color:#111111;margin-bottom:10px;">Tiga pertanyaan yang akan kita jawab hari ini</div>
                 <div class="s2-q-grid">
                   <div class="s2-q-card">
-                    <div class="s2-q-top" style="background:#1d4ed8;"></div>
+                    <div class="s2-q-top" style="background:#c8102e;"></div>
                     <div class="s2-q-body">
                       <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px;">
-                        <span style="width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,#1e40af,#2563eb);display:flex;align-items:center;justify-content:center;">${SVG.lock('#fff', 22)}</span>
-                        <span style="font-size:13px;font-weight:700;color:#1d4ed8;">Bagian 1</span>
+                        <span style="width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,#1e40af,#c8102e);display:flex;align-items:center;justify-content:center;">${SVG.lock('#fff', 22)}</span>
+                        <span style="font-size:13px;font-weight:700;color:#c8102e;">Bagian 1</span>
                       </div>
-                      <div style="font-size:17px;font-weight:800;color:#0b132b;margin-bottom:8px;">Boleh akses apa?</div>
-                      <div style="font-size:12.5px;color:#475569;">Otorisasi per objek (API Security)</div>
+                      <div style="font-size:17px;font-weight:800;color:#111111;margin-bottom:8px;">Boleh akses apa?</div>
+                      <div style="font-size:12.5px;color:#5c5650;">Otorisasi per objek (API Security)</div>
                     </div>
                   </div>
                   <div class="s2-q-card">
-                    <div class="s2-q-top" style="background:#0d9488;"></div>
+                    <div class="s2-q-top" style="background:#7a0c1e;"></div>
                     <div class="s2-q-body">
                       <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px;">
-                        <span style="width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,#0f766e,#0d9488);display:flex;align-items:center;justify-content:center;">${SVG.key('#fff', 22)}</span>
-                        <span style="font-size:13px;font-weight:700;color:#0d9488;">Bagian 2</span>
+                        <span style="width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,#7a0c1e,#7a0c1e);display:flex;align-items:center;justify-content:center;">${SVG.key('#fff', 22)}</span>
+                        <span style="font-size:13px;font-weight:700;color:#7a0c1e;">Bagian 2</span>
                       </div>
-                      <div style="font-size:17px;font-weight:800;color:#0b132b;margin-bottom:8px;">Bagaimana dapat izin?</div>
-                      <div style="font-size:12.5px;color:#475569;">Delegasi izin lewat token (OAuth 2.0)</div>
+                      <div style="font-size:17px;font-weight:800;color:#111111;margin-bottom:8px;">Bagaimana dapat izin?</div>
+                      <div style="font-size:12.5px;color:#5c5650;">Delegasi izin lewat token (OAuth 2.0)</div>
                     </div>
                   </div>
                   <div class="s2-q-card">
-                    <div class="s2-q-top" style="background:#60a5fa;"></div>
+                    <div class="s2-q-top" style="background:#e63950;"></div>
                     <div class="s2-q-body">
                       <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px;">
-                        <span style="width:46px;height:46px;border-radius:50%;background:#dbeafe;border:1.5px solid #60a5fa;display:flex;align-items:center;justify-content:center;">${SVG.shield('#1e3a8a', 22)}</span>
-                        <span style="font-size:13px;font-weight:700;color:#1e3a8a;">Bagian 3</span>
+                        <span style="width:46px;height:46px;border-radius:50%;background:#fae8ea;border:1.5px solid #e63950;display:flex;align-items:center;justify-content:center;">${SVG.shield('#7a0c1e', 22)}</span>
+                        <span style="font-size:13px;font-weight:700;color:#7a0c1e;">Bagian 3</span>
                       </div>
-                      <div style="font-size:17px;font-weight:800;color:#0b132b;margin-bottom:8px;">Apa bukti yang dibawa?</div>
-                      <div style="font-size:12.5px;color:#475569;">Format token bertanda tangan (JWT)</div>
+                      <div style="font-size:17px;font-weight:800;color:#111111;margin-bottom:8px;">Apa bukti yang dibawa?</div>
+                      <div style="font-size:12.5px;color:#5c5650;">Format token bertanda tangan (JWT)</div>
                     </div>
                   </div>
                 </div>
@@ -223,9 +223,9 @@
                 <h1 class="divider-h1">API Security</h1>
                 <div style="font-size:19px;font-weight:700;margin-bottom:8px;">Apa Itu API Security?</div>
                 <p class="divider-lead" style="font-size:17.5px;margin-bottom:20px;">API Security adalah keamanan yang digunakan untuk melindungi API agar tidak disalahgunakan oleh orang yang tidak memiliki hak akses.</p>
-                <div style="background:#ffffff;color:#0f172a;border-radius:18px;padding:20px 26px;box-shadow:0 16px 36px rgba(0,0,0,0.2);">
-                  <div style="font-size:16.5px;font-weight:800;color:#2d6fd1;margin-bottom:10px;">Mengapa Keamanan API Penting?</div>
-                  <ol style="padding-left:20px;display:flex;flex-direction:column;gap:8px;font-size:14.5px;color:#1e293b;">
+                <div style="background:#ffffff;color:#111111;border-radius:18px;padding:20px 26px;box-shadow:0 16px 36px rgba(0,0,0,0.2);">
+                  <div style="font-size:16.5px;font-weight:800;color:#a30d24;margin-bottom:10px;">Mengapa Keamanan API Penting?</div>
+                  <ol style="padding-left:20px;display:flex;flex-direction:column;gap:8px;font-size:14.5px;color:#1c1917;">
                     <li>Aplikasi modern saling bertukar data melalui API.</li>
                     <li>API menghubungkan aplikasi mobile, website, dan server.</li>
                     <li>API dapat menjadi celah keamanan jika tidak dilindungi.</li>
@@ -235,13 +235,13 @@
                 </div>
               </div>
               <div class="divider-right-card">
-                <div class="divider-icon-circle" style="background:linear-gradient(135deg,#4388e8,#66c9d5);">${SVG.lock('#fff', 40)}</div>
+                <div class="divider-icon-circle" style="background:linear-gradient(135deg,#c8102e,#66c9d5);">${SVG.lock('#fff', 40)}</div>
                 <div style="text-align:center;font-size:16.5px;font-weight:800;color:#17243b;margin-bottom:16px;">Yang akan dibahas</div>
-                <ul style="list-style:none;display:flex;flex-direction:column;gap:12px;font-size:15px;color:#1e293b;">
-                  <li><span style="color:#4388e8;font-weight:800;">●</span> &nbsp;Peta risiko OWASP API Top 10</li>
-                  <li><span style="color:#4388e8;font-weight:800;">●</span> &nbsp;Autentikasi vs otorisasi</li>
-                  <li><span style="color:#4388e8;font-weight:800;">●</span> &nbsp;BOLA: serangan, kode, mitigasi</li>
-                  <li><span style="color:#4388e8;font-weight:800;">●</span> &nbsp;Failure scenario &amp; kontrol</li>
+                <ul style="list-style:none;display:flex;flex-direction:column;gap:12px;font-size:15px;color:#1c1917;">
+                  <li><span style="color:#c8102e;font-weight:800;">●</span> &nbsp;Peta risiko OWASP API Top 10</li>
+                  <li><span style="color:#c8102e;font-weight:800;">●</span> &nbsp;Autentikasi vs otorisasi</li>
+                  <li><span style="color:#c8102e;font-weight:800;">●</span> &nbsp;BOLA: serangan, kode, mitigasi</li>
+                  <li><span style="color:#c8102e;font-weight:800;">●</span> &nbsp;Failure scenario &amp; kontrol</li>
                 </ul>
               </div>
             </div>
@@ -338,15 +338,15 @@
         body: `
           <div class="s5-cols">
             <div class="s5-card">
-              <div class="s5-card-head" style="background:linear-gradient(135deg,#4388e8,#2d6fd1);">
+              <div class="s5-card-head" style="background:linear-gradient(135deg,#c8102e,#a30d24);">
                 <span style="font-size:18px;font-weight:800;">Autentikasi (AuthN)</span>
                 <span style="font-size:13.5px;">"Kamu itu siapa?"</span>
               </div>
               <div class="s5-card-body" style="padding:12px 18px;gap:7px;font-size:12.5px;">
                 <div><strong>Analogi HP:</strong> HP meminta PIN atau sidik jari untuk memastikan bahwa orang yang membuka HP adalah pemiliknya.</div>
                 <div><strong>Autentikasi:</strong> Memasukkan PIN HP untuk membuktikan bahwa kita adalah pemiliknya.</div>
-                <div><strong style="color:#475569;">Contoh di API:</strong> Login password + OTP, sidik jari, token yang sah.</div>
-                <div class="s5-fail-pill" style="background:#eff6ff;color:#1d4ed8;padding:7px 12px;font-size:12.5px;">Gagal = 401 Unauthorized</div>
+                <div><strong style="color:#5c5650;">Contoh di API:</strong> Login password + OTP, sidik jari, token yang sah.</div>
+                <div class="s5-fail-pill" style="background:#fdf2f3;color:#c8102e;padding:7px 12px;font-size:12.5px;">Gagal = 401 Unauthorized</div>
               </div>
             </div>
             <div class="s5-card">
@@ -357,7 +357,7 @@
               <div class="s5-card-body" style="padding:12px 18px;gap:7px;font-size:12.5px;">
                 <div><strong>Analogi HP:</strong> Setelah HP terbuka, tidak semua aplikasi atau fitur bisa diakses. Ada fitur yang membutuhkan izin tertentu.</div>
                 <div><strong>Otorisasi:</strong> Menentukan aplikasi atau fitur apa saja yang boleh kita akses.</div>
-                <div><strong style="color:#475569;">Contoh di API:</strong> Scope (Batasan Izin), peran (role), dan <strong>kepemilikan data</strong>.</div>
+                <div><strong style="color:#5c5650;">Contoh di API:</strong> Scope (Batasan Izin), peran (role), dan <strong>kepemilikan data</strong>.</div>
                 <div class="s5-fail-pill" style="background:#fff7ed;color:#b45309;padding:7px 12px;font-size:12.5px;">Gagal = 403 Forbidden</div>
               </div>
             </div>
@@ -371,11 +371,11 @@
               </div>
             </div>
             <div class="s5-flow" style="margin-top:4px;">
-              <div id="s5-node-1" class="s5-flow-box" style="background:#475569;padding:11px 8px;font-size:12.5px;">1. Request Masuk</div>
+              <div id="s5-node-1" class="s5-flow-box" style="background:#5c5650;padding:11px 8px;font-size:12.5px;">1. Request Masuk</div>
               <span id="s5-arr-1" class="s5-arrow">→</span>
-              <div id="s5-node-2" class="s5-flow-box" style="background:linear-gradient(135deg,#2563eb,#3b82f6);padding:11px 8px;font-size:12.5px;">2. AuthN: Token Sah?</div>
+              <div id="s5-node-2" class="s5-flow-box" style="background:linear-gradient(135deg,#c8102e,#c8102e);padding:11px 8px;font-size:12.5px;">2. AuthN: Token Sah?</div>
               <span id="s5-arr-2" class="s5-arrow">→</span>
-              <div id="s5-node-3" class="s5-flow-box" style="background:linear-gradient(135deg,#0d9488,#14b8a6);padding:11px 8px;font-size:12.5px;">3. AuthZ: Scope Cukup?</div>
+              <div id="s5-node-3" class="s5-flow-box" style="background:linear-gradient(135deg,#7a0c1e,#14b8a6);padding:11px 8px;font-size:12.5px;">3. AuthZ: Scope Cukup?</div>
               <span id="s5-arr-3" class="s5-arrow">→</span>
               <div id="s5-node-4" class="s5-flow-box" style="background:linear-gradient(135deg,#d97706,#b45309);padding:11px 8px;font-size:12.5px;">4. AuthZ: Data Milik Dia? ⚠</div>
               <span id="s5-arr-4" class="s5-arrow">→</span>
@@ -483,13 +483,13 @@
             <div style="display:flex;flex-direction:column;gap:18px;">
               <div class="pdf-card" style="padding:24px 26px;flex:1;">
                 <h3 style="font-size:21px;font-weight:800;color:#1e40af;margin-bottom:12px;">Apa Itu BOLA?</h3>
-                <p style="font-size:16.5px;line-height:1.55;color:#1e293b;">BOLA adalah celah keamanan API yang memungkinkan pengguna mengakses data milik pengguna lain karena server tidak memeriksa apakah pengguna tersebut memiliki hak atas data yang diminta.</p>
+                <p style="font-size:16.5px;line-height:1.55;color:#1c1917;">BOLA adalah celah keamanan API yang memungkinkan pengguna mengakses data milik pengguna lain karena server tidak memeriksa apakah pengguna tersebut memiliki hak atas data yang diminta.</p>
               </div>
-              <div class="pdf-card" style="padding:22px 26px;background:#eff6ff;border:1.5px solid #93c5fd;flex:0.85;">
+              <div class="pdf-card" style="padding:22px 26px;background:#fdf2f3;border:1.5px solid #fca5a5;flex:0.85;">
                 <h4 style="font-size:16px;font-weight:800;color:#1e40af;margin-bottom:10px;">Contoh di domain lain</h4>
-                <ul style="list-style:none;display:flex;flex-direction:column;gap:10px;font-size:14.5px;color:#1e293b;">
-                  <li><span style="color:#2563eb;">●</span> &nbsp;Rumah sakit: <code style="color:#dc2626;">/patients/</code> <strong>501</strong> diganti <code style="color:#dc2626;">/patients/</code> <strong>502</strong> lalu rekam medis orang lain terbuka.</li>
-                  <li><span style="color:#2563eb;">●</span> &nbsp;Marketplace: <code style="color:#dc2626;">/orders/</code> <strong>9001</strong> diganti, alamat dan nomor HP pembeli lain bocor.</li>
+                <ul style="list-style:none;display:flex;flex-direction:column;gap:10px;font-size:14.5px;color:#1c1917;">
+                  <li><span style="color:#c8102e;">●</span> &nbsp;Rumah sakit: <code style="color:#dc2626;">/patients/</code> <strong>501</strong> diganti <code style="color:#dc2626;">/patients/</code> <strong>502</strong> lalu rekam medis orang lain terbuka.</li>
+                  <li><span style="color:#c8102e;">●</span> &nbsp;Marketplace: <code style="color:#dc2626;">/orders/</code> <strong>9001</strong> diganti, alamat dan nomor HP pembeli lain bocor.</li>
                 </ul>
               </div>
             </div>
@@ -515,7 +515,7 @@ HTTP/1.1 200 OK
                   <span style="width:34px;height:34px;border-radius:50%;background:#dc2626;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:16px;">✕</span>
                   <h4 style="font-size:18px;font-weight:800;color:#dc2626;">Dampak</h4>
                 </div>
-                <ul style="list-style:none;display:flex;flex-direction:column;gap:10px;font-size:14.5px;color:#1e293b;">
+                <ul style="list-style:none;display:flex;flex-direction:column;gap:10px;font-size:14.5px;color:#1c1917;">
                   <li><span style="color:#dc2626;">●</span> &nbsp;Pelanggaran <strong>privasi</strong> &amp; kerahasiaan data pengguna</li>
                   <li><span style="color:#dc2626;">●</span> &nbsp;Data bisa <strong>diubah/dihapus</strong> , bukan hanya dibaca</li>
                   <li><span style="color:#dc2626;">●</span> &nbsp;Reputasi institusi turun; potensi sanksi hukum</li>
@@ -546,12 +546,12 @@ HTTP/1.1 200 OK
             <div style="display:flex;flex-direction:column;justify-content:space-between;">
               <svg viewBox="0 0 820 465" width="100%" height="445" style="overflow:visible;">
                 <defs>
-                  <marker id="arr-blk" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,1 L7,4 L0,7 Z" fill="#1e293b"/></marker>
+                  <marker id="arr-blk" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,1 L7,4 L0,7 Z" fill="#1c1917"/></marker>
                   <marker id="arr-grn" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,1 L7,4 L0,7 Z" fill="#16a34a"/></marker>
                   <marker id="arr-red" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,1 L7,4 L0,7 Z" fill="#dc2626"/></marker>
                 </defs>
                 <!-- Actors -->
-                <rect x="20" y="4" width="160" height="40" rx="12" fill="#4388e8"/>
+                <rect x="20" y="4" width="160" height="40" rx="12" fill="#c8102e"/>
                 <text x="100" y="29" text-anchor="middle" fill="#fff" font-size="13.5" font-weight="700">App Andi (Mobile)</text>
                 <rect x="330" y="4" width="160" height="40" rx="12" fill="#f0ad65"/>
                 <text x="410" y="29" text-anchor="middle" fill="#101827" font-size="13.5" font-weight="700">API Server</text>
@@ -559,32 +559,32 @@ HTTP/1.1 200 OK
                 <text x="720" y="29" text-anchor="middle" fill="#fff" font-size="13.5" font-weight="700">Database</text>
 
                 <!-- Lifelines -->
-                <line x1="100" y1="46" x2="100" y2="455" stroke="#94a3b8" stroke-width="2" stroke-dasharray="6 6"/>
-                <line x1="410" y1="46" x2="410" y2="455" stroke="#94a3b8" stroke-width="2" stroke-dasharray="6 6"/>
-                <line x1="720" y1="46" x2="720" y2="455" stroke="#94a3b8" stroke-width="2" stroke-dasharray="6 6"/>
+                <line x1="100" y1="46" x2="100" y2="455" stroke="#78716c" stroke-width="2" stroke-dasharray="6 6"/>
+                <line x1="410" y1="46" x2="410" y2="455" stroke="#78716c" stroke-width="2" stroke-dasharray="6 6"/>
+                <line x1="720" y1="46" x2="720" y2="455" stroke="#78716c" stroke-width="2" stroke-dasharray="6 6"/>
 
                 <g id="s7-step-1" class="seq-step-group">
-                  <circle cx="85" cy="84" r="11" fill="#4388e8"/><text x="85" y="88" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">1</text>
-                  <line x1="104" y1="84" x2="404" y2="84" stroke="#1e293b" stroke-width="2.2" marker-end="url(#arr-blk)"/>
-                  <text x="255" y="76" text-anchor="middle" fill="#0f172a" font-size="12.5" font-weight="600">POST /login (andi)</text>
+                  <circle cx="85" cy="84" r="11" fill="#c8102e"/><text x="85" y="88" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">1</text>
+                  <line x1="104" y1="84" x2="404" y2="84" stroke="#1c1917" stroke-width="2.2" marker-end="url(#arr-blk)"/>
+                  <text x="255" y="76" text-anchor="middle" fill="#111111" font-size="12.5" font-weight="600">POST /login (andi)</text>
                 </g>
 
                 <g id="s7-step-2" class="seq-step-group">
                   <circle cx="426" cy="134" r="11" fill="#16a34a"/><text x="426" y="138" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">2</text>
                   <line x1="406" y1="134" x2="106" y2="134" stroke="#16a34a" stroke-width="2.2" stroke-dasharray="5 5" marker-end="url(#arr-grn)"/>
-                  <text x="255" y="126" text-anchor="middle" fill="#0f172a" font-size="12.5" font-weight="600">200 { access_token: JWT }</text>
+                  <text x="255" y="126" text-anchor="middle" fill="#111111" font-size="12.5" font-weight="600">200 { access_token: JWT }</text>
                 </g>
 
                 <g id="s7-step-3" class="seq-step-group">
-                  <circle cx="85" cy="184" r="11" fill="#4388e8"/><text x="85" y="188" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">3</text>
-                  <line x1="104" y1="184" x2="404" y2="184" stroke="#1e293b" stroke-width="2.2" marker-end="url(#arr-blk)"/>
-                  <text x="255" y="176" text-anchor="middle" fill="#0f172a" font-size="12.5" font-weight="600">GET /invoices/101 + Bearer</text>
+                  <circle cx="85" cy="184" r="11" fill="#c8102e"/><text x="85" y="188" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">3</text>
+                  <line x1="104" y1="184" x2="404" y2="184" stroke="#1c1917" stroke-width="2.2" marker-end="url(#arr-blk)"/>
+                  <text x="255" y="176" text-anchor="middle" fill="#111111" font-size="12.5" font-weight="600">GET /invoices/101 + Bearer</text>
                 </g>
 
                 <g id="s7-step-4" class="seq-step-group">
                   <circle cx="426" cy="234" r="11" fill="#16a34a"/><text x="426" y="238" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">4</text>
                   <line x1="406" y1="234" x2="106" y2="234" stroke="#16a34a" stroke-width="2.2" stroke-dasharray="5 5" marker-end="url(#arr-grn)"/>
-                  <text x="255" y="226" text-anchor="middle" fill="#0f172a" font-size="12.5" font-weight="600">200 tagihan Andi (sah)</text>
+                  <text x="255" y="226" text-anchor="middle" fill="#111111" font-size="12.5" font-weight="600">200 tagihan Andi (sah)</text>
                 </g>
 
                 <g id="s7-step-5" class="seq-step-group">
@@ -626,15 +626,15 @@ HTTP/1.1 200 OK
             <div style="display:flex;flex-direction:column;gap:12px;">
               <div style="background:#dcfce7;border-left:5px solid #16a34a;border-radius:10px;padding:12px 14px;">
                 <div style="font-size:14px;font-weight:800;color:#15803d;margin-bottom:4px;">Token Valid</div>
-                <div style="font-size:12px;color:#1e293b;line-height:1.45;">Token Andi memang benar dan masih berlaku. Namun, token hanya membuktikan identitas Andi, bukan berarti Andi boleh melihat semua tagihan.</div>
+                <div style="font-size:12px;color:#1c1917;line-height:1.45;">Token Andi memang benar dan masih berlaku. Namun, token hanya membuktikan identitas Andi, bukan berarti Andi boleh melihat semua tagihan.</div>
               </div>
               <div style="background:#fee2e2;border-left:5px solid #dc2626;border-radius:10px;padding:12px 14px;">
                 <div style="font-size:14px;font-weight:800;color:#b91c1c;margin-bottom:4px;">Yang Hilang (Langkah 6)</div>
-                <div style="font-size:12px;color:#1e293b;line-height:1.45;">Inilah penyebab utama BOLA. Server tidak memeriksa apakah ID tagihan yang diminta benar-benar milik Andi.<br>Seharusnya server memeriksa:<br>• Siapa yang sedang login?<br>• Siapa pemilik tagihan?<br>• Apakah keduanya cocok?</div>
+                <div style="font-size:12px;color:#1c1917;line-height:1.45;">Inilah penyebab utama BOLA. Server tidak memeriksa apakah ID tagihan yang diminta benar-benar milik Andi.<br>Seharusnya server memeriksa:<br>• Siapa yang sedang login?<br>• Siapa pemilik tagihan?<br>• Apakah keduanya cocok?</div>
               </div>
               <div style="background:#fef3c7;border-left:5px solid #d97706;border-radius:10px;padding:12px 14px;">
                 <div style="font-size:14px;font-weight:800;color:#b45309;margin-bottom:4px;">Deteksi</div>
-                <div style="font-size:12px;color:#1e293b;line-height:1.45;">Sistem bisa memantau jika satu akun mencoba mengakses banyak ID tagihan yang berbeda dalam waktu singkat. Aktivitas tersebut bisa menjadi tanda adanya percobaan penyalahgunaan akses.</div>
+                <div style="font-size:12px;color:#1c1917;line-height:1.45;">Sistem bisa memantau jika satu akun mencoba mengakses banyak ID tagihan yang berbeda dalam waktu singkat. Aktivitas tersebut bisa menjadi tanda adanya percobaan penyalahgunaan akses.</div>
               </div>
             </div>
           </div>
@@ -696,7 +696,7 @@ HTTP/1.1 200 OK
             <div style="display:flex;flex-direction:column;justify-content:space-between;">
               <div>
                 <h3 style="font-size:19px;font-weight:800;color:#1e40af;margin-bottom:14px;">Cara Mencegah BOLA</h3>
-                <ol style="list-style:none;display:flex;flex-direction:column;gap:12px;font-size:14.5px;color:#1e293b;">
+                <ol style="list-style:none;display:flex;flex-direction:column;gap:12px;font-size:14.5px;color:#1c1917;">
                   <li><strong>1. Periksa pemilik data:</strong> Pastikan data yang diminta benar-benar milik pengguna.</li>
                   <li><strong>2. Periksa token:</strong> Ambil identitas pengguna dari token login.</li>
                   <li><strong>3. Gunakan ID acak:</strong> Agar ID data tidak mudah ditebak.</li>
@@ -760,15 +760,15 @@ HTTP/1.1 200 OK
               <div class="s9-body">Endpoint <code>/invoices/:id</code> tidak mengecek pemilik. Skrip penyerang memanggil id 1 sampai 5000 memakai satu token sah.</div>
             </div>
             <div class="s9-col">
-              <div class="s9-head" style="background:#1e3a8a;">2. Dampak</div>
+              <div class="s9-head" style="background:#7a0c1e;">2. Dampak</div>
               <div class="s9-body">Tagihan dan data pribadi ribuan mahasiswa bocor. Risiko privasi, reputasi, dan tuntutan hukum.</div>
             </div>
             <div class="s9-col">
-              <div class="s9-head" style="background:#1d4ed8;">3. Cara mendeteksi</div>
+              <div class="s9-head" style="background:#c8102e;">3. Cara mendeteksi</div>
               <div class="s9-body">Log: satu akun mengakses banyak ID berbeda. Lonjakan 403/404. Alarm rate limit dan anomali trafik.</div>
             </div>
             <div class="s9-col">
-              <div class="s9-head" style="background:#2563eb;">4. Cara menangani</div>
+              <div class="s9-head" style="background:#c8102e;">4. Cara menangani</div>
               <div class="s9-body">Patch cek kepemilikan, cabut token akun, terapkan rate limit, audit data yang terlanjur diakses, beri notifikasi.</div>
             </div>
           </div>
@@ -791,26 +791,26 @@ HTTP/1.1 200 OK
           <div class="divider-dots"></div>
           <div class="divider-num-watermark" style="top:138px;left:78px;font-size:210px;">02</div>
           <div class="divider-inner">
-            <div><span class="divider-pill" style="color:#1e3a8a;">BAGIAN 2 DARI 3 | PEMBATAS MATERI</span></div>
+            <div><span class="divider-pill" style="color:#7a0c1e;">BAGIAN 2 DARI 3 | PEMBATAS MATERI</span></div>
             <div class="divider-main-grid">
               <div style="display:flex;flex-direction:column;justify-content:space-between;gap:56px;">
                 <div>
                   <h1 class="divider-h1">OAuth 2.0</h1>
                   <p class="divider-lead">Cara aplikasi mendapat izin terbatas ke API atas nama pengguna, tanpa memegang password.</p>
                 </div>
-                <div style="background:#ffffff;color:#0f172a;border-radius:16px;padding:18px 24px;box-shadow:0 16px 36px rgba(0,0,0,0.2);">
-                  <div style="font-size:11px;font-weight:800;color:#1e3a8a;letter-spacing:0.04em;margin-bottom:4px;">PERTANYAAN KUNCI</div>
-                  <div style="font-size:17px;font-weight:700;color:#0b132b;">Bagaimana aplikasi mendapat izin <span style="color:#2563eb;">tanpa</span> pernah mengetahui password pengguna?</div>
+                <div style="background:#ffffff;color:#111111;border-radius:16px;padding:18px 24px;box-shadow:0 16px 36px rgba(0,0,0,0.2);">
+                  <div style="font-size:11px;font-weight:800;color:#7a0c1e;letter-spacing:0.04em;margin-bottom:4px;">PERTANYAAN KUNCI</div>
+                  <div style="font-size:17px;font-weight:700;color:#111111;">Bagaimana aplikasi mendapat izin <span style="color:#c8102e;">tanpa</span> pernah mengetahui password pengguna?</div>
                 </div>
               </div>
               <div class="divider-right-card">
-                <div class="divider-icon-circle" style="background:#2563eb;">${SVG.key('#fff', 40)}</div>
-                <div style="text-align:center;font-size:16.5px;font-weight:800;color:#1e3a8a;margin-bottom:16px;">Yang akan dibahas</div>
-                <ul style="list-style:none;display:flex;flex-direction:column;gap:12px;font-size:15px;color:#1e293b;">
-                  <li><span style="color:#2563eb;font-weight:800;">●</span> &nbsp;4 peran dalam OAuth 2.0</li>
-                  <li><span style="color:#2563eb;font-weight:800;">●</span> &nbsp;Access token, refresh token, scope</li>
-                  <li><span style="color:#2563eb;font-weight:800;">●</span> &nbsp;Authorization Code + PKCE</li>
-                  <li><span style="color:#2563eb;font-weight:800;">●</span> &nbsp;Penerapan Flutter &amp; web</li>
+                <div class="divider-icon-circle" style="background:#c8102e;">${SVG.key('#fff', 40)}</div>
+                <div style="text-align:center;font-size:16.5px;font-weight:800;color:#7a0c1e;margin-bottom:16px;">Yang akan dibahas</div>
+                <ul style="list-style:none;display:flex;flex-direction:column;gap:12px;font-size:15px;color:#1c1917;">
+                  <li><span style="color:#c8102e;font-weight:800;">●</span> &nbsp;4 peran dalam OAuth 2.0</li>
+                  <li><span style="color:#c8102e;font-weight:800;">●</span> &nbsp;Access token, refresh token, scope</li>
+                  <li><span style="color:#c8102e;font-weight:800;">●</span> &nbsp;Authorization Code + PKCE</li>
+                  <li><span style="color:#c8102e;font-weight:800;">●</span> &nbsp;Penerapan Flutter &amp; web</li>
                 </ul>
               </div>
             </div>
@@ -841,10 +841,10 @@ HTTP/1.1 200 OK
         body: `
           <div class="s11-list">
             <div class="s11-row"><div class="s11-term" style="background:#115e59;">Access token</div><div class="s11-def">Tiket untuk memanggil API. Berumur pendek (menit). Dikirim lewat header Authorization: Bearer.</div></div>
-            <div class="s11-row"><div class="s11-term" style="background:#0f766e;">Refresh token</div><div class="s11-def">Dipakai meminta access token baru tanpa login ulang. Lebih panjang umurnya, simpan dengan sangat aman.</div></div>
-            <div class="s11-row"><div class="s11-term" style="background:#0d9488;">Scope</div><div class="s11-def">Batas izin yang diminta, contoh invoice:read. Prinsip: minta seperlunya (least privilege).</div></div>
-            <div class="s11-row"><div class="s11-term" style="background:#0f766e;">Expiry</div><div class="s11-def">Masa berlaku token. Membatasi kerusakan jika token bocor.</div></div>
-            <div class="s11-row"><div class="s11-term" style="background:#0d9488;">Authorization code</div><div class="s11-def">Kode sementara sekali pakai yang ditukar menjadi token di back-channel.</div></div>
+            <div class="s11-row"><div class="s11-term" style="background:#7a0c1e;">Refresh token</div><div class="s11-def">Dipakai meminta access token baru tanpa login ulang. Lebih panjang umurnya, simpan dengan sangat aman.</div></div>
+            <div class="s11-row"><div class="s11-term" style="background:#7a0c1e;">Scope</div><div class="s11-def">Batas izin yang diminta, contoh invoice:read. Prinsip: minta seperlunya (least privilege).</div></div>
+            <div class="s11-row"><div class="s11-term" style="background:#7a0c1e;">Expiry</div><div class="s11-def">Masa berlaku token. Membatasi kerusakan jika token bocor.</div></div>
+            <div class="s11-row"><div class="s11-term" style="background:#7a0c1e;">Authorization code</div><div class="s11-def">Kode sementara sekali pakai yang ditukar menjadi token di back-channel.</div></div>
             <div class="s11-row"><div class="s11-term" style="background:#115e59;">Redirect URI</div><div class="s11-def">Alamat tujuan kode setelah login. Harus didaftarkan dan dicocokkan persis.</div></div>
           </div>
         `
@@ -871,61 +871,61 @@ HTTP/1.1 200 OK
             <div class="s12-roles">
               <div class="s12-role-card">
                 <div style="display:flex;align-items:center;gap:14px;">
-                  <span style="width:52px;height:52px;border-radius:50%;background:#0f766e;display:flex;align-items:center;justify-content:center;flex-shrink:0;">${SVG.user('#fff', 26)}</span>
+                  <span style="width:52px;height:52px;border-radius:50%;background:#7a0c1e;display:flex;align-items:center;justify-content:center;flex-shrink:0;">${SVG.user('#fff', 26)}</span>
                   <div>
-                    <div style="font-size:17px;font-weight:800;color:#0f172a;">Resource Owner</div>
-                    <div style="font-size:13px;color:#475569;">Pengguna pemilik data</div>
+                    <div style="font-size:17px;font-weight:800;color:#111111;">Resource Owner</div>
+                    <div style="font-size:13px;color:#5c5650;">Pengguna pemilik data</div>
                   </div>
                 </div>
-                <div style="background:#f0fdfa;border:1px solid #99f6e4;border-radius:10px;padding:9px 14px;font-size:13px;color:#0f172a;"><strong>Contoh:</strong> &nbsp;Andi, mahasiswa</div>
+                <div style="background:#f5f2ef;border:1px solid #99f6e4;border-radius:10px;padding:9px 14px;font-size:13px;color:#111111;"><strong>Contoh:</strong> &nbsp;Andi, mahasiswa</div>
               </div>
               <div class="s12-role-card">
                 <div style="display:flex;align-items:center;gap:14px;">
-                  <span style="width:52px;height:52px;border-radius:50%;background:#0d9488;display:flex;align-items:center;justify-content:center;flex-shrink:0;">${SVG.phone('#fff', 26)}</span>
+                  <span style="width:52px;height:52px;border-radius:50%;background:#7a0c1e;display:flex;align-items:center;justify-content:center;flex-shrink:0;">${SVG.phone('#fff', 26)}</span>
                   <div>
-                    <div style="font-size:17px;font-weight:800;color:#0f172a;">Client</div>
-                    <div style="font-size:13px;color:#475569;">Aplikasi yang minta akses</div>
+                    <div style="font-size:17px;font-weight:800;color:#111111;">Client</div>
+                    <div style="font-size:13px;color:#5c5650;">Aplikasi yang minta akses</div>
                   </div>
                 </div>
-                <div style="background:#f0fdfa;border:1px solid #99f6e4;border-radius:10px;padding:9px 14px;font-size:13px;color:#0f172a;"><strong>Contoh:</strong> &nbsp;Aplikasi Flutter / web</div>
+                <div style="background:#f5f2ef;border:1px solid #99f6e4;border-radius:10px;padding:9px 14px;font-size:13px;color:#111111;"><strong>Contoh:</strong> &nbsp;Aplikasi Flutter / web</div>
               </div>
               <div class="s12-role-card">
                 <div style="display:flex;align-items:center;gap:14px;">
                   <span style="width:52px;height:52px;border-radius:50%;background:#115e59;display:flex;align-items:center;justify-content:center;flex-shrink:0;">${SVG.key('#fff', 26)}</span>
                   <div>
-                    <div style="font-size:17px;font-weight:800;color:#0f172a;">Authorization Server</div>
-                    <div style="font-size:13px;color:#475569;">Penerbit token setelah login &amp; izin</div>
+                    <div style="font-size:17px;font-weight:800;color:#111111;">Authorization Server</div>
+                    <div style="font-size:13px;color:#5c5650;">Penerbit token setelah login &amp; izin</div>
                   </div>
                 </div>
-                <div style="background:#f0fdfa;border:1px solid #99f6e4;border-radius:10px;padding:9px 14px;font-size:13px;color:#0f172a;"><strong>Contoh:</strong> &nbsp;auth.kampus.id (mis. Microsoft Entra)</div>
+                <div style="background:#f5f2ef;border:1px solid #99f6e4;border-radius:10px;padding:9px 14px;font-size:13px;color:#111111;"><strong>Contoh:</strong> &nbsp;auth.kampus.id (mis. Microsoft Entra)</div>
               </div>
               <div class="s12-role-card">
                 <div style="display:flex;align-items:center;gap:14px;">
                   <span style="width:52px;height:52px;border-radius:50%;background:#14b8a6;display:flex;align-items:center;justify-content:center;flex-shrink:0;">${SVG.server('#fff', 26)}</span>
                   <div>
-                    <div style="font-size:17px;font-weight:800;color:#0f172a;">Resource Server</div>
-                    <div style="font-size:13px;color:#475569;">API yang menyimpan data</div>
+                    <div style="font-size:17px;font-weight:800;color:#111111;">Resource Server</div>
+                    <div style="font-size:13px;color:#5c5650;">API yang menyimpan data</div>
                   </div>
                 </div>
-                <div style="background:#f0fdfa;border:1px solid #99f6e4;border-radius:10px;padding:9px 14px;font-size:13px;color:#0f172a;"><strong>Contoh:</strong> &nbsp;Invoice API</div>
+                <div style="background:#f5f2ef;border:1px solid #99f6e4;border-radius:10px;padding:9px 14px;font-size:13px;color:#111111;"><strong>Contoh:</strong> &nbsp;Invoice API</div>
               </div>
             </div>
-            <div style="background:#dbeafe;border-radius:16px;padding:18px 20px;display:flex;flex-direction:column;justify-content:space-between;">
+            <div style="background:#fae8ea;border-radius:16px;padding:18px 20px;display:flex;flex-direction:column;justify-content:space-between;">
               <div>
-                <div style="font-size:15px;font-weight:800;color:#1e3a8a;margin-bottom:8px;">Analogi: Akun Google untuk Aplikasi Pihak Ketiga</div>
-                <p style="font-size:12.5px;color:#1e293b;line-height:1.45;margin-bottom:10px;">Ketika pengguna memilih Login dengan Google, Google memberikan izin kepada aplikasi untuk mengakses informasi akun sesuai persetujuan pengguna.</p>
-                <div style="display:flex;flex-direction:column;gap:8px;font-size:12px;color:#1e293b;line-height:1.4;">
+                <div style="font-size:15px;font-weight:800;color:#7a0c1e;margin-bottom:8px;">Analogi: Akun Google untuk Aplikasi Pihak Ketiga</div>
+                <p style="font-size:12.5px;color:#1c1917;line-height:1.45;margin-bottom:10px;">Ketika pengguna memilih Login dengan Google, Google memberikan izin kepada aplikasi untuk mengakses informasi akun sesuai persetujuan pengguna.</p>
+                <div style="display:flex;flex-direction:column;gap:8px;font-size:12px;color:#1c1917;line-height:1.4;">
                   <div>• <strong>Access Token:</strong> Kunci akses yang diberikan Google kepada aplikasi untuk mengambil data pengguna.</div>
                   <div>• <strong>Scope:</strong> Batas izin aplikasi, misalnya hanya boleh melihat nama dan email pengguna.</div>
                   <div>• <strong>Expiry:</strong> Kunci akses memiliki batas waktu dan bisa kedaluwarsa.</div>
                   <div>• <strong>Password:</strong> Aplikasi tidak pernah mengetahui atau menerima password Google pengguna.</div>
                 </div>
               </div>
-              <div style="font-size:12.5px;color:#1e293b;margin-top:8px;"><strong>Intinya:</strong> Aplikasi mendapatkan akses terbatas ke akun Google tanpa harus mengetahui password pengguna.</div>
+              <div style="font-size:12.5px;color:#1c1917;margin-top:8px;"><strong>Intinya:</strong> Aplikasi mendapatkan akses terbatas ke akun Google tanpa harus mengetahui password pengguna.</div>
             </div>
           </div>
-          <div style="margin-top:14px;background:#f0fdfa;border:1.5px solid #5eead4;border-radius:12px;padding:13px 20px;font-size:13.5px;color:#0f172a;">
-            <strong style="color:#0f766e;">Catatan penting:</strong> OAuth 2.0 menjawab "aplikasi <strong>boleh</strong> mengakses apa?" (otorisasi). Untuk "siapa pengguna?" (login/identitas) dipakai <strong style="color:#0f766e;">OpenID Connect</strong> yang berjalan di atas OAuth 2.0.
+          <div style="margin-top:14px;background:#f5f2ef;border:1.5px solid #5eead4;border-radius:12px;padding:13px 20px;font-size:13.5px;color:#111111;">
+            <strong style="color:#7a0c1e;">Catatan penting:</strong> OAuth 2.0 menjawab "aplikasi <strong>boleh</strong> mengakses apa?" (otorisasi). Untuk "siapa pengguna?" (login/identitas) dipakai <strong style="color:#7a0c1e;">OpenID Connect</strong> yang berjalan di atas OAuth 2.0.
           </div>
         `
       })
@@ -951,74 +951,74 @@ HTTP/1.1 200 OK
           <div style="flex:1;display:flex;flex-direction:column;justify-content:space-between;">
             <svg viewBox="0 0 1160 440" width="100%" height="425">
               <defs>
-                <marker id="o-blk" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,1 L7,4 L0,7 Z" fill="#0f172a"/></marker>
+                <marker id="o-blk" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,1 L7,4 L0,7 Z" fill="#111111"/></marker>
                 <marker id="o-grn" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,1 L7,4 L0,7 Z" fill="#059669"/></marker>
               </defs>
               <!-- Actors (OAuth Teal & Deep Slate) -->
-              <rect x="30" y="4" width="185" height="40" rx="12" fill="#334155"/>
+              <rect x="30" y="4" width="185" height="40" rx="12" fill="#2d2926"/>
               <text x="122" y="29" text-anchor="middle" fill="#fff" font-size="13.5" font-weight="700">Pengguna</text>
 
-              <rect x="315" y="4" width="185" height="40" rx="12" fill="#0f766e"/>
+              <rect x="315" y="4" width="185" height="40" rx="12" fill="#7a0c1e"/>
               <text x="407" y="29" text-anchor="middle" fill="#fff" font-size="13.5" font-weight="700">Aplikasi (Web/Flutter)</text>
 
               <rect x="640" y="4" width="185" height="40" rx="12" fill="#115e59"/>
               <text x="732" y="29" text-anchor="middle" fill="#fff" font-size="13.5" font-weight="700">Auth Server</text>
 
-              <rect x="925" y="4" width="185" height="40" rx="12" fill="#1d4ed8"/>
+              <rect x="925" y="4" width="185" height="40" rx="12" fill="#c8102e"/>
               <text x="1017" y="29" text-anchor="middle" fill="#fff" font-size="13.5" font-weight="700">Resource API</text>
 
               <!-- Lifelines -->
-              <line x1="122" y1="46" x2="122" y2="432" stroke="#94a3b8" stroke-width="2" stroke-dasharray="6 6"/>
-              <line x1="407" y1="46" x2="407" y2="432" stroke="#94a3b8" stroke-width="2" stroke-dasharray="6 6"/>
-              <line x1="732" y1="46" x2="732" y2="432" stroke="#94a3b8" stroke-width="2" stroke-dasharray="6 6"/>
-              <line x1="1017" y1="46" x2="1017" y2="432" stroke="#94a3b8" stroke-width="2" stroke-dasharray="6 6"/>
+              <line x1="122" y1="46" x2="122" y2="432" stroke="#78716c" stroke-width="2" stroke-dasharray="6 6"/>
+              <line x1="407" y1="46" x2="407" y2="432" stroke="#78716c" stroke-width="2" stroke-dasharray="6 6"/>
+              <line x1="732" y1="46" x2="732" y2="432" stroke="#78716c" stroke-width="2" stroke-dasharray="6 6"/>
+              <line x1="1017" y1="46" x2="1017" y2="432" stroke="#78716c" stroke-width="2" stroke-dasharray="6 6"/>
 
               <g id="s13-step-1" class="seq-step-group">
-                <circle cx="391" cy="84" r="11" fill="#0d9488"/><text x="391" y="88" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">1</text>
-                <line x1="411" y1="84" x2="726" y2="84" stroke="#0f172a" stroke-width="2.2" marker-end="url(#o-blk)"/>
-                <text x="570" y="76" text-anchor="middle" fill="#0f172a" font-size="13" font-weight="600">/authorize + code_challenge + scope</text>
+                <circle cx="391" cy="84" r="11" fill="#7a0c1e"/><text x="391" y="88" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">1</text>
+                <line x1="411" y1="84" x2="726" y2="84" stroke="#111111" stroke-width="2.2" marker-end="url(#o-blk)"/>
+                <text x="570" y="76" text-anchor="middle" fill="#111111" font-size="13" font-weight="600">/authorize + code_challenge + scope</text>
               </g>
 
               <g id="s13-step-2" class="seq-step-group">
-                <circle cx="748" cy="132" r="11" fill="#0d9488"/><text x="748" y="136" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">2</text>
-                <line x1="728" y1="132" x2="128" y2="132" stroke="#0f172a" stroke-width="2" stroke-dasharray="5 5" marker-end="url(#o-blk)"/>
-                <text x="425" y="124" text-anchor="middle" fill="#0f172a" font-size="13" font-weight="600">tampilkan login &amp; persetujuan</text>
+                <circle cx="748" cy="132" r="11" fill="#7a0c1e"/><text x="748" y="136" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">2</text>
+                <line x1="728" y1="132" x2="128" y2="132" stroke="#111111" stroke-width="2" stroke-dasharray="5 5" marker-end="url(#o-blk)"/>
+                <text x="425" y="124" text-anchor="middle" fill="#111111" font-size="13" font-weight="600">tampilkan login &amp; persetujuan</text>
               </g>
 
               <g id="s13-step-3" class="seq-step-group">
-                <circle cx="106" cy="180" r="11" fill="#0d9488"/><text x="106" y="184" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">3</text>
-                <line x1="126" y1="180" x2="726" y2="180" stroke="#0f172a" stroke-width="2.2" marker-end="url(#o-blk)"/>
-                <text x="425" y="172" text-anchor="middle" fill="#0f172a" font-size="13" font-weight="600">login + izinkan (consent)</text>
+                <circle cx="106" cy="180" r="11" fill="#7a0c1e"/><text x="106" y="184" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">3</text>
+                <line x1="126" y1="180" x2="726" y2="180" stroke="#111111" stroke-width="2.2" marker-end="url(#o-blk)"/>
+                <text x="425" y="172" text-anchor="middle" fill="#111111" font-size="13" font-weight="600">login + izinkan (consent)</text>
               </g>
 
               <g id="s13-step-4" class="seq-step-group">
-                <circle cx="748" cy="228" r="11" fill="#0d9488"/><text x="748" y="232" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">4</text>
-                <line x1="728" y1="228" x2="413" y2="228" stroke="#0f172a" stroke-width="2" stroke-dasharray="5 5" marker-end="url(#o-blk)"/>
-                <text x="570" y="220" text-anchor="middle" fill="#0f172a" font-size="13" font-weight="600">redirect + authorization code</text>
+                <circle cx="748" cy="228" r="11" fill="#7a0c1e"/><text x="748" y="232" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">4</text>
+                <line x1="728" y1="228" x2="413" y2="228" stroke="#111111" stroke-width="2" stroke-dasharray="5 5" marker-end="url(#o-blk)"/>
+                <text x="570" y="220" text-anchor="middle" fill="#111111" font-size="13" font-weight="600">redirect + authorization code</text>
               </g>
 
               <g id="s13-step-5" class="seq-step-group">
-                <circle cx="391" cy="276" r="11" fill="#1d4ed8"/><text x="391" y="280" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">5</text>
-                <line x1="411" y1="276" x2="726" y2="276" stroke="#0f172a" stroke-width="2.2" marker-end="url(#o-blk)"/>
-                <text x="570" y="268" text-anchor="middle" fill="#0f172a" font-size="13" font-weight="600">/token + code + code_verifier</text>
+                <circle cx="391" cy="276" r="11" fill="#c8102e"/><text x="391" y="280" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">5</text>
+                <line x1="411" y1="276" x2="726" y2="276" stroke="#111111" stroke-width="2.2" marker-end="url(#o-blk)"/>
+                <text x="570" y="268" text-anchor="middle" fill="#111111" font-size="13" font-weight="600">/token + code + code_verifier</text>
               </g>
 
               <g id="s13-step-6" class="seq-step-group">
-                <circle cx="748" cy="324" r="11" fill="#1d4ed8"/><text x="748" y="328" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">6</text>
+                <circle cx="748" cy="324" r="11" fill="#c8102e"/><text x="748" y="328" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">6</text>
                 <line x1="728" y1="324" x2="413" y2="324" stroke="#059669" stroke-width="2.2" stroke-dasharray="5 5" marker-end="url(#o-grn)"/>
-                <text x="570" y="316" text-anchor="middle" fill="#0f172a" font-size="13" font-weight="600">access_token (+ refresh_token)</text>
+                <text x="570" y="316" text-anchor="middle" fill="#111111" font-size="13" font-weight="600">access_token (+ refresh_token)</text>
               </g>
 
               <g id="s13-step-7" class="seq-step-group">
-                <circle cx="391" cy="372" r="11" fill="#0f766e"/><text x="391" y="376" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">7</text>
-                <line x1="411" y1="372" x2="1011" y2="372" stroke="#0f172a" stroke-width="2.2" marker-end="url(#o-blk)"/>
-                <text x="710" y="364" text-anchor="middle" fill="#0f172a" font-size="13" font-weight="600">GET /invoices &nbsp;Bearer access_token</text>
+                <circle cx="391" cy="372" r="11" fill="#7a0c1e"/><text x="391" y="376" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">7</text>
+                <line x1="411" y1="372" x2="1011" y2="372" stroke="#111111" stroke-width="2.2" marker-end="url(#o-blk)"/>
+                <text x="710" y="364" text-anchor="middle" fill="#111111" font-size="13" font-weight="600">GET /invoices &nbsp;Bearer access_token</text>
               </g>
 
               <g id="s13-step-8" class="seq-step-group">
                 <circle cx="1033" cy="418" r="11" fill="#059669"/><text x="1033" y="422" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">8</text>
                 <line x1="1013" y1="418" x2="413" y2="418" stroke="#059669" stroke-width="2.2" stroke-dasharray="5 5" marker-end="url(#o-grn)"/>
-                <text x="710" y="410" text-anchor="middle" fill="#0f172a" font-size="13" font-weight="600">200 data (token divalidasi dulu)</text>
+                <text x="710" y="410" text-anchor="middle" fill="#111111" font-size="13" font-weight="600">200 data (token divalidasi dulu)</text>
               </g>
             </svg>
             <div class="anim-controls-bar" style="margin-top:2px;">
@@ -1032,8 +1032,8 @@ HTTP/1.1 200 OK
               </div>
             </div>
             <div style="display:flex;gap:12px;margin-top:4px;">
-              <span style="background:#0d9488;color:#fff;padding:4px 14px;border-radius:999px;font-size:11.5px;font-weight:700;">A Minta izin (1-4)</span>
-              <span style="background:#1d4ed8;color:#fff;padding:4px 14px;border-radius:999px;font-size:11.5px;font-weight:700;">B Tukar kode jadi token (5-6)</span>
+              <span style="background:#7a0c1e;color:#fff;padding:4px 14px;border-radius:999px;font-size:11.5px;font-weight:700;">A Minta izin (1-4)</span>
+              <span style="background:#c8102e;color:#fff;padding:4px 14px;border-radius:999px;font-size:11.5px;font-weight:700;">B Tukar kode jadi token (5-6)</span>
               <span style="background:#059669;color:#fff;padding:4px 14px;border-radius:999px;font-size:11.5px;font-weight:700;">C Pakai token (7-8)</span>
             </div>
           </div>
@@ -1090,51 +1090,51 @@ HTTP/1.1 200 OK
             <!-- Architecture Diagram (5 Animated Stages) -->
             <svg viewBox="0 0 1160 176" width="100%" height="168">
               <defs>
-                <marker id="a-blk" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,1 L7,4 L0,7 Z" fill="#0f172a"/></marker>
-                <marker id="a-blu" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,1 L7,4 L0,7 Z" fill="#0d9488"/></marker>
+                <marker id="a-blk" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,1 L7,4 L0,7 Z" fill="#111111"/></marker>
+                <marker id="a-blu" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,1 L7,4 L0,7 Z" fill="#7a0c1e"/></marker>
               </defs>
               <!-- Auth Server -->
-              <rect x="315" y="4" width="195" height="52" rx="14" fill="#fff" stroke="#0d9488" stroke-width="2.5"/>
-              <text x="425" y="36" text-anchor="middle" fill="#0f172a" font-size="15" font-weight="700">Auth Server</text>
-              <circle cx="348" cy="30" r="9" fill="none" stroke="#0d9488" stroke-width="2.5"/>
-              <line x1="354" y1="36" x2="364" y2="45" stroke="#0d9488" stroke-width="2.5"/>
+              <rect x="315" y="4" width="195" height="52" rx="14" fill="#fff" stroke="#7a0c1e" stroke-width="2.5"/>
+              <text x="425" y="36" text-anchor="middle" fill="#111111" font-size="15" font-weight="700">Auth Server</text>
+              <circle cx="348" cy="30" r="9" fill="none" stroke="#7a0c1e" stroke-width="2.5"/>
+              <line x1="354" y1="36" x2="364" y2="45" stroke="#7a0c1e" stroke-width="2.5"/>
 
               <!-- Bottom 4 nodes -->
-              <rect x="10" y="96" width="205" height="68" rx="14" fill="#fff" stroke="#0d9488" stroke-width="2.5"/>
-              <text x="112" y="135" text-anchor="middle" fill="#0f172a" font-size="15" font-weight="700">App Flutter / Web</text>
+              <rect x="10" y="96" width="205" height="68" rx="14" fill="#fff" stroke="#7a0c1e" stroke-width="2.5"/>
+              <text x="112" y="135" text-anchor="middle" fill="#111111" font-size="15" font-weight="700">App Flutter / Web</text>
 
-              <rect x="315" y="96" width="195" height="68" rx="14" fill="#fff" stroke="#1d4ed8" stroke-width="2.5"/>
-              <text x="412" y="135" text-anchor="middle" fill="#0f172a" font-size="15" font-weight="700">API Gateway</text>
+              <rect x="315" y="96" width="195" height="68" rx="14" fill="#fff" stroke="#c8102e" stroke-width="2.5"/>
+              <text x="412" y="135" text-anchor="middle" fill="#111111" font-size="15" font-weight="700">API Gateway</text>
 
-              <rect x="615" y="96" width="205" height="68" rx="14" fill="#fff" stroke="#0f766e" stroke-width="2.5"/>
-              <text x="718" y="135" text-anchor="middle" fill="#0f172a" font-size="15" font-weight="700">Invoice Service</text>
+              <rect x="615" y="96" width="205" height="68" rx="14" fill="#fff" stroke="#7a0c1e" stroke-width="2.5"/>
+              <text x="718" y="135" text-anchor="middle" fill="#111111" font-size="15" font-weight="700">Invoice Service</text>
 
-              <rect x="920" y="96" width="205" height="68" rx="14" fill="#fff" stroke="#0f172a" stroke-width="2.5"/>
-              <text x="1022" y="135" text-anchor="middle" fill="#0f172a" font-size="15" font-weight="700">Database</text>
+              <rect x="920" y="96" width="205" height="68" rx="14" fill="#fff" stroke="#111111" stroke-width="2.5"/>
+              <text x="1022" y="135" text-anchor="middle" fill="#111111" font-size="15" font-weight="700">Database</text>
 
               <!-- 5 Animated Flow Arrows -->
               <g id="s14-step-1" class="s14-node">
-                <line x1="170" y1="94" x2="310" y2="36" stroke="#0d9488" stroke-width="2.4" stroke-dasharray="5 5" marker-end="url(#a-blu)"/>
-                <text x="192" y="56" fill="#0f766e" font-size="12" font-weight="700">1. login OAuth + PKCE</text>
+                <line x1="170" y1="94" x2="310" y2="36" stroke="#7a0c1e" stroke-width="2.4" stroke-dasharray="5 5" marker-end="url(#a-blu)"/>
+                <text x="192" y="56" fill="#7a0c1e" font-size="12" font-weight="700">1. login OAuth + PKCE</text>
               </g>
 
               <g id="s14-step-2" class="s14-node">
-                <line x1="217" y1="130" x2="310" y2="130" stroke="#0f172a" stroke-width="2.4" marker-end="url(#a-blk)"/>
-                <text x="263" y="120" text-anchor="middle" fill="#0f172a" font-size="12" font-weight="700">2. Bearer</text>
+                <line x1="217" y1="130" x2="310" y2="130" stroke="#111111" stroke-width="2.4" marker-end="url(#a-blk)"/>
+                <text x="263" y="120" text-anchor="middle" fill="#111111" font-size="12" font-weight="700">2. Bearer</text>
               </g>
 
               <g id="s14-step-3" class="s14-node">
-                <line x1="412" y1="94" x2="412" y2="61" stroke="#0d9488" stroke-width="2.2" stroke-dasharray="5 5" marker-end="url(#a-blu)"/>
-                <text x="422" y="82" fill="#0f766e" font-size="12" font-weight="700">3. cek JWT/JWKS</text>
+                <line x1="412" y1="94" x2="412" y2="61" stroke="#7a0c1e" stroke-width="2.2" stroke-dasharray="5 5" marker-end="url(#a-blu)"/>
+                <text x="422" y="82" fill="#7a0c1e" font-size="12" font-weight="700">3. cek JWT/JWKS</text>
               </g>
 
               <g id="s14-step-4" class="s14-node">
-                <line x1="512" y1="130" x2="610" y2="130" stroke="#0f172a" stroke-width="2.4" marker-end="url(#a-blk)"/>
-                <text x="561" y="120" text-anchor="middle" fill="#0f172a" font-size="12" font-weight="700">4. forward + klaim</text>
+                <line x1="512" y1="130" x2="610" y2="130" stroke="#111111" stroke-width="2.4" marker-end="url(#a-blk)"/>
+                <text x="561" y="120" text-anchor="middle" fill="#111111" font-size="12" font-weight="700">4. forward + klaim</text>
               </g>
 
               <g id="s14-step-5" class="s14-node">
-                <line x1="822" y1="130" x2="915" y2="130" stroke="#0f172a" stroke-width="2.4" marker-end="url(#a-blk)"/>
+                <line x1="822" y1="130" x2="915" y2="130" stroke="#111111" stroke-width="2.4" marker-end="url(#a-blk)"/>
                 <text x="868" y="120" text-anchor="middle" fill="#dc2626" font-size="12" font-weight="800">5. owner = sub</text>
               </g>
             </svg>
@@ -1168,16 +1168,16 @@ WWW-Authenticate: Bearer error="invalid_token"
 <span class="code-cmt"># Gagal: token sah, izin kurang</span>
 HTTP/1.1 403 Forbidden</pre>
               </div>
-              <div style="background:#f0fdfa;border:1.5px solid #5eead4;border-radius:16px;padding:16px 20px;display:flex;flex-direction:column;justify-content:center;">
-                <h4 style="font-size:15.5px;font-weight:800;color:#0f766e;margin-bottom:10px;">Praktik aman di sisi client</h4>
-                <ul style="list-style:none;display:flex;flex-direction:column;gap:9px;font-size:13px;color:#0f172a;line-height:1.45;">
-                  <li><span style="color:#0d9488;">●</span> &nbsp;<strong style="color:#0f766e;">Mobile:</strong> login lewat browser sistem (bukan WebView), simpan token di <strong>Keychain/Keystore</strong> (flutter_secure_storage), bukan SharedPreferences polos.</li>
-                  <li><span style="color:#0d9488;">●</span> &nbsp;<strong style="color:#0f766e;">Web/SPA:</strong> gunakan PKCE; hindari menyimpan refresh token di localStorage.</li>
-                  <li><span style="color:#0d9488;">●</span> &nbsp;<strong style="color:#0f766e;">Gateway:</strong> validasi token, scope, dan rate limit di satu pintu; <strong>service tetap cek kepemilikan objek</strong> .</li>
+              <div style="background:#f5f2ef;border:1.5px solid #5eead4;border-radius:16px;padding:16px 20px;display:flex;flex-direction:column;justify-content:center;">
+                <h4 style="font-size:15.5px;font-weight:800;color:#7a0c1e;margin-bottom:10px;">Praktik aman di sisi client</h4>
+                <ul style="list-style:none;display:flex;flex-direction:column;gap:9px;font-size:13px;color:#111111;line-height:1.45;">
+                  <li><span style="color:#7a0c1e;">●</span> &nbsp;<strong style="color:#7a0c1e;">Mobile:</strong> login lewat browser sistem (bukan WebView), simpan token di <strong>Keychain/Keystore</strong> (flutter_secure_storage), bukan SharedPreferences polos.</li>
+                  <li><span style="color:#7a0c1e;">●</span> &nbsp;<strong style="color:#7a0c1e;">Web/SPA:</strong> gunakan PKCE; hindari menyimpan refresh token di localStorage.</li>
+                  <li><span style="color:#7a0c1e;">●</span> &nbsp;<strong style="color:#7a0c1e;">Gateway:</strong> validasi token, scope, dan rate limit di satu pintu; <strong>service tetap cek kepemilikan objek</strong> .</li>
                 </ul>
               </div>
             </div>
-            <div style="background:#dbeafe;border:1px solid #93c5fd;border-radius:10px;padding:6px 14px;text-align:center;font-size:13px;font-weight:700;color:#1e3a8a;">
+            <div style="background:#fae8ea;border:1px solid #fca5a5;border-radius:10px;padding:6px 14px;text-align:center;font-size:13px;font-weight:700;color:#7a0c1e;">
               PKCE (Proof Key for Code Exchange) – Metode Keamanan Tambahan pada OAuth 2.0.
             </div>
           </div>
@@ -1226,26 +1226,26 @@ HTTP/1.1 403 Forbidden</pre>
           <div class="divider-dots"></div>
           <div class="divider-num-watermark" style="top:138px;left:78px;font-size:210px;">03</div>
           <div class="divider-inner">
-            <div><span class="divider-pill" style="color:#1e3a8a;border:1.5px solid #60a5fa;">BAGIAN 3 DARI 3 | PEMBATAS MATERI</span></div>
+            <div><span class="divider-pill" style="color:#7a0c1e;border:1.5px solid #e63950;">BAGIAN 3 DARI 3 | PEMBATAS MATERI</span></div>
             <div class="divider-main-grid">
               <div style="display:flex;flex-direction:column;justify-content:space-between;gap:56px;">
                 <div>
                   <h1 class="divider-h1">JWT</h1>
                   <p class="divider-lead">JSON Web Token: format token ringkas yang bisa diverifikasi tanpa bertanya ke database.</p>
                 </div>
-                <div style="background:#ffffff;color:#0f172a;border:1.5px solid #93c5fd;border-radius:16px;padding:18px 24px;box-shadow:0 10px 24px rgba(30,58,138,0.1);">
-                  <div style="font-size:11px;font-weight:800;color:#1d4ed8;letter-spacing:0.04em;margin-bottom:4px;">PERTANYAAN KUNCI</div>
-                  <div style="font-size:17px;font-weight:700;color:#0f172a;">Jika isi token bisa dibaca siapa saja, apa yang membuatnya <span style="color:#1d4ed8;">bisa dipercaya</span> ?</div>
+                <div style="background:#ffffff;color:#111111;border:1.5px solid #fca5a5;border-radius:16px;padding:18px 24px;box-shadow:0 10px 24px rgba(30,58,138,0.1);">
+                  <div style="font-size:11px;font-weight:800;color:#c8102e;letter-spacing:0.04em;margin-bottom:4px;">PERTANYAAN KUNCI</div>
+                  <div style="font-size:17px;font-weight:700;color:#111111;">Jika isi token bisa dibaca siapa saja, apa yang membuatnya <span style="color:#c8102e;">bisa dipercaya</span> ?</div>
                 </div>
               </div>
-              <div class="divider-right-card" style="border:1.5px solid #93c5fd;">
-                <div class="divider-icon-circle" style="background:#dbeafe;border:2px solid #60a5fa;">${SVG.shield('#1e3a8a', 40)}</div>
-                <div style="text-align:center;font-size:16.5px;font-weight:800;color:#1e3a8a;margin-bottom:16px;">Yang akan dibahas</div>
-                <ul style="list-style:none;display:flex;flex-direction:column;gap:12px;font-size:15px;color:#1e293b;">
-                  <li><span style="color:#3b82f6;font-weight:800;">●</span> &nbsp;Struktur: header.payload.signature</li>
-                  <li><span style="color:#3b82f6;font-weight:800;">●</span> &nbsp;Claims standar (iss, sub, aud, exp)</li>
-                  <li><span style="color:#3b82f6;font-weight:800;">●</span> &nbsp;JWT bukan enkripsi!</li>
-                  <li><span style="color:#3b82f6;font-weight:800;">●</span> &nbsp;Validasi JWT</li>
+              <div class="divider-right-card" style="border:1.5px solid #fca5a5;">
+                <div class="divider-icon-circle" style="background:#fae8ea;border:2px solid #e63950;">${SVG.shield('#7a0c1e', 40)}</div>
+                <div style="text-align:center;font-size:16.5px;font-weight:800;color:#7a0c1e;margin-bottom:16px;">Yang akan dibahas</div>
+                <ul style="list-style:none;display:flex;flex-direction:column;gap:12px;font-size:15px;color:#1c1917;">
+                  <li><span style="color:#c8102e;font-weight:800;">●</span> &nbsp;Struktur: header.payload.signature</li>
+                  <li><span style="color:#c8102e;font-weight:800;">●</span> &nbsp;Claims standar (iss, sub, aud, exp)</li>
+                  <li><span style="color:#c8102e;font-weight:800;">●</span> &nbsp;JWT bukan enkripsi!</li>
+                  <li><span style="color:#c8102e;font-weight:800;">●</span> &nbsp;Validasi JWT</li>
                 </ul>
               </div>
             </div>
@@ -1273,44 +1273,44 @@ HTTP/1.1 403 Forbidden</pre>
         dotIdx: 2,
         source: 'Sumber: RFC 7519 (JSON Web Token); RFC 7515 (JWS)',
         body: `
-          <div style="background:#0f172a;border:1.5px solid #334155;border-radius:16px;padding:18px 24px;color:#fff;display:flex;justify-content:space-between;align-items:center;">
+          <div style="background:#111111;border:1.5px solid #2d2926;border-radius:16px;padding:18px 24px;color:#fff;display:flex;justify-content:space-between;align-items:center;">
             <div style="font-family:var(--font-mono);font-size:14px;line-height:1.8;">
-              <div style="font-family:var(--font-sans);font-size:11px;color:#94a3b8;font-weight:700;letter-spacing:0.05em;">TOKEN</div>
+              <div style="font-family:var(--font-sans);font-size:11px;color:#78716c;font-weight:700;letter-spacing:0.05em;">TOKEN</div>
               <div style="color:#bae6fd;">eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.</div>
-              <div style="color:#93c5fd;">eyJzdWIiOiJhbmRpIiwic2NvcGUiOiJpbnZvaWNlOnJlYWQiLCJleHAiOjE3OTY5MDM1NjR9.</div>
-              <div style="color:#60a5fa;">VqUNWYRNZzUidCSSYszaVCKOAhYHn4RsgqbV_gWqRI8</div>
+              <div style="color:#fca5a5;">eyJzdWIiOiJhbmRpIiwic2NvcGUiOiJpbnZvaWNlOnJlYWQiLCJleHAiOjE3OTY5MDM1NjR9.</div>
+              <div style="color:#e63950;">VqUNWYRNZzUidCSSYszaVCKOAhYHn4RsgqbV_gWqRI8</div>
             </div>
             <div style="display:flex;flex-direction:column;gap:8px;">
-              <span style="background:#e0f2fe;color:#0f172a;padding:4px 14px;border-radius:999px;font-size:11px;font-weight:800;text-align:center;">HEADER</span>
-              <span style="background:#dbeafe;color:#1e3a8a;padding:4px 14px;border-radius:999px;font-size:11px;font-weight:800;text-align:center;">PAYLOAD</span>
-              <span style="background:#93c5fd;color:#0f172a;padding:4px 14px;border-radius:999px;font-size:11px;font-weight:800;text-align:center;">SIGNATURE</span>
+              <span style="background:#e0f2fe;color:#111111;padding:4px 14px;border-radius:999px;font-size:11px;font-weight:800;text-align:center;">HEADER</span>
+              <span style="background:#fae8ea;color:#7a0c1e;padding:4px 14px;border-radius:999px;font-size:11px;font-weight:800;text-align:center;">PAYLOAD</span>
+              <span style="background:#fca5a5;color:#111111;padding:4px 14px;border-radius:999px;font-size:11px;font-weight:800;text-align:center;">SIGNATURE</span>
             </div>
           </div>
           <div class="s16-cols">
             <div class="s16-card">
-              <div class="s16-head" style="background:#dbeafe;color:#0f172a;border-bottom:1.5px solid #93c5fd;">1. Header</div>
+              <div class="s16-head" style="background:#fae8ea;color:#111111;border-bottom:1.5px solid #fca5a5;">1. Header</div>
               <div class="s16-body">
-                <div style="font-size:14.5px;color:#1e293b;">Metadata token: algoritma tanda tangan dan tipe.</div>
-                <div style="background:#eff6ff;border:1px solid #bfdbfe;border-radius:10px;padding:12px 14px;font-family:var(--font-mono);font-size:12.5px;color:#1e3a8a;">{"alg":"HS256","typ":"JWT"}</div>
+                <div style="font-size:14.5px;color:#1c1917;">Metadata token: algoritma tanda tangan dan tipe.</div>
+                <div style="background:#fdf2f3;border:1px solid #f3d1d6;border-radius:10px;padding:12px 14px;font-family:var(--font-mono);font-size:12.5px;color:#7a0c1e;">{"alg":"HS256","typ":"JWT"}</div>
               </div>
             </div>
             <div class="s16-card">
-              <div class="s16-head" style="background:#bfdbfe;color:#0f172a;border-bottom:1.5px solid #60a5fa;">2. Payload</div>
+              <div class="s16-head" style="background:#f3d1d6;color:#111111;border-bottom:1.5px solid #e63950;">2. Payload</div>
               <div class="s16-body">
-                <div style="font-size:14.5px;color:#1e293b;">Isi klaim (claims): siapa, untuk siapa, kapan kedaluwarsa, izin.</div>
-                <div style="background:#eff6ff;border:1px solid #bfdbfe;border-radius:10px;padding:12px 14px;font-family:var(--font-mono);font-size:12px;color:#1e3a8a;">{"sub":"andi","scope":"invoice:read","exp":...}</div>
+                <div style="font-size:14.5px;color:#1c1917;">Isi klaim (claims): siapa, untuk siapa, kapan kedaluwarsa, izin.</div>
+                <div style="background:#fdf2f3;border:1px solid #f3d1d6;border-radius:10px;padding:12px 14px;font-family:var(--font-mono);font-size:12px;color:#7a0c1e;">{"sub":"andi","scope":"invoice:read","exp":...}</div>
               </div>
             </div>
             <div class="s16-card">
-              <div class="s16-head" style="background:#93c5fd;color:#0f172a;border-bottom:1.5px solid #3b82f6;">3. Signature</div>
+              <div class="s16-head" style="background:#fca5a5;color:#111111;border-bottom:1.5px solid #c8102e;">3. Signature</div>
               <div class="s16-body">
-                <div style="font-size:14.5px;color:#1e293b;">Bukti keaslian dan keutuhan: HMAC/RSA dari header.payload dengan kunci server.</div>
-                <div style="background:#eff6ff;border:1px solid #bfdbfe;border-radius:10px;padding:12px 14px;font-family:var(--font-mono);font-size:12px;color:#1e3a8a;">HMAC-SHA256(header.payload, SECRET)</div>
+                <div style="font-size:14.5px;color:#1c1917;">Bukti keaslian dan keutuhan: HMAC/RSA dari header.payload dengan kunci server.</div>
+                <div style="background:#fdf2f3;border:1px solid #f3d1d6;border-radius:10px;padding:12px 14px;font-family:var(--font-mono);font-size:12px;color:#7a0c1e;">HMAC-SHA256(header.payload, SECRET)</div>
               </div>
             </div>
           </div>
-          <div style="margin-top:14px;background:#dbeafe;border:1.5px solid #60a5fa;border-radius:12px;padding:13px 20px;font-size:13.5px;color:#0f172a;">
-            <strong>Rumus:</strong> <strong style="color:#1e3a8a;">token = base64url(header) + "." + base64url(payload) + "." + signature</strong> . Header dan payload hanya <strong style="color:#1e3a8a;">di-encode</strong> (Base64URL), bukan dienkripsi.
+          <div style="margin-top:14px;background:#fae8ea;border:1.5px solid #e63950;border-radius:12px;padding:13px 20px;font-size:13.5px;color:#111111;">
+            <strong>Rumus:</strong> <strong style="color:#7a0c1e;">token = base64url(header) + "." + base64url(payload) + "." + signature</strong> . Header dan payload hanya <strong style="color:#7a0c1e;">di-encode</strong> (Base64URL), bukan dienkripsi.
           </div>
         `
       })
@@ -1351,18 +1351,18 @@ HTTP/1.1 403 Forbidden</pre>
 // = access token berumur 15 menit</span></pre>
             </div>
             <div class="s17-claims-list">
-              <div class="s17-claim-row"><span class="s17-claim-pill" style="background:#dbeafe;color:#1e3a8a;border:1px solid #60a5fa;">iss</span><span style="font-size:13.5px;">Issuer: siapa yang menerbitkan token</span></div>
-              <div class="s17-claim-row"><span class="s17-claim-pill" style="background:#dbeafe;color:#1e3a8a;border:1px solid #60a5fa;">sub</span><span style="font-size:13.5px;">Subject: ID pengguna (jangan taruh data sensitif)</span></div>
-              <div class="s17-claim-row"><span class="s17-claim-pill" style="background:#dbeafe;color:#1e3a8a;border:1px solid #60a5fa;">aud</span><span style="font-size:13.5px;">Audience: API tujuan token</span></div>
-              <div class="s17-claim-row"><span class="s17-claim-pill" style="background:#dbeafe;color:#1e3a8a;border:1px solid #60a5fa;">scope</span><span style="font-size:13.5px;">Izin yang diberikan (klaim OAuth)</span></div>
-              <div class="s17-claim-row"><span class="s17-claim-pill" style="background:#dbeafe;color:#1e3a8a;border:1px solid #60a5fa;">iat / nbf</span><span style="font-size:13.5px;">Waktu diterbitkan / mulai berlaku</span></div>
-              <div class="s17-claim-row"><span class="s17-claim-pill" style="background:#dbeafe;color:#1e3a8a;border:1px solid #60a5fa;">exp</span><span style="font-size:13.5px;">Waktu kedaluwarsa (wajib dicek)</span></div>
-              <div class="s17-claim-row"><span class="s17-claim-pill" style="background:#dbeafe;color:#1e3a8a;border:1px solid #60a5fa;">jti</span><span style="font-size:13.5px;">ID unik token (untuk revoke/denylist)</span></div>
+              <div class="s17-claim-row"><span class="s17-claim-pill" style="background:#fae8ea;color:#7a0c1e;border:1px solid #e63950;">iss</span><span style="font-size:13.5px;">Issuer: siapa yang menerbitkan token</span></div>
+              <div class="s17-claim-row"><span class="s17-claim-pill" style="background:#fae8ea;color:#7a0c1e;border:1px solid #e63950;">sub</span><span style="font-size:13.5px;">Subject: ID pengguna (jangan taruh data sensitif)</span></div>
+              <div class="s17-claim-row"><span class="s17-claim-pill" style="background:#fae8ea;color:#7a0c1e;border:1px solid #e63950;">aud</span><span style="font-size:13.5px;">Audience: API tujuan token</span></div>
+              <div class="s17-claim-row"><span class="s17-claim-pill" style="background:#fae8ea;color:#7a0c1e;border:1px solid #e63950;">scope</span><span style="font-size:13.5px;">Izin yang diberikan (klaim OAuth)</span></div>
+              <div class="s17-claim-row"><span class="s17-claim-pill" style="background:#fae8ea;color:#7a0c1e;border:1px solid #e63950;">iat / nbf</span><span style="font-size:13.5px;">Waktu diterbitkan / mulai berlaku</span></div>
+              <div class="s17-claim-row"><span class="s17-claim-pill" style="background:#fae8ea;color:#7a0c1e;border:1px solid #e63950;">exp</span><span style="font-size:13.5px;">Waktu kedaluwarsa (wajib dicek)</span></div>
+              <div class="s17-claim-row"><span class="s17-claim-pill" style="background:#fae8ea;color:#7a0c1e;border:1px solid #e63950;">jti</span><span style="font-size:13.5px;">ID unik token (untuk revoke/denylist)</span></div>
             </div>
           </div>
-          <div style="margin-top:12px;background:#dbeafe;border:1.5px solid #93c5fd;border-radius:14px;padding:13px 22px;">
-            <div style="font-size:14.5px;font-weight:800;color:#1e3a8a;margin-bottom:4px;">Apa kaitannya dengan API Security?</div>
-            <div style="font-size:13px;color:#0f172a;line-height:1.5;">
+          <div style="margin-top:12px;background:#fae8ea;border:1.5px solid #fca5a5;border-radius:14px;padding:13px 22px;">
+            <div style="font-size:14.5px;font-weight:800;color:#7a0c1e;margin-bottom:4px;">Apa kaitannya dengan API Security?</div>
+            <div style="font-size:13px;color:#111111;line-height:1.5;">
               • <strong>sub</strong> dari token dipakai untuk mengecek kepemilikan objek (melawan BOLA).<br>
               • <strong>aud</strong> dan <strong>iss</strong> mencegah token milik layanan lain dipakai di API kita.<br>
               • <strong>exp</strong> pendek membatasi dampak jika token bocor.
@@ -1389,35 +1389,35 @@ HTTP/1.1 403 Forbidden</pre>
         source: 'Sumber: RFC 7519; RFC 7516 (JWE)',
         body: `
           <div class="pdf-card" style="padding:20px 24px;display:flex;align-items:center;gap:18px;">
-            <div style="background:#eff6ff;border:1.5px solid #93c5fd;border-radius:12px;padding:16px 20px;flex:1;">
-              <div style="font-size:12.5px;font-weight:800;color:#1e3a8a;margin-bottom:4px;">Payload di token</div>
-              <div style="font-family:var(--font-mono);font-size:13px;color:#0f172a;">eyJzdWIiOiJhbmRpIiwic2NvcGUiOiJpbn...</div>
+            <div style="background:#fdf2f3;border:1.5px solid #fca5a5;border-radius:12px;padding:16px 20px;flex:1;">
+              <div style="font-size:12.5px;font-weight:800;color:#7a0c1e;margin-bottom:4px;">Payload di token</div>
+              <div style="font-family:var(--font-mono);font-size:13px;color:#111111;">eyJzdWIiOiJhbmRpIiwic2NvcGUiOiJpbn...</div>
             </div>
             <div style="text-align:center;min-width:110px;">
-              <div style="font-size:11.5px;font-weight:700;color:#0f172a;">Base64 decode</div>
-              <div style="font-size:26px;font-weight:800;color:#2563eb;line-height:1;">━━▶</div>
+              <div style="font-size:11.5px;font-weight:700;color:#111111;">Base64 decode</div>
+              <div style="font-size:26px;font-weight:800;color:#c8102e;line-height:1;">━━▶</div>
               <div style="font-size:12px;font-weight:800;color:#dc2626;">tanpa kunci!</div>
             </div>
             <div style="background:#fef2f2;border:1.5px solid #fca5a5;border-radius:12px;padding:16px 20px;flex:1;">
               <div style="font-size:12.5px;font-weight:800;color:#b91c1c;margin-bottom:4px;">Hasil terbaca</div>
-              <div style="font-family:var(--font-mono);font-size:12.5px;color:#0f172a;">{"sub":"andi",<br>&nbsp;"scope":"invoice:read",<br>&nbsp;"exp":1796903564}</div>
+              <div style="font-family:var(--font-mono);font-size:12.5px;color:#111111;">{"sub":"andi",<br>&nbsp;"scope":"invoice:read",<br>&nbsp;"exp":1796903564}</div>
             </div>
           </div>
           <div class="s18-bottom">
-            <div style="background:#eff6ff;border:1.5px solid #93c5fd;border-radius:16px;padding:20px;">
-              <h4 style="font-size:17px;font-weight:800;color:#1e3a8a;margin-bottom:10px;">JWS (signed)</h4>
-              <p style="font-size:14px;color:#1e293b;line-height:1.5;">Integritas &amp; keaslian. Isi terbaca. Inilah JWT yang paling umum.</p>
+            <div style="background:#fdf2f3;border:1.5px solid #fca5a5;border-radius:16px;padding:20px;">
+              <h4 style="font-size:17px;font-weight:800;color:#7a0c1e;margin-bottom:10px;">JWS (signed)</h4>
+              <p style="font-size:14px;color:#1c1917;line-height:1.5;">Integritas &amp; keaslian. Isi terbaca. Inilah JWT yang paling umum.</p>
             </div>
-            <div style="background:#dbeafe;border:1.5px solid #60a5fa;border-radius:16px;padding:20px;">
-              <h4 style="font-size:17px;font-weight:800;color:#1e3a8a;margin-bottom:10px;">JWE (encrypted)</h4>
-              <p style="font-size:14px;color:#1e293b;line-height:1.5;">Kerahasiaan isi. Hanya penerima berkunci yang bisa membaca. Lebih rumit.</p>
+            <div style="background:#fae8ea;border:1.5px solid #e63950;border-radius:16px;padding:20px;">
+              <h4 style="font-size:17px;font-weight:800;color:#7a0c1e;margin-bottom:10px;">JWE (encrypted)</h4>
+              <p style="font-size:14px;color:#1c1917;line-height:1.5;">Kerahasiaan isi. Hanya penerima berkunci yang bisa membaca. Lebih rumit.</p>
             </div>
             <div style="background:#fef2f2;border:1.5px solid #fca5a5;border-radius:16px;padding:20px;">
               <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;">
                 <span style="width:30px;height:30px;border-radius:50%;background:#dc2626;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;">✕</span>
                 <h4 style="font-size:16px;font-weight:800;color:#b91c1c;">JANGAN taruh</h4>
               </div>
-              <ul style="list-style:none;display:flex;flex-direction:column;gap:8px;font-size:13.5px;color:#1e293b;">
+              <ul style="list-style:none;display:flex;flex-direction:column;gap:8px;font-size:13.5px;color:#1c1917;">
                 <li><span style="color:#dc2626;">●</span> &nbsp;Password / PIN</li>
                 <li><span style="color:#dc2626;">●</span> &nbsp;NIK, nomor kartu</li>
                 <li><span style="color:#dc2626;">●</span> &nbsp;Diagnosis / data medis</li>
@@ -1429,7 +1429,7 @@ HTTP/1.1 403 Forbidden</pre>
                 <span style="width:30px;height:30px;border-radius:50%;background:#16a34a;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;">✓</span>
                 <h4 style="font-size:16px;font-weight:800;color:#15803d;">BOLEH taruh</h4>
               </div>
-              <ul style="list-style:none;display:flex;flex-direction:column;gap:8px;font-size:13.5px;color:#1e293b;">
+              <ul style="list-style:none;display:flex;flex-direction:column;gap:8px;font-size:13.5px;color:#1c1917;">
                 <li><span style="color:#16a34a;">●</span> &nbsp;sub (ID pengguna)</li>
                 <li><span style="color:#16a34a;">●</span> &nbsp;role / scope</li>
                 <li><span style="color:#16a34a;">●</span> &nbsp;iss, aud, exp, iat</li>
@@ -1460,49 +1460,49 @@ HTTP/1.1 403 Forbidden</pre>
         body: `
           <div class="s19-grid">
             <div class="pdf-card" style="padding:22px 26px;display:flex;flex-direction:column;justify-content:flex-start;gap:16px;">
-              <h3 style="font-size:18px;font-weight:800;color:#1e3a8a;margin:0;">Checklist wajib setiap request</h3>
+              <h3 style="font-size:18px;font-weight:800;color:#7a0c1e;margin:0;">Checklist wajib setiap request</h3>
               <div style="display:flex;flex-direction:column;justify-content:space-between;flex:1;gap:10px;">
                 <div style="display:flex;gap:12px;align-items:flex-start;">
                   <span style="width:26px;height:26px;border-radius:50%;background:#16a34a;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;flex-shrink:0;">✓</span>
-                  <div><strong style="font-size:14.5px;">Signature</strong><div style="font-size:13px;color:#475569;">diverifikasi dengan algoritma yang ditetapkan SERVER (tolak alg "none")</div></div>
+                  <div><strong style="font-size:14.5px;">Signature</strong><div style="font-size:13px;color:#5c5650;">diverifikasi dengan algoritma yang ditetapkan SERVER (tolak alg "none")</div></div>
                 </div>
                 <div style="display:flex;gap:12px;align-items:flex-start;">
                   <span style="width:26px;height:26px;border-radius:50%;background:#16a34a;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;flex-shrink:0;">✓</span>
-                  <div><strong style="font-size:14.5px;">exp / nbf</strong><div style="font-size:13px;color:#475569;">belum kedaluwarsa dan sudah berlaku</div></div>
+                  <div><strong style="font-size:14.5px;">exp / nbf</strong><div style="font-size:13px;color:#5c5650;">belum kedaluwarsa dan sudah berlaku</div></div>
                 </div>
                 <div style="display:flex;gap:12px;align-items:flex-start;">
                   <span style="width:26px;height:26px;border-radius:50%;background:#16a34a;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;flex-shrink:0;">✓</span>
-                  <div><strong style="font-size:14.5px;">iss</strong><div style="font-size:13px;color:#475569;">penerbit sesuai yang dipercaya</div></div>
+                  <div><strong style="font-size:14.5px;">iss</strong><div style="font-size:13px;color:#5c5650;">penerbit sesuai yang dipercaya</div></div>
                 </div>
                 <div style="display:flex;gap:12px;align-items:flex-start;">
                   <span style="width:26px;height:26px;border-radius:50%;background:#16a34a;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;flex-shrink:0;">✓</span>
-                  <div><strong style="font-size:14.5px;">aud</strong><div style="font-size:13px;color:#475569;">token memang ditujukan untuk API ini</div></div>
+                  <div><strong style="font-size:14.5px;">aud</strong><div style="font-size:13px;color:#5c5650;">token memang ditujukan untuk API ini</div></div>
                 </div>
                 <div style="display:flex;gap:12px;align-items:flex-start;">
                   <span style="width:26px;height:26px;border-radius:50%;background:#16a34a;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;flex-shrink:0;">✓</span>
-                  <div><strong style="font-size:14.5px;">scope / role</strong><div style="font-size:13px;color:#475569;">cukup untuk endpoint ini</div></div>
+                  <div><strong style="font-size:14.5px;">scope / role</strong><div style="font-size:13px;color:#5c5650;">cukup untuk endpoint ini</div></div>
                 </div>
                 <div style="display:flex;gap:12px;align-items:flex-start;">
                   <span style="width:26px;height:26px;border-radius:50%;background:#f97316;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;flex-shrink:0;">✓</span>
-                  <div><strong style="font-size:14.5px;">Kepemilikan objek</strong><div style="font-size:13px;color:#475569;">owner == sub (melawan BOLA)</div></div>
+                  <div><strong style="font-size:14.5px;">Kepemilikan objek</strong><div style="font-size:13px;color:#5c5650;">owner == sub (melawan BOLA)</div></div>
                 </div>
               </div>
             </div>
             <div style="display:flex;flex-direction:column;gap:18px;">
-              <div style="background:#eff6ff;border:1.5px solid #93c5fd;border-radius:16px;padding:24px 26px;flex:1;">
-                <h3 style="font-size:18px;font-weight:800;color:#1e3a8a;margin-bottom:14px;">HS256 (simetris)</h3>
-                <ul style="list-style:none;display:flex;flex-direction:column;gap:10px;font-size:14.5px;color:#0f172a;">
-                  <li><span style="color:#3b82f6;">●</span> &nbsp;<strong>Satu secret</strong> dipakai menandatangani dan memverifikasi</li>
-                  <li><span style="color:#3b82f6;">●</span> &nbsp;Sederhana, cocok satu layanan</li>
-                  <li><span style="color:#3b82f6;">●</span> &nbsp;Siapa pun yang tahu secret <strong style="color:#1e3a8a;">bisa membuat token</strong></li>
+              <div style="background:#fdf2f3;border:1.5px solid #fca5a5;border-radius:16px;padding:24px 26px;flex:1;">
+                <h3 style="font-size:18px;font-weight:800;color:#7a0c1e;margin-bottom:14px;">HS256 (simetris)</h3>
+                <ul style="list-style:none;display:flex;flex-direction:column;gap:10px;font-size:14.5px;color:#111111;">
+                  <li><span style="color:#c8102e;">●</span> &nbsp;<strong>Satu secret</strong> dipakai menandatangani dan memverifikasi</li>
+                  <li><span style="color:#c8102e;">●</span> &nbsp;Sederhana, cocok satu layanan</li>
+                  <li><span style="color:#c8102e;">●</span> &nbsp;Siapa pun yang tahu secret <strong style="color:#7a0c1e;">bisa membuat token</strong></li>
                 </ul>
               </div>
-              <div style="background:#dbeafe;border:1.5px solid #60a5fa;border-radius:16px;padding:24px 26px;flex:1;">
-                <h3 style="font-size:18px;font-weight:800;color:#1e3a8a;margin-bottom:14px;">RS256 / ES256 (asimetris)</h3>
-                <ul style="list-style:none;display:flex;flex-direction:column;gap:10px;font-size:14.5px;color:#0f172a;">
-                  <li><span style="color:#1d4ed8;">●</span> &nbsp;<strong>Private key</strong> menandatangani, <strong>public key</strong> (JWKS) memverifikasi</li>
-                  <li><span style="color:#1d4ed8;">●</span> &nbsp;Cocok untuk banyak service dan API Gateway</li>
-                  <li><span style="color:#1d4ed8;">●</span> &nbsp;Kunci bisa dirotasi tanpa membagikan rahasia</li>
+              <div style="background:#fae8ea;border:1.5px solid #e63950;border-radius:16px;padding:24px 26px;flex:1;">
+                <h3 style="font-size:18px;font-weight:800;color:#7a0c1e;margin-bottom:14px;">RS256 / ES256 (asimetris)</h3>
+                <ul style="list-style:none;display:flex;flex-direction:column;gap:10px;font-size:14.5px;color:#111111;">
+                  <li><span style="color:#c8102e;">●</span> &nbsp;<strong>Private key</strong> menandatangani, <strong>public key</strong> (JWKS) memverifikasi</li>
+                  <li><span style="color:#c8102e;">●</span> &nbsp;Cocok untuk banyak service dan API Gateway</li>
+                  <li><span style="color:#c8102e;">●</span> &nbsp;Kunci bisa dirotasi tanpa membagikan rahasia</li>
                 </ul>
               </div>
             </div>
@@ -1530,9 +1530,9 @@ HTTP/1.1 403 Forbidden</pre>
           <div style="display:flex;flex-direction:column;gap:10px;flex:1;">
             <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
               <div style="display:flex;align-items:center;gap:8px;font-size:11.5px;">
-                <span style="background:#0d9488;color:#fff;padding:3px 12px;border-radius:999px;font-weight:700;">OAuth 2.0</span>
-                <span style="background:#dbeafe;color:#0f172a;border:1.5px solid #60a5fa;padding:2px 12px;border-radius:999px;font-weight:700;">JWT</span>
-                <span style="background:#1d4ed8;color:#fff;padding:3px 12px;border-radius:999px;font-weight:700;">API Security</span>
+                <span style="background:#7a0c1e;color:#fff;padding:3px 12px;border-radius:999px;font-weight:700;">OAuth 2.0</span>
+                <span style="background:#fae8ea;color:#111111;border:1.5px solid #e63950;padding:2px 12px;border-radius:999px;font-weight:700;">JWT</span>
+                <span style="background:#c8102e;color:#fff;padding:3px 12px;border-radius:999px;font-weight:700;">API Security</span>
               </div>
               <div style="display:flex;gap:5px;flex-wrap:wrap;">
                 <button type="button" class="anim-btn anim-btn-primary s20-scen-btn" data-scen="normal" style="padding:3px 9px;font-size:10.5px;">✓ Normal (Aman)</button>
@@ -1544,17 +1544,17 @@ HTTP/1.1 403 Forbidden</pre>
             </div>
 
             <div style="display:flex;align-items:center;gap:6px;">
-              <div id="s20-card-1" class="s20-step-card" style="flex:1;"><div class="s20-step-head" style="background:#0d9488;padding:7px 11px;">Langkah 1</div><div class="s20-step-body" style="padding:10px 11px;min-height:84px;"><strong style="font-size:14px;">Login &amp; izin</strong><div style="font-size:11.5px;color:#475569;">OAuth 2.0: Code + PKCE</div></div></div>
+              <div id="s20-card-1" class="s20-step-card" style="flex:1;"><div class="s20-step-head" style="background:#7a0c1e;padding:7px 11px;">Langkah 1</div><div class="s20-step-body" style="padding:10px 11px;min-height:84px;"><strong style="font-size:14px;">Login &amp; izin</strong><div style="font-size:11.5px;color:#5c5650;">OAuth 2.0: Code + PKCE</div></div></div>
               <span id="s20-arr-1" class="s5-arrow">→</span>
-              <div id="s20-card-2" class="s20-step-card" style="flex:1;"><div class="s20-step-head" style="background:#bfdbfe;color:#0f172a;border-bottom:1px solid #60a5fa;padding:7px 11px;">Langkah 2</div><div class="s20-step-body" style="padding:10px 11px;min-height:84px;"><strong style="font-size:14px;">Terima token</strong><div style="font-size:11.5px;color:#475569;">JWT access token (+ refresh)</div></div></div>
+              <div id="s20-card-2" class="s20-step-card" style="flex:1;"><div class="s20-step-head" style="background:#f3d1d6;color:#111111;border-bottom:1px solid #e63950;padding:7px 11px;">Langkah 2</div><div class="s20-step-body" style="padding:10px 11px;min-height:84px;"><strong style="font-size:14px;">Terima token</strong><div style="font-size:11.5px;color:#5c5650;">JWT access token (+ refresh)</div></div></div>
               <span id="s20-arr-2" class="s5-arrow">→</span>
-              <div id="s20-card-3" class="s20-step-card" style="flex:1;"><div class="s20-step-head" style="background:#1d4ed8;padding:7px 11px;">Langkah 3</div><div class="s20-step-body" style="padding:10px 11px;min-height:84px;"><strong style="font-size:14px;">Kirim request</strong><div style="font-size:11.5px;color:#475569;">Authorization: Bearer</div></div></div>
+              <div id="s20-card-3" class="s20-step-card" style="flex:1;"><div class="s20-step-head" style="background:#c8102e;padding:7px 11px;">Langkah 3</div><div class="s20-step-body" style="padding:10px 11px;min-height:84px;"><strong style="font-size:14px;">Kirim request</strong><div style="font-size:11.5px;color:#5c5650;">Authorization: Bearer</div></div></div>
               <span id="s20-arr-3" class="s5-arrow">→</span>
-              <div id="s20-card-4" class="s20-step-card" style="flex:1;"><div class="s20-step-head" style="background:#bfdbfe;color:#0f172a;border-bottom:1px solid #60a5fa;padding:7px 11px;">Langkah 4</div><div class="s20-step-body" style="padding:10px 11px;min-height:84px;"><strong style="font-size:14px;">Validasi token</strong><div style="font-size:11.5px;color:#475569;">signature, exp, iss, aud</div></div></div>
+              <div id="s20-card-4" class="s20-step-card" style="flex:1;"><div class="s20-step-head" style="background:#f3d1d6;color:#111111;border-bottom:1px solid #e63950;padding:7px 11px;">Langkah 4</div><div class="s20-step-body" style="padding:10px 11px;min-height:84px;"><strong style="font-size:14px;">Validasi token</strong><div style="font-size:11.5px;color:#5c5650;">signature, exp, iss, aud</div></div></div>
               <span id="s20-arr-4" class="s5-arrow">→</span>
-              <div id="s20-card-5" class="s20-step-card" style="flex:1;"><div class="s20-step-head" style="background:#0d9488;padding:7px 11px;">Langkah 5</div><div class="s20-step-body" style="padding:10px 11px;min-height:84px;"><strong style="font-size:14px;">Cek izin</strong><div style="font-size:11.5px;color:#475569;">scope / role</div></div></div>
+              <div id="s20-card-5" class="s20-step-card" style="flex:1;"><div class="s20-step-head" style="background:#7a0c1e;padding:7px 11px;">Langkah 5</div><div class="s20-step-body" style="padding:10px 11px;min-height:84px;"><strong style="font-size:14px;">Cek izin</strong><div style="font-size:11.5px;color:#5c5650;">scope / role</div></div></div>
               <span id="s20-arr-5" class="s5-arrow">→</span>
-              <div id="s20-card-6" class="s20-step-card" style="flex:1;"><div class="s20-step-head" style="background:#1d4ed8;padding:7px 11px;">Langkah 6</div><div class="s20-step-body" style="padding:10px 11px;min-height:84px;"><strong style="font-size:14px;">Cek pemilik</strong><div style="font-size:11.5px;color:#475569;">owner == sub (anti-BOLA)</div></div></div>
+              <div id="s20-card-6" class="s20-step-card" style="flex:1;"><div class="s20-step-head" style="background:#c8102e;padding:7px 11px;">Langkah 6</div><div class="s20-step-body" style="padding:10px 11px;min-height:84px;"><strong style="font-size:14px;">Cek pemilik</strong><div style="font-size:11.5px;color:#5c5650;">owner == sub (anti-BOLA)</div></div></div>
             </div>
 
             <div class="anim-controls-bar" style="margin-top:0;">
@@ -1570,21 +1570,21 @@ HTTP/1.1 403 Forbidden</pre>
 
             <div style="background:linear-gradient(135deg,#d1fae5,#e6f7f5);border:1px solid #a7f3d0;border-radius:16px;padding:14px 20px;flex:1;display:flex;flex-direction:column;justify-content:space-between;">
               <div style="display:flex;align-items:center;gap:12px;margin-bottom:8px;">
-                <span style="width:36px;height:36px;border-radius:50%;background:#239b91;display:flex;align-items:center;justify-content:center;">${SVG.shield('#fff', 18)}</span>
-                <strong style="font-size:15px;color:#0f766e;">Benang merah dengan Materi Pertemuan 7: Message Queue, Pub/Sub, dan Event-Driven</strong>
+                <span style="width:36px;height:36px;border-radius:50%;background:#a30d24;display:flex;align-items:center;justify-content:center;">${SVG.shield('#fff', 18)}</span>
+                <strong style="font-size:15px;color:#7a0c1e;">Benang merah dengan Materi Pertemuan 7: Message Queue, Pub/Sub, dan Event-Driven</strong>
               </div>
               <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;">
                 <div style="background:#fff;border-radius:12px;padding:12px 14px;">
-                  <div style="font-size:13.5px;font-weight:800;color:#0f766e;margin-bottom:4px;">Event ikut perlu diamankan</div>
-                  <div style="font-size:12px;color:#334155;line-height:1.4;">OrderCreated membawa data sensitif; broker butuh autentikasi &amp; otorisasi (siapa boleh publish/subscribe).</div>
+                  <div style="font-size:13.5px;font-weight:800;color:#7a0c1e;margin-bottom:4px;">Event ikut perlu diamankan</div>
+                  <div style="font-size:12px;color:#2d2926;line-height:1.4;">OrderCreated membawa data sensitif; broker butuh autentikasi &amp; otorisasi (siapa boleh publish/subscribe).</div>
                 </div>
                 <div style="background:#fff;border-radius:12px;padding:12px 14px;">
-                  <div style="font-size:13.5px;font-weight:800;color:#0f766e;margin-bottom:4px;">Identitas harus ikut mengalir</div>
-                  <div style="font-size:12px;color:#334155;line-height:1.4;">Consumer asinkron tidak melihat token user; sertakan sub/tenant di event dan cek hak akses di consumer.</div>
+                  <div style="font-size:13.5px;font-weight:800;color:#7a0c1e;margin-bottom:4px;">Identitas harus ikut mengalir</div>
+                  <div style="font-size:12px;color:#2d2926;line-height:1.4;">Consumer asinkron tidak melihat token user; sertakan sub/tenant di event dan cek hak akses di consumer.</div>
                 </div>
                 <div style="background:#fff;border-radius:12px;padding:12px 14px;">
-                  <div style="font-size:13.5px;font-weight:800;color:#0f766e;margin-bottom:4px;">Token tidak boleh bocor ke antrean</div>
-                  <div style="font-size:12px;color:#334155;line-height:1.4;">Jangan menaruh access token di payload event/log; pakai client credentials antar-service.</div>
+                  <div style="font-size:13.5px;font-weight:800;color:#7a0c1e;margin-bottom:4px;">Token tidak boleh bocor ke antrean</div>
+                  <div style="font-size:12px;color:#2d2926;line-height:1.4;">Jangan menaruh access token di payload event/log; pakai client credentials antar-service.</div>
                 </div>
               </div>
             </div>
@@ -1678,27 +1678,27 @@ HTTP/1.1 403 Forbidden</pre>
         body: `
           <div class="s21-grid">
             <div class="pdf-card" style="overflow:hidden;display:flex;flex-direction:column;">
-              <div style="background:linear-gradient(135deg,#4388e8,#2d6fd1);color:#fff;padding:14px 22px;font-size:18px;font-weight:800;">API Security</div>
-              <div style="padding:20px 22px;display:flex;flex-direction:column;gap:14px;font-size:14px;color:#1e293b;">
+              <div style="background:linear-gradient(135deg,#c8102e,#a30d24);color:#fff;padding:14px 22px;font-size:18px;font-weight:800;">API Security</div>
+              <div style="padding:20px 22px;display:flex;flex-direction:column;gap:14px;font-size:14px;color:#1c1917;">
                 <div><div style="font-size:11.5px;font-weight:800;color:#15803d;margin-bottom:6px;">MANFAAT</div>• Mencegah kebocoran data massal<br>• Menjaga kepercayaan pengguna</div>
                 <div><div style="font-size:11.5px;font-weight:800;color:#b91c1c;margin-bottom:6px;">BIAYA &amp; KETERBATASAN</div>• Cek akses per objek menambah kode dan query<br>• Perlu tes &amp; monitoring terus-menerus</div>
-                <div><div style="font-size:11.5px;font-weight:800;color:#2d6fd1;margin-bottom:6px;">ALTERNATIF</div>• Policy engine terpusat (RBAC/ABAC)<br>• API Gateway + WAF</div>
+                <div><div style="font-size:11.5px;font-weight:800;color:#a30d24;margin-bottom:6px;">ALTERNATIF</div>• Policy engine terpusat (RBAC/ABAC)<br>• API Gateway + WAF</div>
               </div>
             </div>
             <div class="pdf-card" style="overflow:hidden;display:flex;flex-direction:column;">
-              <div style="background:linear-gradient(135deg,#239b91,#1b7f76);color:#fff;padding:14px 22px;font-size:18px;font-weight:800;">OAuth 2.0</div>
-              <div style="padding:20px 22px;display:flex;flex-direction:column;gap:14px;font-size:14px;color:#1e293b;">
+              <div style="background:linear-gradient(135deg,#a30d24,#1b7f76);color:#fff;padding:14px 22px;font-size:18px;font-weight:800;">OAuth 2.0</div>
+              <div style="padding:20px 22px;display:flex;flex-direction:column;gap:14px;font-size:14px;color:#1c1917;">
                 <div><div style="font-size:11.5px;font-weight:800;color:#15803d;margin-bottom:6px;">MANFAAT</div>• Tanpa membagikan password<br>• Izin terbatas (scope) &amp; bisa dicabut<br>• Standar luas, SSO</div>
                 <div><div style="font-size:11.5px;font-weight:800;color:#b91c1c;margin-bottom:6px;">BIAYA &amp; KETERBATASAN</div>• Alur rumit; salah konfigurasi redirect berbahaya<br>• Perlu Authorization Server / IdP</div>
-                <div><div style="font-size:11.5px;font-weight:800;color:#239b91;margin-bottom:6px;">ALTERNATIF</div>• Session cookie (aplikasi monolit)<br>• API key (hanya service internal)</div>
+                <div><div style="font-size:11.5px;font-weight:800;color:#a30d24;margin-bottom:6px;">ALTERNATIF</div>• Session cookie (aplikasi monolit)<br>• API key (hanya service internal)</div>
               </div>
             </div>
             <div class="pdf-card" style="overflow:hidden;display:flex;flex-direction:column;">
-              <div style="background:linear-gradient(135deg,#93c5fd,#bfdbfe);color:#0f172a;border-bottom:1.5px solid #60a5fa;padding:14px 22px;font-size:18px;font-weight:800;">JWT</div>
-              <div style="padding:20px 22px;display:flex;flex-direction:column;gap:14px;font-size:14px;color:#1e293b;">
+              <div style="background:linear-gradient(135deg,#fca5a5,#f3d1d6);color:#111111;border-bottom:1.5px solid #e63950;padding:14px 22px;font-size:18px;font-weight:800;">JWT</div>
+              <div style="padding:20px 22px;display:flex;flex-direction:column;gap:14px;font-size:14px;color:#1c1917;">
                 <div><div style="font-size:11.5px;font-weight:800;color:#15803d;margin-bottom:6px;">MANFAAT</div>• Stateless: API tak perlu query sesi tiap request<br>• Mudah dibawa antar-service</div>
                 <div><div style="font-size:11.5px;font-weight:800;color:#b91c1c;margin-bottom:6px;">BIAYA &amp; KETERBATASAN</div>• Sulit dicabut sebelum exp<br>• Ukuran token besar; isi terbaca<br>• Salah validasi = celah</div>
-                <div><div style="font-size:11.5px;font-weight:800;color:#1e3a8a;margin-bottom:6px;">ALTERNATIF</div>• Opaque token + introspection<br>• Session server-side</div>
+                <div><div style="font-size:11.5px;font-weight:800;color:#7a0c1e;margin-bottom:6px;">ALTERNATIF</div>• Opaque token + introspection<br>• Session server-side</div>
               </div>
             </div>
           </div>
@@ -1723,37 +1723,37 @@ HTTP/1.1 403 Forbidden</pre>
         body: `
           <div class="s22-rows">
             <div class="s22-row">
-              <div class="s22-num" style="background:linear-gradient(135deg,#4388e8,#2d6fd1);">1</div>
+              <div class="s22-num" style="background:linear-gradient(135deg,#c8102e,#a30d24);">1</div>
               <div style="padding:20px 26px;display:flex;align-items:center;gap:22px;">
-                <span style="width:58px;height:58px;border-radius:50%;background:#dbeafe;display:flex;align-items:center;justify-content:center;flex-shrink:0;">${SVG.lock('#4388e8', 28)}</span>
+                <span style="width:58px;height:58px;border-radius:50%;background:#fae8ea;display:flex;align-items:center;justify-content:center;flex-shrink:0;">${SVG.lock('#c8102e', 28)}</span>
                 <div>
                   <div style="font-size:21px;font-weight:800;color:#101827;margin-bottom:4px;">Login belum berarti boleh</div>
-                  <div style="font-size:14.5px;color:#334155;"><strong style="color:#2d6fd1;">Autentikasi bukan otorisasi.</strong> Cek hak akses pada setiap objek (anti-BOLA, risiko nomor 1 OWASP API).</div>
+                  <div style="font-size:14.5px;color:#2d2926;"><strong style="color:#a30d24;">Autentikasi bukan otorisasi.</strong> Cek hak akses pada setiap objek (anti-BOLA, risiko nomor 1 OWASP API).</div>
                 </div>
               </div>
             </div>
             <div class="s22-row">
-              <div class="s22-num" style="background:linear-gradient(135deg,#239b91,#1b7f76);">2</div>
+              <div class="s22-num" style="background:linear-gradient(135deg,#a30d24,#1b7f76);">2</div>
               <div style="padding:20px 26px;display:flex;align-items:center;gap:22px;">
-                <span style="width:58px;height:58px;border-radius:50%;background:#d1fae5;display:flex;align-items:center;justify-content:center;flex-shrink:0;">${SVG.key('#239b91', 28)}</span>
+                <span style="width:58px;height:58px;border-radius:50%;background:#d1fae5;display:flex;align-items:center;justify-content:center;flex-shrink:0;">${SVG.key('#a30d24', 28)}</span>
                 <div>
                   <div style="font-size:21px;font-weight:800;color:#101827;margin-bottom:4px;">OAuth = izin terbatas</div>
-                  <div style="font-size:14.5px;color:#334155;">Aplikasi mendapat <strong style="color:#239b91;">token dengan scope &amp; expiry</strong> , bukan password. Web/mobile: <strong style="color:#239b91;">Authorization Code + PKCE</strong> .</div>
+                  <div style="font-size:14.5px;color:#2d2926;">Aplikasi mendapat <strong style="color:#a30d24;">token dengan scope &amp; expiry</strong> , bukan password. Web/mobile: <strong style="color:#a30d24;">Authorization Code + PKCE</strong> .</div>
                 </div>
               </div>
             </div>
             <div class="s22-row">
-              <div class="s22-num" style="background:linear-gradient(135deg,#93c5fd,#bfdbfe);color:#0f172a;border-right:1.5px solid #60a5fa;">3</div>
+              <div class="s22-num" style="background:linear-gradient(135deg,#fca5a5,#f3d1d6);color:#111111;border-right:1.5px solid #e63950;">3</div>
               <div style="padding:20px 26px;display:flex;align-items:center;gap:22px;">
-                <span style="width:58px;height:58px;border-radius:50%;background:#dbeafe;border:1.5px solid #60a5fa;display:flex;align-items:center;justify-content:center;flex-shrink:0;">${SVG.shield('#1e3a8a', 28)}</span>
+                <span style="width:58px;height:58px;border-radius:50%;background:#fae8ea;border:1.5px solid #e63950;display:flex;align-items:center;justify-content:center;flex-shrink:0;">${SVG.shield('#7a0c1e', 28)}</span>
                 <div>
                   <div style="font-size:21px;font-weight:800;color:#101827;margin-bottom:4px;">JWT: tertanda, bukan terenkripsi</div>
-                  <div style="font-size:14.5px;color:#334155;">Validasi <strong style="color:#1e3a8a;">signature, exp, iss, aud</strong> . Jangan simpan data sensitif di payload.</div>
+                  <div style="font-size:14.5px;color:#2d2926;">Validasi <strong style="color:#7a0c1e;">signature, exp, iss, aud</strong> . Jangan simpan data sensitif di payload.</div>
                 </div>
               </div>
             </div>
           </div>
-          <div style="margin-top:16px;background:#0b132b;color:#ffffff;border-radius:14px;padding:15px 24px;text-align:center;font-size:15.5px;font-weight:700;">
+          <div style="margin-top:16px;background:#111111;color:#ffffff;border-radius:14px;padding:15px 24px;text-align:center;font-size:15.5px;font-weight:700;">
             Urutan aman: &nbsp;Autentikasi &nbsp;›&nbsp; Token (OAuth/JWT) &nbsp;›&nbsp; Validasi &nbsp;›&nbsp; Otorisasi per objek
           </div>
         `
@@ -1774,7 +1774,7 @@ HTTP/1.1 403 Forbidden</pre>
         subtitle: 'Pilih satu jawaban. Soal 2 dan 4 berbasis kasus',
         pageNum: 23,
         dotIdx: 0,
-        demoBtn: `<div style="display:flex;align-items:center;gap:8px;"><span id="quiz-score-pill" class="badge badge-info" style="background:#0b132b;color:#fff;font-size:12px;">Skor: 0 / 5</span><button type="button" id="quiz-reset-inline" class="slide-demo-trigger trigger-teal">↺ Reset Kuis</button></div>`,
+        demoBtn: `<div style="display:flex;align-items:center;gap:8px;"><span id="quiz-score-pill" class="badge badge-info" style="background:#111111;color:#fff;font-size:12px;">Skor: 0 / 5</span><button type="button" id="quiz-reset-inline" class="slide-demo-trigger trigger-teal">↺ Reset Kuis</button></div>`,
         body: `<div id="quiz-main-container" style="flex:1;display:flex;flex-direction:column;"></div>`
       }),
       onMount: () => {
