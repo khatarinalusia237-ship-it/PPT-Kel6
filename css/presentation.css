@@ -617,7 +617,7 @@
   display: block;
   width: 28px;
   height: 28px;
-  opacity: 0.88;
+  opacity: 0.3;
   filter: drop-shadow(0 0 7px rgba(255, 222, 75, 0.9));
   animation: spiderTraverse 18s linear infinite;
 }
@@ -1281,7 +1281,7 @@
   color: #ffffff;
 }
 .divider-orange { background: #111111; }
-.divider-blue { background: #a30d24; }
+.divider-blue { background: rgba(30, 58, 138, 0.88); }
 .divider-purple { background: #262120; color: #ffffff; }
 .divider-purple .divider-h1,
 .divider-purple .divider-lead,
@@ -2873,4 +2873,10 @@
 
 #app #slide-canvas .pdf-slide .s21-grid > .pdf-card {
   height: fit-content;
+}
+
+#app #slide-canvas .pdf-slide #s5-progress.anim-progress-pill {
+  color: #fff34a !important;
+  background: rgba(30, 58, 138, 0.88) !important;
+  border: 1px solid rgba(170, 190, 255, 0.55) !important;
 }
