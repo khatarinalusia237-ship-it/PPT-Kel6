@@ -1,5 +1,5 @@
 // ==========================================================================
-// 23 SLIDES DATA — FAITHFUL TO Presentasi_API_Security_K06_Revisi.pdf
+// 35 SLIDES DATA — API SECURITY, OAUTH 2.0, AND JWT
 // ==========================================================================
 
 (function () {
@@ -58,6 +58,43 @@
     return `<button type="button" class="slide-demo-trigger ${colorClass}" data-open-demo="${demoKey}">▶ ${label}</button>`;
   }
 
+  function practiceTrigger(practiceKey) {
+    return `<button type="button" class="slide-demo-trigger trigger-teal" data-open-demo="practice" data-practice="${practiceKey}">▶ Coba Simulasi</button>`;
+  }
+
+  function expandedSlide({ pageNum, section, title, subtitle, cards, callout, demoBtn = '' }) {
+    const body = `
+      <div class="expanded-grid">
+        ${cards.map(([heading, text], index) => `
+          <article class="expanded-card">
+            <span class="expanded-card-number">${String(index + 1).padStart(2, '0')}</span>
+            <div>
+              <h2>${heading}</h2>
+              <p>${text}</p>
+            </div>
+          </article>
+        `).join('')}
+      </div>
+    `;
+    return {
+      section,
+      theme: 'intro',
+      title,
+      html: contentShell({
+        accent: 'teal',
+        pill: section,
+        title,
+        subtitle,
+        pageNum,
+        demoBtn,
+        body: callout
+          ? `${body}<div class="expanded-callout">${callout}</div>`
+          : body
+      })
+    };
+  }
+
+  // Definitions retain their original source order; the final presentation order is assembled below.
   window.SLIDES_DATA = [
     // ========================================================================
     // SLIDE 1 — COVER
@@ -85,14 +122,8 @@
           </div>
           <div class="cover-content">
             <div>
-              <span class="cover-pill">PRESENTASI KELOMPOK | SISTEM TERDISTRIBUSI</span>
               <h1 class="cover-title">API Security,<br><span class="mint">OAuth 2.0, dan JWT</span></h1>
               <p class="cover-sub">Mengamankan API untuk aplikasi <strong>web &amp; mobile</strong> : siapa kamu, boleh akses apa, dan bagaimana buktinya dibawa.</p>
-              <div class="cover-badges">
-                <span class="cover-badge" style="background:#7a0c1e;border:1px solid #fca5a5;">API Security</span>
-                <span class="cover-badge" style="background:#7a0c1e;border:1px solid #5eead4;">OAuth 2.0</span>
-                <span class="cover-badge" style="background:#fae8ea;color:#111111;border:1px solid #ffffff;">JWT</span>
-              </div>
             </div>
             <div>
               <div class="cover-team-label">KELOMPOK 6 &nbsp;|&nbsp; ANGGOTA KELOMPOK:</div>
@@ -215,7 +246,6 @@
           <div class="divider-circle-top"></div>
           <div class="divider-circle-br"></div>
           <div class="divider-dots"></div>
-          <div class="divider-num-watermark" style="top:18px;left:625px;">01</div>
           <div class="divider-inner">
             <div><span class="divider-pill" style="color:#17243b;">BAGIAN 1 DARI 3</span></div>
             <div class="divider-main-grid">
@@ -478,6 +508,7 @@
         pageNum: 6,
         dotIdx: 0,
         source: 'Sumber: OWASP API1:2023 BOLA',
+        demoBtn: demoTrigger('bola', 'Coba Simulasi BOLA', 'trigger-orange'),
         body: `
           <div class="s6-grid">
             <div style="display:flex;flex-direction:column;gap:18px;">
@@ -753,6 +784,7 @@ HTTP/1.1 200 OK
         pageNum: 9,
         dotIdx: 0,
         source: 'Sumber: OWASP API Security Top 10 – 2023',
+        demoBtn: practiceTrigger('api-enumeration'),
         body: `
           <div class="s9-grid">
             <div class="s9-col">
@@ -789,7 +821,6 @@ HTTP/1.1 200 OK
           <div class="divider-circle-top"></div>
           <div class="divider-circle-br"></div>
           <div class="divider-dots"></div>
-          <div class="divider-num-watermark" style="top:138px;left:78px;font-size:210px;">02</div>
           <div class="divider-inner">
             <div><span class="divider-pill" style="color:#7a0c1e;">BAGIAN 2 DARI 3 | PEMBATAS MATERI</span></div>
             <div class="divider-main-grid">
@@ -866,6 +897,7 @@ HTTP/1.1 200 OK
         pageNum: 12,
         dotIdx: 1,
         source: 'Sumber: RFC 6749; Microsoft Learn - Autentikasi & otorisasi OAuth 2.0',
+        demoBtn: practiceTrigger('oauth-roles'),
         body: `
           <div class="s12-main">
             <div class="s12-roles">
@@ -1224,7 +1256,6 @@ HTTP/1.1 403 Forbidden</pre>
           <div class="divider-circle-top"></div>
           <div class="divider-circle-br"></div>
           <div class="divider-dots"></div>
-          <div class="divider-num-watermark" style="top:138px;left:78px;font-size:210px;">03</div>
           <div class="divider-inner">
             <div><span class="divider-pill" style="color:#7a0c1e;border:1.5px solid #e63950;">BAGIAN 3 DARI 3 | PEMBATAS MATERI</span></div>
             <div class="divider-main-grid">
@@ -1272,6 +1303,7 @@ HTTP/1.1 403 Forbidden</pre>
         pageNum: 16,
         dotIdx: 2,
         source: 'Sumber: RFC 7519 (JSON Web Token); RFC 7515 (JWS)',
+        demoBtn: practiceTrigger('jwt-structure'),
         body: `
           <div style="background:#111111;border:1.5px solid #2d2926;border-radius:16px;padding:18px 24px;color:#fff;display:flex;justify-content:space-between;align-items:center;">
             <div style="font-family:var(--font-mono);font-size:14px;line-height:1.8;">
@@ -1387,6 +1419,7 @@ HTTP/1.1 403 Forbidden</pre>
         pageNum: 18,
         dotIdx: 2,
         source: 'Sumber: RFC 7519; RFC 7516 (JWE)',
+        demoBtn: practiceTrigger('jwt-security'),
         body: `
           <div class="pdf-card" style="padding:20px 24px;display:flex;align-items:center;gap:18px;">
             <div style="background:#fdf2f3;border:1.5px solid #fca5a5;border-radius:12px;padding:16px 20px;flex:1;">
@@ -1568,7 +1601,7 @@ HTTP/1.1 403 Forbidden</pre>
               </div>
             </div>
 
-            <div style="background:linear-gradient(135deg,#d1fae5,#e6f7f5);border:1px solid #a7f3d0;border-radius:16px;padding:14px 20px;flex:1;display:flex;flex-direction:column;justify-content:space-between;">
+            <div style="background:linear-gradient(135deg,#d1fae5,#e6f7f5);border:1px solid #a7f3d0;border-radius:16px;padding:14px 20px;display:flex;flex-direction:column;gap:8px;">
               <div style="display:flex;align-items:center;gap:12px;margin-bottom:8px;">
                 <span style="width:36px;height:36px;border-radius:50%;background:#a30d24;display:flex;align-items:center;justify-content:center;">${SVG.shield('#fff', 18)}</span>
                 <strong style="font-size:15px;color:#7a0c1e;">Benang merah dengan Materi Pertemuan 7: Message Queue, Pub/Sub, dan Event-Driven</strong>
@@ -1782,4 +1815,220 @@ HTTP/1.1 403 Forbidden</pre>
       }
     }
   ];
+
+  window.SLIDES_DATA.push(
+    expandedSlide({
+      pageNum: 24,
+      section: 'PEMBUKAAN',
+      title: 'Tujuan Pembelajaran',
+      subtitle: 'Setelah sesi ini, audiens mampu menjelaskan dan menilai alur akses API yang aman.',
+      cards: [
+        ['Kenali alur API', 'Jelaskan peran client, endpoint, request, response, dan server dalam komunikasi aplikasi.'],
+        ['Bedakan kontrol', 'Pisahkan autentikasi untuk membuktikan identitas dari otorisasi untuk menentukan hak akses.'],
+        ['Pahami token', 'Terangkan delegasi OAuth 2.0, PKCE, scope, serta validasi JWT dengan bahasa sederhana.'],
+        ['Terapkan pengujian', 'Kenali risiko BOLA dan tentukan hasil yang aman untuk akses lintas pemilik.']
+      ],
+      callout: 'Alur pembelajaran: fondasi API → ancaman dan mitigasi → OAuth/PKCE → JWT → sintesis dan pengujian.'
+    }),
+    expandedSlide({
+      pageNum: 25,
+      section: 'DASAR API',
+      title: 'Fondasi API: Request, Endpoint, dan Response',
+      subtitle: 'Setiap request adalah permintaan tindakan terhadap resource yang harus dikendalikan server.',
+      demoBtn: practiceTrigger('api-request'),
+      cards: [
+        ['Client dan server', 'Aplikasi web atau ponsel mengirim permintaan; layanan API memeriksa lalu memprosesnya.'],
+        ['Endpoint dan method', 'Contoh GET /api/orders/104. Method menjelaskan aksi, sedangkan ID menunjuk objek.'],
+        ['Bagian request', 'Method, path, header, token, dan body perlu divalidasi sesuai fungsi endpoint.'],
+        ['Response minimum', 'Kirim hanya data yang diperlukan; status sukses tidak boleh membocorkan objek yang bukan hak peminta.']
+      ],
+      callout: 'HTTPS melindungi data saat transit, tetapi tidak menggantikan pemeriksaan identitas dan izin.'
+    }),
+    expandedSlide({
+      pageNum: 26,
+      section: 'DASAR API',
+      title: 'Aset, Ancaman, dan Dampak',
+      subtitle: 'Mulailah dari apa yang dilindungi, pihak yang dapat mengakses, dan akibat ketika kontrol gagal.',
+      cards: [
+        ['Aset', 'Data pribadi, pesanan, kredensial, access token, layanan, dan reputasi organisasi.'],
+        ['Ancaman', 'Penyalahgunaan token, akses lintas pengguna, perubahan parameter, serta permintaan berlebihan.'],
+        ['Kerentanan', 'Otorisasi hanya di browser, scope terlalu luas, secret tersimpan tidak aman, atau owner check hilang.'],
+        ['Dampak', 'Kebocoran, perubahan atau penghapusan data, gangguan layanan, dan turunnya kepercayaan pengguna.']
+      ],
+      callout: 'Jangan percaya ID, role, atau status yang dikirim client; server harus mengambil keputusan akses.'
+    }),
+    expandedSlide({
+      pageNum: 27,
+      section: 'OAUTH 2.0',
+      title: 'Scope, Consent, dan Least Privilege',
+      subtitle: 'Minta izin yang diperlukan saja, jelaskan tujuannya, dan periksa kembali izin di API.',
+      demoBtn: practiceTrigger('oauth-scope'),
+      cards: [
+        ['Scope', 'Menyatakan kategori akses, misalnya orders:read. Scope bukan izin universal untuk semua objek.'],
+        ['Consent', 'Pengguna menyetujui atau menolak akses yang diminta sebelum authorization server menerbitkan code.'],
+        ['Pemeriksaan API', 'API memeriksa scope yang sesuai, identitas, fungsi yang diminta, dan kepemilikan resource.'],
+        ['Least privilege', 'Gunakan scope minimum dan masa berlaku yang wajar agar dampak token bocor lebih terbatas.']
+      ],
+      callout: 'Scope valid tidak membuktikan bahwa objek yang diminta milik pengguna tersebut.'
+    }),
+    expandedSlide({
+      pageNum: 28,
+      section: 'OAUTH 2.0',
+      title: 'PKCE Melindungi Authorization Code',
+      subtitle: 'Proof Key for Code Exchange mengikat penukaran code kepada client yang memulai alur.',
+      demoBtn: practiceTrigger('pkce'),
+      cards: [
+        ['1 · Verifier', 'Client membuat verifier acak yang kuat dan menyimpannya sementara selama proses login.'],
+        ['2 · Challenge', 'Client mengirim challenge hasil S256(verifier) pada permintaan otorisasi.'],
+        ['3 · Authorization code', 'Setelah pengguna memberi izin, server mengirim code sekali pakai ke redirect URI terdaftar.'],
+        ['4 · Pertukaran', 'Client mengirim code dan verifier; server mencocokkan challenge sebelum menerbitkan token.']
+      ],
+      callout: 'Verifier salah, code kedaluwarsa, atau code digunakan ulang harus berakhir tanpa token.'
+    }),
+    expandedSlide({
+      pageNum: 29,
+      section: 'OAUTH 2.0',
+      title: 'Siklus Hidup dan Penyimpanan Token',
+      subtitle: 'Token perlu diterbitkan, digunakan, diperbarui, disimpan, dan dicabut dengan kebijakan yang jelas.',
+      demoBtn: practiceTrigger('token-lifecycle'),
+      cards: [
+        ['Access token', 'Berumur relatif singkat dan dikirim ke API melalui header Authorization: Bearer.'],
+        ['Refresh token', 'Meminta access token baru; lindungi lebih ketat, rotasikan bila didukung, dan cabut saat risiko terdeteksi.'],
+        ['Penyimpanan', 'Hindari log, URL, dan penyimpanan yang mudah dibaca skrip pihak ketiga; gunakan fasilitas platform yang aman.'],
+        ['Pencabutan', 'Rancang logout, revoke, rotasi kunci, dan respons terhadap token yang dicuri sesuai risiko aplikasi.']
+      ],
+      callout: 'Token adalah bearer credential: siapa pun yang memilikinya mungkin dapat menggunakannya.'
+    }),
+    expandedSlide({
+      pageNum: 30,
+      section: 'OAUTH 2.0',
+      title: 'Aplikasi Web dan Native',
+      subtitle: 'Pilih pola OAuth sesuai kemampuan client melindungi kredensial dan mengelola redirect.',
+      demoBtn: practiceTrigger('oauth-client'),
+      cards: [
+        ['Aplikasi native', 'Gunakan Authorization Code + PKCE dan browser sistem; jangan menanam client secret di aplikasi.'],
+        ['Web server-side', 'Simpan token pada server bila sesuai arsitektur dan lindungi sesi browser dengan cookie aman.'],
+        ['Redirect URI', 'Daftarkan URI yang tepat dan cocokkan secara ketat; hindari wildcard yang tidak diperlukan.'],
+        ['State dan PKCE', 'Validasi state untuk mengikat respons ke sesi yang memulai alur dan gunakan PKCE pada public client.']
+      ],
+      callout: 'Jangan menganggap aplikasi mobile sebagai tempat penyimpanan secret yang dapat dipercaya.'
+    }),
+    expandedSlide({
+      pageNum: 31,
+      section: 'JWT',
+      title: 'Claims JWT yang Perlu Dikenal',
+      subtitle: 'Claims menyatakan fakta tentang penerbitan token; server harus memvalidasi nilai dan konteksnya.',
+      demoBtn: practiceTrigger('jwt-claims'),
+      cards: [
+        ['iss dan sub', 'Issuer menerbitkan token; subject menyatakan principal yang diwakili token.'],
+        ['aud', 'Audience menentukan penerima token. API harus memastikan dirinya memang tujuan yang ditetapkan.'],
+        ['exp, nbf, iat', 'Mengatur batas waktu berlaku, waktu token mulai sah, dan waktu token diterbitkan.'],
+        ['scope dan jti', 'Scope dapat menyatakan izin terbatas; jti adalah ID token yang dapat membantu kebijakan anti-replay/revokasi.']
+      ],
+      callout: 'Jangan mempercayai claim sebelum signature, issuer, audience, dan batas waktunya tervalidasi.'
+    }),
+    expandedSlide({
+      pageNum: 32,
+      section: 'JWT',
+      title: 'JWT: Decode Bukan Validasi',
+      subtitle: 'Payload JWS umumnya dapat dibaca; signature memberi integritas, bukan kerahasiaan.',
+      demoBtn: practiceTrigger('jwt-decode'),
+      cards: [
+        ['Header', 'Menyatakan metadata seperti alg dan typ; algoritma yang diizinkan ditentukan oleh konfigurasi server.'],
+        ['Payload', 'Berisi claims yang dapat dibaca pemegang token. Hindari password, NIK, dan rahasia lain.'],
+        ['Signature', 'Memungkinkan server memverifikasi integritas token menggunakan kunci yang tepercaya.'],
+        ['JWS dan JWE', 'JWS ditandatangani; JWE dienkripsi. Pilih format sesuai kebutuhan integritas dan kerahasiaan.']
+      ],
+      callout: 'Hasil decode hanya inspeksi format; token tetap harus diverifikasi sebelum dipakai untuk keputusan akses.'
+    }),
+    expandedSlide({
+      pageNum: 33,
+      section: 'SIMULASI TERPADU',
+      title: 'Skenario Terpadu: Dari Login ke Pesanan',
+      subtitle: 'Ikuti satu alur dan periksa bagaimana setiap lapisan keamanan bekerja bersama.',
+      demoBtn: practiceTrigger('end-to-end'),
+      cards: [
+        ['1 · Login', 'Khatarina memulai Authorization Code + PKCE dengan state dan meminta scope minimum.'],
+        ['2 · Persetujuan', 'Khatarina menyetujui akses; code kembali ke redirect yang terdaftar dan verifier ditukar.'],
+        ['3 · API', 'Server memvalidasi signature, issuer, audience, expiry, scope, dan izin yang relevan.'],
+        ['4 · Kepemilikan', 'Khatarina meminta pesanan Arya; pemeriksaan BOLA menolak permintaan tanpa mengirim isi pesanan.']
+      ],
+      callout: 'Hasil yang diharapkan: pesanan milik Khatarina dapat diakses; pesanan Arya tetap terlindungi.'
+    }),
+    {
+      section: 'REFERENSI',
+      theme: 'intro',
+      title: 'Referensi dan Bacaan Lanjutan',
+      html: contentShell({
+        accent: 'teal',
+        pill: 'REFERENSI',
+        title: 'Referensi dan Bacaan Lanjutan',
+        subtitle: '15 sumber primer dan ilmiah untuk mendalami materi presentasi.',
+        pageNum: 34,
+        body: `
+          <div class="reference-grid">
+            <a class="reference-item" href="https://owasp.org/API-Security/editions/2023/en/0x11-t10/" target="_blank" rel="noopener noreferrer"><b>01 · OWASP API Security Top 10 — 2023</b><span>OWASP Foundation · web</span></a>
+            <a class="reference-item" href="https://owasp.org/www-project-api-security/" target="_blank" rel="noopener noreferrer"><b>02 · OWASP API Security Project</b><span>OWASP Foundation · web</span></a>
+            <a class="reference-item" href="https://www.ics.uci.edu/~fielding/pubs/dissertation/top.htm" target="_blank" rel="noopener noreferrer"><b>03 · Architectural Styles and the Design of Network-based Software Architectures</b><span>Roy T. Fielding · disertasi · 2000</span></a>
+            <a class="reference-item" href="https://www.rfc-editor.org/rfc/rfc6749" target="_blank" rel="noopener noreferrer"><b>04 · RFC 6749: The OAuth 2.0 Authorization Framework</b><span>IETF · standar · 2012</span></a>
+            <a class="reference-item" href="https://www.rfc-editor.org/rfc/rfc6750" target="_blank" rel="noopener noreferrer"><b>05 · RFC 6750: OAuth 2.0 Bearer Token Usage</b><span>IETF · standar · 2012</span></a>
+            <a class="reference-item" href="https://www.rfc-editor.org/rfc/rfc7636" target="_blank" rel="noopener noreferrer"><b>06 · RFC 7636: Proof Key for Code Exchange (PKCE)</b><span>IETF · standar · 2015</span></a>
+            <a class="reference-item" href="https://www.rfc-editor.org/rfc/rfc8252" target="_blank" rel="noopener noreferrer"><b>07 · RFC 8252: OAuth 2.0 for Native Apps</b><span>IETF · praktik aplikasi native · 2017</span></a>
+            <a class="reference-item" href="https://www.rfc-editor.org/rfc/rfc9700" target="_blank" rel="noopener noreferrer"><b>08 · RFC 9700: OAuth 2.0 Security Best Current Practice</b><span>IETF · praktik keamanan · 2025</span></a>
+            <a class="reference-item" href="https://www.rfc-editor.org/rfc/rfc7519" target="_blank" rel="noopener noreferrer"><b>09 · RFC 7519: JSON Web Token (JWT)</b><span>IETF · standar · 2015</span></a>
+            <a class="reference-item" href="https://www.rfc-editor.org/rfc/rfc8725" target="_blank" rel="noopener noreferrer"><b>10 · RFC 8725: JSON Web Token Best Current Practices</b><span>IETF · praktik keamanan · 2020</span></a>
+            <a class="reference-item" href="https://www.rfc-editor.org/rfc/rfc7515" target="_blank" rel="noopener noreferrer"><b>11 · RFC 7515: JSON Web Signature (JWS)</b><span>IETF · standar · 2015</span></a>
+            <a class="reference-item" href="https://openid.net/specs/openid-connect-core-1_0.html" target="_blank" rel="noopener noreferrer"><b>12 · OpenID Connect Core 1.0</b><span>OpenID Foundation · spesifikasi</span></a>
+            <a class="reference-item" href="https://csrc.nist.gov/pubs/sp/800/63/b/4/final" target="_blank" rel="noopener noreferrer"><b>13 · NIST SP 800-63B-4: Authentication and Authenticator Management</b><span>NIST · pedoman identitas digital · 2025</span></a>
+            <a class="reference-item" href="https://dl.acm.org/doi/10.1145/2976749.2978385" target="_blank" rel="noopener noreferrer"><b>14 · A Comprehensive Formal Security Analysis of OAuth 2.0</b><span>Fett, Küsters &amp; Schmitz · ACM CCS · 2016</span></a>
+            <a class="reference-item" href="https://www.manning.com/books/api-security-in-action" target="_blank" rel="noopener noreferrer"><b>15 · API Security in Action</b><span>Neil Madden · Manning Publications · buku · 2020</span></a>
+          </div>
+        `
+      })
+    },
+    {
+      section: 'PENUTUP',
+      theme: 'intro',
+      title: 'Terima Kasih',
+      html: `
+        <div class="pdf-slide slide-closing">
+          <div class="pdf-left-bar bar-teal"></div>
+          <div class="pdf-decor-circle-1 decor-teal"></div>
+          <div class="pdf-decor-circle-2 decor-teal"></div>
+          <div class="pdf-dots"></div>
+          <div class="closing-content">
+            <span class="pdf-pill pill-teal">PENUTUP</span>
+            <h1 class="closing-title">Terima Kasih</h1>
+            <p>Semoga materi ini bermanfaat untuk merancang API yang aman.</p>
+            <strong>Salam dari Kelompok 6</strong>
+          </div>
+          ${footerHtml(35, 'teal', 0)}
+        </div>
+      `
+    }
+  );
+
+  const slideOrder = [
+    0, 1, 23, 2, 24, 25, 3, 4, 5, 6, 7, 8, 9, 10, 11, 26, 12,
+    27, 28, 29, 13, 14, 15, 16, 30, 31, 17, 18, 19, 32, 20, 21,
+    22, 33, 34
+  ];
+  const sourceSlides = window.SLIDES_DATA;
+  if (sourceSlides.length !== slideOrder.length) {
+    throw new Error(`Expected ${slideOrder.length} slides, found ${sourceSlides.length}.`);
+  }
+
+  window.SLIDES_DATA = slideOrder.map((sourceIndex, index) => {
+    const slide = sourceSlides[sourceIndex];
+    if (!slide) throw new Error(`Missing slide at source index ${sourceIndex}.`);
+
+    const pageNumber = index + 1;
+    slide.html = slide.html
+      .replace(/(<span class="pdf-page-num"[^>]*>).*?(<\/span>)/, `$1${pageNumber}$2`)
+      .replace(
+        /(<div class="divider-footer">[\s\S]*?<span style="font-weight:700;">)\d+(<\/span>)/,
+        `$1${pageNumber}$2`
+      );
+    return slide;
+  });
 })();

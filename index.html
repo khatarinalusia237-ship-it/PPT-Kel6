@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/styles.css" />
-  <link rel="stylesheet" href="css/presentation.css" />
+  <link rel="stylesheet" href="css/presentation.css?v=42" />
   <link rel="stylesheet" href="css/animation.css" />
   <link rel="stylesheet" href="css/responsive.css" />
 </head>
@@ -56,7 +56,8 @@
       </div>
       <div class="top-bar-right">
         <button id="btn-lab" class="icon-btn" title="Buka Menu LAB / DEMO">LAB / DEMO</button>
-        <button id="btn-kuis" class="icon-btn" title="Langsung ke Kuis Interaktif (Slide 23)">KUIS</button>
+        <button id="btn-kuis" class="icon-btn" title="Langsung ke Kuis Interaktif (Slide 33)">KUIS</button>
+        <button id="btn-references" class="icon-btn" title="Buka Referensi (Slide 34)">REFERENSI</button>
         <button id="btn-toc" class="icon-btn" title="Daftar Isi Presentasi">Daftar Isi</button>
         <button id="btn-notes" class="icon-btn" title="Speaker Notes (Tekan N)">Notes (N)</button>
         <button id="btn-fullscreen" class="icon-btn" title="Fullscreen (Tekan F)">Fullscreen (F)</button>
@@ -73,12 +74,12 @@
       <button id="btn-home" class="nav-btn" title="Slide 1 (Home)">⌂</button>
       <button id="btn-prev" class="nav-btn" title="Slide Sebelumnya (←)">←</button>
       <button id="btn-audio" class="nav-btn audio-nav-btn" type="button" aria-pressed="false" title="Aktifkan instrumen orisinal" aria-label="Audio mati">♫</button>
-      <span id="slide-counter" class="slide-counter">1 / 23</span>
+      <span id="slide-counter" class="slide-counter">1 / 35</span>
       <button id="btn-next" class="nav-btn" title="Slide Berikutnya (→)">→</button>
     </nav>
 
     <!-- Speaker Notes Drawer -->
-    <aside id="notes-drawer" class="notes-drawer" aria-label="Speaker Notes">
+    <aside id="notes-drawer" class="notes-drawer utility-page" aria-label="Speaker Notes">
       <div class="notes-header">
         <div>
           <strong id="notes-slide-title">Slide 1</strong>
@@ -90,11 +91,11 @@
     </aside>
 
     <!-- Table of Contents Modal -->
-    <div id="toc-modal" class="toc-modal" role="dialog" aria-modal="true" aria-label="Daftar Isi">
+    <div id="toc-modal" class="toc-modal utility-page" role="dialog" aria-modal="true" aria-label="Daftar Isi">
       <div class="toc-panel">
         <div class="toc-header">
           <div>
-            <h3 style="font-size:1.15rem;">Daftar Isi — <span id="toc-slide-count">23</span> Slide</h3>
+            <h3 style="font-size:1.15rem;">Daftar Isi — <span id="toc-slide-count">35</span> Slide</h3>
             <span class="text-soft" style="font-size:0.82rem;">Klik slide mana saja untuk langsung melompat</span>
           </div>
           <button id="btn-toc-close" class="icon-btn">Tutup (Esc)</button>
@@ -104,7 +105,7 @@
     </div>
 
     <!-- LAB / DEMO Modal -->
-    <div id="lab-modal" class="toc-modal" role="dialog" aria-modal="true" aria-label="LAB / DEMO">
+    <div id="lab-modal" class="toc-modal utility-page" role="dialog" aria-modal="true" aria-label="LAB / DEMO">
       <div class="toc-panel" style="max-width:740px;">
         <div class="toc-header">
           <div>
@@ -114,24 +115,24 @@
           <button id="btn-lab-close" class="icon-btn">Tutup</button>
         </div>
         <div class="toc-grid" style="grid-template-columns:1fr 1fr;">
-          <button class="toc-item lab-launch" data-demo="bola" data-slide="7">
-            <div class="toc-item-num">DEMO 1 • SLIDE 8 (API SECURITY)</div>
+          <button class="toc-item lab-launch" data-demo="bola" data-slide="8">
+            <div class="toc-item-num">DEMO 1 • SLIDE 9 (API SECURITY)</div>
             <div class="toc-item-title">Simulasi BOLA: Mode Rentan vs Mode Aman (200 / 401 / 403)</div>
           </button>
-          <button class="toc-item lab-launch" data-demo="oauth" data-slide="12">
-            <div class="toc-item-num">DEMO 2 • SLIDE 13 (OAUTH 2.0)</div>
+          <button class="toc-item lab-launch" data-demo="oauth" data-slide="16">
+            <div class="toc-item-num">DEMO 2 • SLIDE 17 (OAUTH 2.0)</div>
             <div class="toc-item-title">OAuth 2.0 Authorization Code + PKCE Simulator</div>
           </button>
-          <button class="toc-item lab-launch" data-demo="jwt" data-slide="18">
-            <div class="toc-item-num">DEMO 3 • SLIDE 19 (JWT)</div>
+          <button class="toc-item lab-launch" data-demo="jwt" data-slide="27">
+            <div class="toc-item-num">DEMO 3 • SLIDE 28 (JWT)</div>
             <div class="toc-item-title">JWT Playground + Validator (Web Crypto HS256)</div>
           </button>
-          <button class="toc-item lab-jump" data-slide="19">
-            <div class="toc-item-num">DIAGRAM ANIMASI • SLIDE 20</div>
+          <button class="toc-item lab-jump" data-slide="28">
+            <div class="toc-item-num">DIAGRAM ANIMASI • SLIDE 29</div>
             <div class="toc-item-title">Penyatuan Tiga Materi (6 Tahapan Interaktif)</div>
           </button>
-          <button class="toc-item lab-jump" data-slide="22" style="grid-column: 1 / -1;">
-            <div class="toc-item-num">KUIS • SLIDE 23</div>
+          <button class="toc-item lab-jump" data-slide="32" style="grid-column: 1 / -1;">
+            <div class="toc-item-num">KUIS • SLIDE 33</div>
             <div class="toc-item-title">Kuis Interaktif: Cek Pemahaman (5 Soal)</div>
           </button>
         </div>
@@ -139,7 +140,7 @@
     </div>
 
     <!-- Interactive Demo Overlay Modal -->
-    <div id="demo-modal" class="toc-modal" role="dialog" aria-modal="true" aria-label="Demo Interaktif">
+    <div id="demo-modal" class="toc-modal utility-page" role="dialog" aria-modal="true" aria-label="Demo Interaktif">
       <div class="toc-panel demo-modal-panel">
         <div class="toc-header">
           <div>
@@ -149,6 +150,11 @@
           <button id="btn-demo-close" class="icon-btn">Tutup (Esc)</button>
         </div>
         <div id="demo-modal-body" class="demo-modal-body"></div>
+        <footer class="demo-slide-footer">
+          <span id="demo-footer-brand">Sistem Terdistribusi | ITSK RS dr. Soepraoen Malang | Kelompok 6</span>
+          <span id="demo-footer-source" class="demo-slide-footer-source"></span>
+          <span id="demo-footer-page" class="demo-slide-footer-page">DEMO</span>
+        </footer>
       </div>
     </div>
 
@@ -172,8 +178,9 @@
   <script src="js/token-demo.js"></script>
   <script src="js/jwt-playground.js"></script>
   <script src="js/demos-extra.js"></script>
+  <script src="js/practice-demo.js"></script>
   <script src="js/quiz.js"></script>
-  <script src="js/slides.js"></script>
+  <script src="js/slides.js?v=6"></script>
   <script src="js/script.js"></script>
 </body>
 </html>
