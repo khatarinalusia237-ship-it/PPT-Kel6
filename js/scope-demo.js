@@ -1,5 +1,5 @@
 // ==========================================================================
-// DEMO 4: SCOPE PERMISSION SIMULATOR (SLIDE 30)
+// DEMO 4: SCOPE PERMISSION SIMULATOR (SLIDE 13)
 // ==========================================================================
 
 window.ScopeDemo = (function () {
@@ -45,4 +45,3 @@ window.ScopeDemo = (function () {
 
   return { init, reset };
 })();
-

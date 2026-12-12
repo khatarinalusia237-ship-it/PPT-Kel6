@@ -1,5 +1,5 @@
 // ==========================================================================
-// SOURCE SLIDE DATA (35 ENTRIES) — API SECURITY, OAUTH 2.0, AND JWT
+// SOURCE SLIDE DATA — API SECURITY, OAUTH 2.0, AND JWT
 // ==========================================================================
 
 (function () {
@@ -91,6 +91,56 @@
           ? `${body}<div class="expanded-callout">${callout}</div>`
           : body
       })
+    };
+  }
+
+  function sectionDividerSlide({
+    section,
+    theme,
+    title,
+    partLabel,
+    subtitle,
+    question,
+    points,
+    accent,
+    icon
+  }) {
+    return {
+      section,
+      theme,
+      title,
+      html: `
+        <div class="pdf-slide slide-divider divider-${accent}">
+          <div class="divider-circle-big"></div>
+          <div class="divider-circle-top"></div>
+          <div class="divider-circle-br"></div>
+          <div class="divider-dots"></div>
+          <div class="divider-inner">
+            <div><span class="divider-pill">${partLabel}</span></div>
+            <div class="divider-main-grid">
+              <div>
+                <h1 class="divider-h1">${title}</h1>
+                <p class="divider-lead">${subtitle}</p>
+                <div style="background:#ffffff;color:#111111;border-radius:16px;padding:18px 22px;">
+                  <div style="font-size:11px;font-weight:800;color:#c8102e;letter-spacing:0.04em;margin-bottom:6px;">PERTANYAAN KUNCI</div>
+                  <div style="font-size:17px;font-weight:700;color:#111111;">${question}</div>
+                </div>
+              </div>
+              <div class="divider-right-card">
+                <div class="divider-icon-circle" style="background:#fae8ea;">${icon}</div>
+                <div style="text-align:center;font-size:16.5px;font-weight:800;color:#ffe34d;margin-bottom:16px;">Fokus Bagian Ini</div>
+                <ul style="list-style:none;display:flex;flex-direction:column;gap:12px;font-size:15px;color:#fff3c7;">
+                  ${points.map((point) => `<li><span style="color:#ffe34d;font-weight:800;">●</span> &nbsp;${point}</li>`).join('')}
+                </ul>
+              </div>
+            </div>
+            <div class="divider-footer">
+              <span>Sistem Terdistribusi &nbsp;|&nbsp; ITSK RS dr. Soepraoen Malang &nbsp;|&nbsp; Kelompok 6</span>
+              <span style="font-weight:700;">1</span>
+            </div>
+          </div>
+        </div>
+      `
     };
   }
 
@@ -303,49 +353,47 @@
           <div class="owasp-grid">
             <div class="owasp-card focus-highlight">
               <div class="owasp-card-title">API1 – Broken Object Level Authorization (BOLA)</div>
-              <div class="owasp-card-desc">Pengguna bisa melihat data milik orang lain karena sistem tidak memeriksa kepemilikan data.<br><strong>Contoh:</strong> Pembeli A berhasil melihat pesanan Pembeli B hanya dengan mengganti ID pesanan.</div>
+              <div class="owasp-card-desc">Server tidak memeriksa kepemilikan objek; ID pesanan yang diganti dapat membuka data orang lain.</div>
             </div>
             <div class="owasp-card focus-highlight">
               <div class="owasp-card-title">API2 – Broken Authentication</div>
-              <div class="owasp-card-desc">Sistem memiliki kelemahan dalam memeriksa identitas pengguna.<br><strong>Contoh:</strong> Orang lain bisa masuk ke akun pengguna karena proses login tidak terlindungi dengan baik.</div>
+              <div class="owasp-card-desc">Login atau token yang lemah memungkinkan identitas pengguna disalahgunakan.</div>
             </div>
             <div class="owasp-card">
               <div class="owasp-card-title">API3 – Broken Object Property Level Authorization</div>
-              <div class="owasp-card-desc">Pengguna bisa melihat atau mengubah bagian data yang sebenarnya tidak boleh diakses.<br><strong>Contoh:</strong> Pembeli biasa bisa mengubah harga produk yang seharusnya hanya boleh diubah admin.</div>
+              <div class="owasp-card-desc">Pengguna dapat membaca atau mengubah field yang bukan haknya, misalnya harga produk.</div>
             </div>
             <div class="owasp-card">
               <div class="owasp-card-title">API4 – Unrestricted Resource Consumption</div>
-              <div class="owasp-card-desc">API tidak membatasi penggunaan sumber daya sehingga server bisa terbebani.<br><strong>Contoh:</strong> Seseorang mengirim permintaan berkali-kali sampai server menjadi lambat.</div>
+              <div class="owasp-card-desc">Tanpa batas request dan ukuran data, layanan dapat kehabisan sumber daya.</div>
             </div>
             <div class="owasp-card">
               <div class="owasp-card-title">API5 – Broken Function Level Authorization</div>
-              <div class="owasp-card-desc">Pengguna bisa menggunakan fitur yang bukan haknya.<br><strong>Contoh:</strong> Pembeli biasa bisa mengakses fitur admin untuk menghapus produk.</div>
+              <div class="owasp-card-desc">Pengguna dapat menjalankan fungsi yang bukan haknya, seperti fitur admin.</div>
             </div>
             <div class="owasp-card">
               <div class="owasp-card-title">API6 – Unrestricted Access to Sensitive Business Flows</div>
-              <div class="owasp-card-desc">Alur bisnis penting bisa disalahgunakan.<br><strong>Contoh:</strong> Bot melakukan pemesanan barang secara otomatis dalam jumlah besar sehingga merugikan toko.</div>
+              <div class="owasp-card-desc">Alur bisnis disalahgunakan, misalnya pemesanan otomatis dalam jumlah berlebihan.</div>
             </div>
             <div class="owasp-card">
               <div class="owasp-card-title">API7 – Server Side Request Forgery (SSRF)</div>
-              <div class="owasp-card-desc">Penyerang memanipulasi server agar mengakses alamat atau sumber daya yang seharusnya tidak boleh diakses.<br><strong>Contoh:</strong> Server diarahkan untuk mengambil data dari layanan internal yang tidak boleh diakses pengguna.</div>
+              <div class="owasp-card-desc">Input membuat server mengakses alamat internal yang seharusnya tidak terbuka.</div>
             </div>
             <div class="owasp-card">
               <div class="owasp-card-title">API8 – Security Misconfiguration</div>
-              <div class="owasp-card-desc">Kesalahan dalam pengaturan keamanan sistem.<br><strong>Contoh:</strong> Server menampilkan informasi konfigurasi atau pesan error yang seharusnya dirahasiakan.</div>
+              <div class="owasp-card-desc">Konfigurasi keliru dapat membuka data atau informasi error yang sensitif.</div>
             </div>
             <div class="owasp-card">
               <div class="owasp-card-title">API9 – Improper Inventory Management</div>
-              <div class="owasp-card-desc">API tidak dikelola dan didata dengan baik.<br><strong>Contoh:</strong> Endpoint API versi lama masih aktif, padahal sudah tidak digunakan dan memiliki celah keamanan.</div>
+              <div class="owasp-card-desc">Endpoint lama yang terlupakan tetap aktif dan berisiko tidak aman.</div>
             </div>
             <div class="owasp-card">
               <div class="owasp-card-title">API10 – Unsafe Consumption of APIs</div>
-              <div class="owasp-card-desc">Sistem terlalu percaya pada data dari API pihak ketiga tanpa melakukan pemeriksaan.<br><strong>Contoh:</strong> Aplikasi menerima data harga dari API luar tanpa memvalidasi kebenarannya.</div>
+              <div class="owasp-card-desc">Data dari API pihak ketiga digunakan tanpa validasi yang memadai.</div>
             </div>
           </div>
           <div class="owasp-focus-bar">
-            <strong>Fokus Pembahasan</strong><br>
-            • <strong>API1 (BOLA):</strong> Pengguna mengakses data milik orang lain. &nbsp;&nbsp;• <strong>API2 (Authentication):</strong> Sistem gagal memastikan identitas pengguna.<br>
-            • <strong>API1, API3, API5:</strong> Termasuk masalah otorisasi atau pengaturan hak akses.
+            <strong>Fokus presentasi: BOLA</strong> — token yang sah tetap harus disertai pemeriksaan hak pengguna atas setiap objek.
           </div>
         `
       })
@@ -945,15 +993,15 @@ HTTP/1.1 200 OK
             <div style="background:#fae8ea;border-radius:16px;padding:18px 20px;display:flex;flex-direction:column;justify-content:space-between;">
               <div>
                 <div style="font-size:15px;font-weight:800;color:#7a0c1e;margin-bottom:8px;">Analogi: Akun Google untuk Aplikasi Pihak Ketiga</div>
-                <p style="font-size:12.5px;color:#1c1917;line-height:1.45;margin-bottom:10px;">Ketika pengguna memilih Login dengan Google, Google memberikan izin kepada aplikasi untuk mengakses informasi akun sesuai persetujuan pengguna.</p>
+                <p style="font-size:12.5px;color:#1c1917;line-height:1.45;margin-bottom:10px;">Pengguna memberi izin kepada aplikasi tanpa membagikan kata sandinya.</p>
                 <div style="display:flex;flex-direction:column;gap:8px;font-size:12px;color:#1c1917;line-height:1.4;">
-                  <div>• <strong>Access Token:</strong> Kunci akses yang diberikan Google kepada aplikasi untuk mengambil data pengguna.</div>
-                  <div>• <strong>Scope:</strong> Batas izin aplikasi, misalnya hanya boleh melihat nama dan email pengguna.</div>
-                  <div>• <strong>Expiry:</strong> Kunci akses memiliki batas waktu dan bisa kedaluwarsa.</div>
-                  <div>• <strong>Password:</strong> Aplikasi tidak pernah mengetahui atau menerima password Google pengguna.</div>
+                  <div>• Authorization Server memproses login dan persetujuan pengguna.</div>
+                  <div>• Scope membatasi data/aksi yang boleh diminta aplikasi.</div>
+                  <div>• Client mengirim access token ke API; API tetap memeriksa izin.</div>
+                  <div>• Token memiliki masa berlaku dan tidak berisi kata sandi pengguna.</div>
                 </div>
               </div>
-              <div style="font-size:12.5px;color:#1c1917;margin-top:8px;"><strong>Intinya:</strong> Aplikasi mendapatkan akses terbatas ke akun Google tanpa harus mengetahui password pengguna.</div>
+              <div style="font-size:12.5px;color:#1c1917;margin-top:8px;"><strong>Intinya:</strong> OAuth 2.0 mengatur delegasi akses; OIDC menambahkan identitas/login.</div>
             </div>
           </div>
           <div style="margin-top:14px;background:#f5f2ef;border:1.5px solid #5eead4;border-radius:12px;padding:13px 20px;font-size:13.5px;color:#111111;">
@@ -1203,9 +1251,9 @@ HTTP/1.1 403 Forbidden</pre>
               <div style="background:#f5f2ef;border:1.5px solid #5eead4;border-radius:16px;padding:16px 20px;display:flex;flex-direction:column;justify-content:center;">
                 <h4 style="font-size:15.5px;font-weight:800;color:#7a0c1e;margin-bottom:10px;">Praktik aman di sisi client</h4>
                 <ul style="list-style:none;display:flex;flex-direction:column;gap:9px;font-size:13px;color:#111111;line-height:1.45;">
-                  <li><span style="color:#7a0c1e;">●</span> &nbsp;<strong style="color:#7a0c1e;">Mobile:</strong> login lewat browser sistem (bukan WebView), simpan token di <strong>Keychain/Keystore</strong> (flutter_secure_storage), bukan SharedPreferences polos.</li>
-                  <li><span style="color:#7a0c1e;">●</span> &nbsp;<strong style="color:#7a0c1e;">Web/SPA:</strong> gunakan PKCE; hindari menyimpan refresh token di localStorage.</li>
-                  <li><span style="color:#7a0c1e;">●</span> &nbsp;<strong style="color:#7a0c1e;">Gateway:</strong> validasi token, scope, dan rate limit di satu pintu; <strong>service tetap cek kepemilikan objek</strong> .</li>
+                  <li><span style="color:#7a0c1e;">●</span> &nbsp;<strong style="color:#7a0c1e;">Mobile:</strong> gunakan browser sistem, PKCE, dan penyimpanan token yang aman.</li>
+                  <li><span style="color:#7a0c1e;">●</span> &nbsp;<strong style="color:#7a0c1e;">Web/SPA:</strong> gunakan PKCE dan hindari penyimpanan token yang mudah diakses skrip.</li>
+                  <li><span style="color:#7a0c1e;">●</span> &nbsp;<strong style="color:#7a0c1e;">Gateway/service:</strong> validasi token dan batasi request; service tetap memeriksa kepemilikan objek.</li>
                 </ul>
               </div>
             </div>
@@ -1608,16 +1656,16 @@ HTTP/1.1 403 Forbidden</pre>
               </div>
               <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;">
                 <div style="background:#fff;border-radius:12px;padding:12px 14px;">
-                  <div style="font-size:13.5px;font-weight:800;color:#7a0c1e;margin-bottom:4px;">Event ikut perlu diamankan</div>
-                  <div style="font-size:12px;color:#2d2926;line-height:1.4;">OrderCreated membawa data sensitif; broker butuh autentikasi &amp; otorisasi (siapa boleh publish/subscribe).</div>
+                  <div style="font-size:13.5px;font-weight:800;color:#7a0c1e;margin-bottom:4px;">Lindungi event</div>
+                  <div style="font-size:12px;color:#2d2926;line-height:1.4;">Batasi siapa yang boleh publish atau subscribe karena event dapat membawa data sensitif.</div>
                 </div>
                 <div style="background:#fff;border-radius:12px;padding:12px 14px;">
-                  <div style="font-size:13.5px;font-weight:800;color:#7a0c1e;margin-bottom:4px;">Identitas harus ikut mengalir</div>
-                  <div style="font-size:12px;color:#2d2926;line-height:1.4;">Consumer asinkron tidak melihat token user; sertakan sub/tenant di event dan cek hak akses di consumer.</div>
+                  <div style="font-size:13.5px;font-weight:800;color:#7a0c1e;margin-bottom:4px;">Periksa identitas</div>
+                  <div style="font-size:12px;color:#2d2926;line-height:1.4;">Consumer memeriksa identitas/tenant dan hak akses sebelum memproses event.</div>
                 </div>
                 <div style="background:#fff;border-radius:12px;padding:12px 14px;">
-                  <div style="font-size:13.5px;font-weight:800;color:#7a0c1e;margin-bottom:4px;">Token tidak boleh bocor ke antrean</div>
-                  <div style="font-size:12px;color:#2d2926;line-height:1.4;">Jangan menaruh access token di payload event/log; pakai client credentials antar-service.</div>
+                  <div style="font-size:13.5px;font-weight:800;color:#7a0c1e;margin-bottom:4px;">Jangan kirim token</div>
+                  <div style="font-size:12px;color:#2d2926;line-height:1.4;">Jangan menaruh access token pada payload event atau log.</div>
                 </div>
               </div>
             </div>
@@ -2015,13 +2063,160 @@ HTTP/1.1 403 Forbidden</pre>
   ];
   const sourceSlides = window.SLIDES_DATA;
   if (sourceSlides.length !== 35 || slideOrder.length !== 35) {
-    throw new Error(`Expected 35 source and final slides; found ${sourceSlides.length} and ${slideOrder.length}.`);
+    throw new Error(`Expected 35 source slides; found ${sourceSlides.length} and ${slideOrder.length}.`);
   }
 
-  window.SLIDES_DATA = slideOrder.map((sourceIndex, index) => {
+  const orderedSourceSlides = slideOrder.map((sourceIndex) => {
     const slide = sourceSlides[sourceIndex];
     if (!slide) throw new Error(`Missing slide at source index ${sourceIndex}.`);
+    return slide;
+  });
 
+  const mergedSlides = {
+    apiSection: sectionDividerSlide({
+      section: 'BAGIAN 1 • API SECURITY',
+      theme: 'api',
+      title: 'API SECURITY',
+      partLabel: 'BAGIAN 1 DARI 3 | API SECURITY',
+      subtitle: 'API menghubungkan aplikasi dan data; server harus memastikan setiap request berasal dari pengguna yang terverifikasi dan memiliki izin.',
+      question: 'Jika pengguna mengganti ID pada URL, bagaimana server memastikan data tetap milik orang yang berhak?',
+      points: [
+        'Perbedaan autentikasi dan otorisasi',
+        'Risiko OWASP API Security, terutama BOLA',
+        'Pemeriksaan kepemilikan dan mitigasi'
+      ],
+      accent: 'blue',
+      icon: SVG.lock('#7a0c1e', 40)
+    }),
+    jwtSection: sectionDividerSlide({
+      section: 'BAGIAN 3 • JWT',
+      theme: 'jwt',
+      title: 'JWT',
+      partLabel: 'BAGIAN 3 DARI 3 | JSON WEB TOKEN',
+      subtitle: 'JWT membawa claims yang bisa diverifikasi API untuk mendukung keputusan akses.',
+      question: 'Jika payload token dapat dibaca, apa yang membuat token dapat dipercaya?',
+      points: [
+        'Struktur header, payload, dan signature',
+        'Claims identitas, tujuan, dan masa berlaku',
+        'Validasi signature dan claims di server'
+      ],
+      accent: 'purple',
+      icon: SVG.shield('#7a0c1e', 40)
+    }),
+    apiFoundation: expandedSlide({
+      pageNum: 1,
+      section: 'DASAR API',
+      title: 'Fondasi API: Request, Aset, dan Ancaman',
+      subtitle: 'Kenali alur request dan hal yang perlu dilindungi sebelum membahas kontrol akses API.',
+      demoBtn: practiceTrigger('api-request'),
+      cards: [
+        ['Client, endpoint, dan method', 'Aplikasi web atau ponsel mengirim request ke layanan API. Contoh GET /api/orders/104: method menyatakan aksi dan ID menunjuk objek.'],
+        ['Bagian request dan response', 'Validasi method, path, header, token, dan body sesuai endpoint. Kirim hanya data yang diperlukan; jangan membocorkan objek yang bukan hak peminta.'],
+        ['Aset dan ancaman', 'Lindungi data pribadi, pesanan, token, kredensial, layanan, dan reputasi dari pencurian, akses lintas pengguna, manipulasi parameter, serta request berlebihan.'],
+        ['Kelemahan, dampak, dan HTTPS', 'Otorisasi browser, scope terlalu luas, secret tidak aman, atau owner check hilang dapat menyebabkan kebocoran, perubahan/penghapusan data, dan gangguan layanan. Server memvalidasi identitas, input, dan izin. HTTPS melindungi transit, bukan otorisasi.']
+      ],
+      callout: 'Jangan percaya ID, role, atau status dari client; server memeriksa hak akses setiap objek.'
+    }),
+    bolaSequence: expandedSlide({
+      pageNum: 1,
+      section: 'API SECURITY • BOLA',
+      title: 'BOLA: Contoh dan Urutan Serangan',
+      subtitle: 'Token yang valid membuktikan identitas, bukan hak untuk mengakses setiap objek.',
+      demoBtn: demoTrigger('bola', 'Coba Simulasi BOLA', 'trigger-orange'),
+      cards: [
+        ['Celah dan contoh', 'BOLA terjadi saat API menerima ID dari client tanpa mengecek pemiliknya. Contoh: /invoices/101 diganti /invoices/102; pola sama dapat membuka rekam medis /patients/501–502 atau pesanan marketplace orang lain.'],
+        ['Urutan serangan', '1) Andi login dan menerima JWT. 2) Ia meminta invoice 101 miliknya. 3) Ia mengganti ID ke 102. 4) Server mencari hanya berdasarkan ID, tanpa owner check. 5) Database mengembalikan invoice Sari dan API merespons 200.'],
+        ['Kontrol yang hilang', 'Token Andi tetap valid, tetapi server tidak membandingkan pemilik invoice dengan identitas dari token. Server seharusnya memastikan ownerId == req.user.sub sebelum mengirim data.'],
+        ['Dampak dan deteksi', 'Data dapat dibaca, diubah, atau dihapus; privasi, reputasi, dan kepatuhan ikut terdampak. Pantau satu akun yang mencoba banyak ID berbeda dalam waktu singkat.']
+      ],
+      callout: 'Mengganti ID objek tidak boleh membuka data pengguna lain.'
+    }),
+    bolaMitigation: expandedSlide({
+      pageNum: 1,
+      section: 'API SECURITY • MITIGASI',
+      title: 'Mitigasi BOLA dan Respons Enumerasi',
+      subtitle: 'Cek kepemilikan di setiap operasi dan tangani pola akses yang mencurigakan.',
+      demoBtn: practiceTrigger('api-enumeration'),
+      cards: [
+        ['Cek di server', 'Ambil identitas dari token, lalu query objek sekaligus dengan ID dan ownerId: req.user.sub. Jika tidak cocok, tolak (mis. 403/404). Jangan hanya memeriksa “sudah login”.'],
+        ['Enam kontrol', 'Periksa pemilik; gunakan identitas token; gunakan ID acak hanya sebagai pertahanan tambahan; uji lintas akun; batasi hak; dan catat aktivitas akses.'],
+        ['Risiko enumerasi', 'Skrip dapat meminta ID 1–5000 dengan satu token sah. Tanpa owner check, tagihan dan data pribadi banyak pengguna dapat bocor.'],
+        ['Deteksi dan tanggap', 'Pantau satu akun yang mengakses banyak ID, lonjakan 403/404, rate limit, dan anomali trafik. Patch owner check, cabut token, batasi request, audit data yang terakses, dan beri notifikasi bila perlu.']
+      ],
+      callout: 'Uji token Andi ke invoice Sari: respons harus ditolak dan isi data tidak boleh ikut terkirim.'
+    }),
+    oauthFlow: expandedSlide({
+      pageNum: 1,
+      section: 'OAUTH 2.0',
+      title: 'Scope, Authorization Code, dan PKCE',
+      subtitle: 'Ikuti permintaan izin sampai token digunakan oleh aplikasi dan diperiksa oleh API.',
+      demoBtn: demoTrigger('oauth', 'Mulai Simulasi PKCE', 'trigger-blue'),
+      cards: [
+        ['Scope dan consent', 'Minta izin minimum, misalnya orders:read. Pengguna menyetujui atau menolak; scope membatasi jenis operasi, bukan kepemilikan objek.'],
+        ['Minta izin (1–4)', 'Aplikasi mengirim /authorize dengan code_challenge dan scope. Authorization Server menampilkan login/consent; pengguna masuk dan menyetujui; server mengirim authorization code sekali pakai ke redirect terdaftar.'],
+        ['Tukar code (5–6)', 'Client membuat verifier acak dan mengirim S256(verifier) sebagai challenge. Client menukar code dengan verifier; server mencocokkan keduanya sebelum menerbitkan access token (dan refresh token bila digunakan). Code salah, kedaluwarsa, atau dipakai ulang ditolak.'],
+        ['Pakai token (7–8)', 'Client mengirim access token ke Resource API. API memvalidasi token, scope, identitas, serta kepemilikan objek sebelum memberi respons. Scope yang cocok tetap tidak mengizinkan akses ke objek milik orang lain.']
+      ],
+      callout: 'PKCE mengikat pertukaran code kepada client yang memulai alur; verifier yang tidak cocok berarti token tidak diterbitkan.'
+    }),
+    oauthTokens: expandedSlide({
+      pageNum: 1,
+      section: 'OAUTH 2.0',
+      title: 'Token OAuth: Siklus Hidup dan Jenis Client',
+      subtitle: 'Simpan token dengan aman dan sesuaikan perlindungan dengan jenis aplikasi.',
+      demoBtn: practiceTrigger('token-lifecycle'),
+      cards: [
+        ['Access token', 'Berumur relatif singkat, membawa scope terbatas, dan dikirim melalui Authorization: Bearer—bukan URL.'],
+        ['Refresh dan revoke', 'Refresh token meminta access token baru; lindungi lebih ketat, rotasi bila didukung, dan cabut saat risiko terdeteksi. Rancang logout, rotasi kunci, dan respons token tercuri.'],
+        ['Penyimpanan', 'Hindari log, URL, dan tempat yang mudah dibaca skrip pihak ketiga. Gunakan penyimpanan platform yang aman; token bearer dapat digunakan siapa pun yang memilikinya.'],
+        ['Web dan native', 'Native memakai browser sistem dan PKCE—jangan tanam client secret. Web server-side dapat menyimpan token di server dan melindungi sesi dengan cookie aman. Cocokkan redirect URI secara ketat, validasi state, dan hindari wildcard yang tidak perlu.']
+      ],
+      callout: 'Jangan anggap aplikasi mobile sebagai tempat penyimpanan secret yang tepercaya.'
+    }),
+    jwtClaims: expandedSlide({
+      pageNum: 1,
+      section: 'JWT',
+      title: 'Payload dan Claims JWT',
+      subtitle: 'Gunakan claims yang sudah tervalidasi untuk menentukan identitas, tujuan token, dan izin akses.',
+      demoBtn: practiceTrigger('jwt-claims'),
+      cards: [
+        ['Identitas dan tujuan', 'iss menyatakan penerbit, sub identitas subject, dan aud API tujuan. Cocokkan nilainya dengan konfigurasi tepercaya.'],
+        ['Waktu dan ID', 'iat/nbf menunjukkan waktu penerbitan atau mulai berlaku, exp batas berlaku, dan jti ID unik untuk kebijakan pencabutan.'],
+        ['Scope dan izin', 'Gunakan scope untuk membatasi operasi, tetapi tetap periksa role, aksi, dan kepemilikan objek di server.'],
+        ['Kaitan dengan akses', 'Gunakan claims hanya setelah signature tervalidasi. Payload dapat dibaca; jangan simpan password atau data sensitif.']
+      ],
+      callout: 'Jangan mempercayai claims sebelum signature, issuer, audience, dan batas waktunya tervalidasi.'
+    }),
+    integratedTradeoff: expandedSlide({
+      pageNum: 1,
+      section: 'SINTESIS',
+      title: 'Skenario Terpadu dan Trade-off',
+      subtitle: 'Rangkai alur login hingga akses objek, lalu timbang manfaat dan biaya tiap kontrol.',
+      demoBtn: practiceTrigger('end-to-end'),
+      cards: [
+        ['1–2 · Login dan izin', 'Khatarina login dengan Authorization Code + PKCE dan scope minimum. Code hanya ditukar jika verifier cocok.'],
+        ['3–4 · API dan objek', 'API memvalidasi token dan scope. Akses ke pesanan milik Khatarina diizinkan; pesanan Arya ditolak tanpa membocorkan data.'],
+        ['API Security dan OAuth', 'API memeriksa hak akses; OAuth mengatur delegasi izin. Keduanya perlu konfigurasi dan pengujian yang tepat.'],
+        ['JWT dan trade-off', 'JWT praktis lintas layanan, tetapi payload dapat dibaca dan pencabutan lebih sulit. Validasi token tetap wajib.']
+      ],
+      callout: 'Urutan aman: autentikasi → token → validasi → otorisasi per objek.'
+    })
+  };
+
+  const finalSlideOrder = [
+    0, 1, 'apiSection', 'apiFoundation', 6, 7, 'bolaSequence', 'bolaMitigation',
+    12, 13, 14, 'oauthFlow', 'oauthTokens', 20, 'jwtSection', 22, 'jwtClaims',
+    25, 26, 27, 28, 'integratedTradeoff', 31, 32, 33, 34
+  ];
+  if (finalSlideOrder.length !== 26) {
+    throw new Error(`Expected 26 final slides; found ${finalSlideOrder.length}.`);
+  }
+
+  window.SLIDES_DATA = finalSlideOrder.map((slideRef, index) => {
+    const slide = typeof slideRef === 'number'
+      ? orderedSourceSlides[slideRef]
+      : mergedSlides[slideRef];
+    if (!slide) throw new Error(`Missing final slide at index ${index}.`);
     const pageNumber = index + 1;
     slide.html = slide.html
       .replace(/(<span class="pdf-page-num"[^>]*>).*?(<\/span>)/, `$1${pageNumber}$2`)

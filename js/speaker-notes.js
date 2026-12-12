@@ -1,5 +1,5 @@
 // ==========================================================================
-// SPEAKER NOTES DRAWER & DATA (35 FINAL SLIDES)
+// SPEAKER NOTES DRAWER & DATA (26 FINAL SLIDES)
 // ==========================================================================
 
 window.SpeakerNotes = (function () {
@@ -40,18 +40,25 @@ window.SpeakerNotes = (function () {
     { duration: '1.5 menit', text: 'Slide 32 (Decode dan Validasi): Tekankan bahwa payload dapat dibaca dan decode saja bukan verifikasi signature.' },
     { duration: '2 menit', text: 'Slide 33 (Penyatuan 3 Materi): Telusuri enam langkah dari login hingga pemeriksaan kepemilikan dan hubungkan dengan Message Queue, Pub/Sub, serta Event-Driven.' },
     { duration: '2 menit', text: 'Slide 29 (Referensi): Tunjukkan 15 sumber primer, standar, karya ilmiah, pedoman, dan buku untuk tindak lanjut.' },
-    { duration: '1 menit', text: 'Slide 30 (Penutup): Ucapkan terima kasih kepada audiens, lalu bacakan pantun: “Pergi ke taman memetik melati, burung merpati hinggap di dahan. OAuth dan JWT menjaga identitas diri, hak akses terjaga, data pun aman.”' }
+    { duration: '1 menit', text: 'Slide 30 (Penutup): Ucapkan terima kasih kepada audiens, lalu bacakan pantun: “Pergi ke taman memetik melati, burung merpati hinggap di dahan. OAuth dan JWT menjaga identitas diri, hak akses terjaga, data pun aman.”' },
+    { duration: '1 menit', text: 'Slide 15 (Pengantar JWT): Tandai awal Bagian 3. JWT membawa claims yang bisa diverifikasi; payload dapat dibaca dan signature tidak sama dengan enkripsi.' }
   ];
   // Keep notes aligned with the final slide order assembled in slides.js.
   const noteOrder = [
-    0, 1, 23, 2, 24, 25, 3, 4, 5, 6, 7, 8, 9, 10, 11, 26,
-    12, 27, 28, 29, 13, 14, 15, 16, 30, 31, 17, 18, 19, 32,
-    20, 21, 22, 33, 34
+    [0], [1], [23], [24, 25], [3], [4], [5, 6], [7, 8],
+    [9], [10], [11], [12, 26, 27], [28, 29], [13], [35], [15],
+    [16, 30], [31], [17], [18], [19], [32], [21], [22], [33], [34]
   ];
-  const orderedNotes = noteOrder.map((sourceIndex) => {
-    const note = notesData[sourceIndex];
-    if (!note) throw new Error(`Missing speaker note at source index ${sourceIndex}.`);
-    return note;
+  const orderedNotes = noteOrder.map((sourceIndexes) => {
+    const notes = sourceIndexes.map((sourceIndex) => {
+      const note = notesData[sourceIndex];
+      if (!note) throw new Error(`Missing speaker note at source index ${sourceIndex}.`);
+      return note;
+    });
+    return {
+      duration: notes[0].duration,
+      text: notes.map((note) => note.text.replace(/^Slide \d+[^:]*:\s*/, '')).join(' ')
+    };
   });
 
   function init() {

@@ -68,16 +68,31 @@
     transform: translateX(0) rotate(-8deg);
   }
   to {
-    transform: translateX(120vw) rotate(8deg);
+    transform: translateX(1400px) rotate(8deg);
   }
 }
 
-@keyframes avatarBob {
-  0%, 100% {
-    transform: translateY(0) rotate(-2deg);
+@keyframes avatarWalkLeft {
+  0% {
+    transform: translateX(0) translateY(0) rotate(2deg);
   }
   50% {
-    transform: translateY(-9px) rotate(2deg);
+    transform: translateX(-560px) translateY(-5px) rotate(-2deg);
+  }
+  100% {
+    transform: translateX(-1120px) translateY(0) rotate(2deg);
+  }
+}
+
+@keyframes avatarWalkRight {
+  0% {
+    transform: translateX(0) translateY(0) rotate(-2deg);
+  }
+  50% {
+    transform: translateX(560px) translateY(-5px) rotate(2deg);
+  }
+  100% {
+    transform: translateX(1120px) translateY(0) rotate(-2deg);
   }
 }
 

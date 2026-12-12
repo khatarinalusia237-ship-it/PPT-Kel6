@@ -1,23 +1,23 @@
 // ==========================================================================
-// MAIN APPLICATION BOOTSTRAP & DEMO MANAGER (35 SLIDES, 16:9 SCALED STAGE)
+// MAIN APPLICATION BOOTSTRAP & DEMO MANAGER (26 SLIDES, 16:9 SCALED STAGE)
 // ==========================================================================
 
 window.DemoManager = (function () {
   const registry = {
     bola: {
-      badge: 'DEMO 1 • SLIDE 8–11 (API SECURITY)',
+      badge: 'DEMO 1 • SLIDE 7–8 (API SECURITY)',
       title: 'Simulasi Serangan BOLA: Mode Rentan vs Mode Aman',
       render: () => window.BolaDemo?.getTemplate(),
       mount: () => window.BolaDemo?.init()
     },
     oauth: {
-      badge: 'DEMO 2 • SLIDE 16–18 (OAUTH 2.0)',
+      badge: 'DEMO 2 • SLIDE 9–14 (OAUTH 2.0)',
       title: 'OAuth 2.0 Authorization Code + PKCE Simulator',
       render: () => window.OAuthDemo?.getTemplate(),
       mount: () => window.OAuthDemo?.init()
     },
     jwt: {
-      badge: 'DEMO 3 • SLIDE 20–24 (JWT)',
+      badge: 'DEMO 3 • SLIDE 15–20 (JWT)',
       title: 'JWT Playground + Validator (Web Crypto HS256)',
       render: () => window.JwtPlayground?.getTemplate(),
       mount: () => window.JwtPlayground?.init()
@@ -187,12 +187,15 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
-  // Kuis shortcut -> Slide 33 (index 32)
+  // JWT and quiz shortcuts use zero-based slide indexes.
+  document.getElementById('btn-jwt')?.addEventListener('click', () => {
+    window.PresentationNav.goTo(14);
+  });
   document.getElementById('btn-kuis')?.addEventListener('click', () => {
-    window.PresentationNav.goTo(32);
+    window.PresentationNav.goTo(23);
   });
   document.getElementById('btn-references')?.addEventListener('click', () => {
-    window.PresentationNav.goTo(33);
+    window.PresentationNav.goTo(24);
   });
 });
 
@@ -221,7 +224,7 @@ function addSlideDecorations(slide, pageNumber) {
     background.classList.add('cover-background');
     background.style.backgroundImage = 'linear-gradient(125deg, rgba(5, 15, 38, 0.72), rgba(17, 12, 35, 0.58)), url("archive/legacy-presentation/background/background1.jpg")';
   } else {
-    const backgroundNumber = Math.min(pageNumber, 34);
+    const backgroundNumber = Math.min(pageNumber, 26);
     background.style.backgroundImage = `url("archive/legacy-presentation/background/background${backgroundNumber}.jpeg")`;
   }
   slide.prepend(background);
@@ -237,8 +240,8 @@ function addSlideDecorations(slide, pageNumber) {
   const lifeLayer = document.createElement('div');
   lifeLayer.className = isCover ? 'slide-life-layer cover-life-layer' : 'slide-life-layer';
   lifeLayer.setAttribute('aria-hidden', 'true');
-  const spiders = Array.from({ length: 12 }, (_, index) => {
-    const top = 7 + index * 6.2;
+  const spiders = Array.from({ length: 18 }, (_, index) => {
+    const top = 5 + index * 5;
     const duration = 14 + (index % 5) * 3;
     const delay = -index * 2.7;
     return `<span class="moving-spider" style="top:${top}%;animation-duration:${duration}s;animation-delay:${delay}s;">
@@ -259,11 +262,12 @@ function addSlideDecorations(slide, pageNumber) {
       <path d="M0 0L200 50M0 0L170 115M0 0L115 170M0 0L50 200M28 7Q24 35 6 43M70 18Q62 69 18 70M122 31Q110 109 31 122M174 43Q160 148 43 174" stroke="currentColor" stroke-width="1.5"/>
     </svg>`}
     ${spiders}
-    <svg class="buto-avatar" viewBox="0 0 70 92">
-      <circle cx="35" cy="17" r="13" fill="#63ff27" stroke="#d7ff70" stroke-width="2"/>
-      <path d="M18 37Q35 28 52 37L58 65H12L18 37Z" fill="#22d63b" stroke="#a9ff4f" stroke-width="2"/>
-      <path d="M18 42L7 60M52 42L63 60M23 63L20 87M47 63L50 87" stroke="#50f23f" stroke-width="7" stroke-linecap="round"/>
-      <path d="M29 17h2m8 0h2M30 24q5 4 10 0" stroke="#103b18" stroke-width="2.5" stroke-linecap="round"/>
+    <svg class="buto-avatar" viewBox="0 0 84 108">
+      <path d="M27 18L18 4L34 11M57 18L66 4L50 11" fill="#42e62a" stroke="#d7ff70" stroke-width="2.5" stroke-linejoin="round"/>
+      <circle cx="42" cy="29" r="19" fill="#63ff27" stroke="#d7ff70" stroke-width="2.5"/>
+      <path d="M13 57Q42 43 71 57L78 80H6L13 57Z" fill="#22d63b" stroke="#a9ff4f" stroke-width="2.5"/>
+      <path d="M13 60L4 79M71 60L80 79M29 80L26 103M55 80L58 103" stroke="#50f23f" stroke-width="8" stroke-linecap="round"/>
+      <path d="M35 28h2m10 0h2M35 38q7 5 14 0" stroke="#103b18" stroke-width="3" stroke-linecap="round"/>
     </svg>
     <span class="slide-animal">${animal}</span>
   `;

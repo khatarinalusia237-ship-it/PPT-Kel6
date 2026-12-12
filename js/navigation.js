@@ -4,7 +4,7 @@
 
 window.PresentationNav = (function () {
   let currentIndex = 0;
-  let totalSlides = 35;
+  let totalSlides = 26;
   let onSlideChangeCallback = null;
 
   function init(total, onChange) {

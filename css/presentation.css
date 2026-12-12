@@ -578,6 +578,7 @@
   z-index: 0;
   background-position: center;
   background-size: cover;
+  opacity: 0.28;
   filter: saturate(1.25) contrast(1.05);
   animation: slideBackgroundDrift 24s ease-in-out infinite alternate;
   pointer-events: none;
@@ -586,7 +587,7 @@
 .slide-life-layer {
   position: absolute;
   inset: 0;
-  z-index: 4;
+  z-index: 1;
   overflow: hidden;
   pointer-events: none;
 }
@@ -616,7 +617,7 @@
   display: block;
   width: 28px;
   height: 28px;
-  opacity: 0.94;
+  opacity: 0.88;
   filter: drop-shadow(0 0 7px rgba(255, 222, 75, 0.9));
   animation: spiderTraverse 18s linear infinite;
 }
@@ -635,10 +636,11 @@
   position: absolute;
   right: 16px;
   bottom: 54px;
-  width: 42px;
-  height: 58px;
+  width: 54px;
+  height: 70px;
+  opacity: 0.5;
   filter: drop-shadow(0 0 9px rgba(79, 255, 50, 0.8));
-  animation: avatarBob 3.2s ease-in-out infinite;
+  animation: avatarWalkLeft 14s ease-in-out infinite alternate;
 }
 
 .slide-animal {
@@ -647,8 +649,9 @@
   bottom: 56px;
   font-size: 32px;
   line-height: 1;
+  opacity: 0.5;
   filter: drop-shadow(0 0 9px rgba(255, 228, 111, 0.8));
-  animation: avatarBob 3.8s ease-in-out infinite reverse;
+  animation: avatarWalkRight 16s ease-in-out infinite alternate;
 }
 
 /* Bottom Deadpool Mask Strip on Cover & Divider Slides */
@@ -858,7 +861,7 @@
 
 /* White Card */
 .pdf-card {
-  background: rgba(5, 20, 42, 0.84);
+  background: rgba(5, 20, 42, 0.88);
   border: 1px solid rgba(104, 198, 255, 0.4);
   border-radius: 14px;
   box-shadow: 0 4px 14px rgba(17, 17, 17, 0.06);
@@ -874,14 +877,14 @@
 .pdf-slide:not(.slide-cover) .pdf-inner [class*="-screen"],
 .pdf-slide:not(.slide-cover) .pdf-inner [class*="-body"],
 .pdf-slide:not(.slide-cover) .pdf-inner [class*="invoice"] {
-  background-color: rgba(5, 20, 42, 0.84) !important;
+  background-color: rgba(5, 20, 42, 0.88) !important;
   border-color: rgba(104, 198, 255, 0.38) !important;
   color: #fff3c7 !important;
 }
 
 .pdf-slide:not(.slide-cover) .pdf-inner [style*="background:#f" i],
 .pdf-slide:not(.slide-cover) .pdf-inner [style*="background: #f" i] {
-  background-color: rgba(5, 20, 42, 0.84) !important;
+  background-color: rgba(5, 20, 42, 0.88) !important;
   border-color: rgba(104, 198, 255, 0.38) !important;
 }
 
@@ -2309,13 +2312,13 @@
   padding: 7px 10px;
   border: 1px solid rgba(34, 123, 255, 0.38);
   border-radius: 9px;
-  background: rgba(34, 123, 255, 0.38);
+  background: rgba(16, 18, 71, 0.85);
   color: #fff3c7;
   backdrop-filter: blur(5px);
 }
 
 #app .slide-cover .cover-life-layer {
-  z-index: 3;
+  z-index: 1;
 }
 
 #app .slide-cover .cover-life-layer .slide-web {
@@ -2785,7 +2788,6 @@
 #app .divider-circle-big,
 #app .divider-circle-top,
 #app .divider-circle-br,
-#app .slide-life-layer,
 #app .slide-cover .cover-circle-tl,
 #app .slide-cover .cover-circle-r1,
 #app .slide-cover .cover-circle-r2,

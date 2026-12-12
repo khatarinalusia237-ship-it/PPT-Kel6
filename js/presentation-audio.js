@@ -97,7 +97,7 @@ window.PresentationAudio = (function () {
   function playForCurrentSlide() {
     if (!enabled || !context || context.state !== 'running') return;
     if (currentSlide === 1) playSuspenseCue();
-    else if (currentSlide === 34) playFarewellCue();
+    else if (currentSlide === 25) playFarewellCue();
     else stopCue();
   }
 
@@ -115,7 +115,7 @@ window.PresentationAudio = (function () {
       await context.resume();
       enabled = true;
       updateButton('♫', true, 'Audio aktif');
-      if (currentSlide === 1 || currentSlide === 34) {
+      if (currentSlide === 1 || currentSlide === 25) {
         window.setTimeout(playForCurrentSlide, 900);
       } else {
         playActivationCue();

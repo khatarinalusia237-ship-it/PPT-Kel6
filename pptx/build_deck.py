@@ -457,6 +457,178 @@ PAGES = [
     },
 ]
 
+SOURCE_PAGES = PAGES
+
+
+def merged_page(section, title, subtitle, cards, callout, layout=None):
+    page = {
+        "section": section,
+        "title": title,
+        "subtitle": subtitle,
+        "cards": cards,
+        "callout": callout,
+    }
+    if layout:
+        page["layout"] = layout
+    return page
+
+
+PAGES = [
+    merged_page(
+        "PEMBUKAAN",
+        "Tujuan dan Alur Pembelajaran",
+        "Urutan belajar membawa peserta dari dasar API hingga keputusan akses yang aman.",
+        [
+            ("Fondasi API", "Kenali endpoint, request-response, aset, ancaman, dan data yang perlu dilindungi."),
+            ("Kontrol akses", "Bedakan autentikasi dari otorisasi; pahami OWASP API dan risiko BOLA."),
+            ("Identitas dan token", "Pelajari OAuth 2.0, scope, PKCE, siklus token, serta validasi JWT."),
+            ("Penerapan", "Uji skenario, nilai trade-off, lalu rangkum kontrol di sisi server."),
+        ],
+        "Prinsip inti: autentikasi → token → validasi → otorisasi per objek.",
+    ),
+    merged_page(
+        "DASAR API",
+        "Fondasi API: Request, Aset, dan Ancaman",
+        "Pahami komunikasi client-server dan risiko yang harus dikendalikan sebelum merancang otorisasi.",
+        [
+            ("Client dan endpoint", "Web atau ponsel meminta resource melalui endpoint, misalnya GET /api/orders/104."),
+            ("Request dan response", "Periksa method, path, header, token, dan body; kembalikan status serta data minimum."),
+            ("Aset dan ancaman", "Lindungi data pribadi, pesanan, token, kredensial, layanan, dan reputasi dari pencurian serta manipulasi."),
+            ("Kelemahan dan dampak", "Owner check yang hilang atau kontrol client dapat menyebabkan kebocoran, perubahan data, dan gangguan."),
+        ],
+        "HTTPS melindungi komunikasi saat transit, bukan menggantikan pemeriksaan izin di server.",
+    ),
+    SOURCE_PAGES[4],
+    merged_page(
+        "ANCAMAN API",
+        "OWASP API Security: Sepuluh Risiko Utama",
+        "Peta risiko API dan kontrol praktis untuk autentikasi, properti, fungsi, resource, serta alur bisnis.",
+        [
+            ("API1 · BOLA", "Otorisasi objek."),
+            ("API2–3 · Auth dan properti", "Lindungi login, token, field yang dapat dibaca/ditulis, dan properti sensitif."),
+            ("API4–6 · Abuse", "Batasi konsumsi resource; cek role/fungsi dan aturan alur bisnis."),
+            ("API7–10 · Operasi", "Kendalikan SSRF, konfigurasi, inventaris endpoint, dan konsumsi API pihak lain."),
+            ("API5 · BFLA", "Otorisasi fungsi dan role."),
+            ("API6 · Business Flows", "Lindungi alur bisnis."),
+            ("API7 · SSRF", "Validasi permintaan yang dibuat server."),
+            ("API8 · Misconfiguration", "Amankan konfigurasi layanan."),
+            ("API9 · Inventory", "Inventaris endpoint dan versi."),
+            ("API10 · Unsafe APIs", "Validasi respons API pihak ketiga."),
+        ],
+        "BOLA menjadi fokus contoh: identitas valid tidak otomatis memberi hak atas objek orang lain.",
+        "owasp",
+    ),
+    SOURCE_PAGES[6],
+    merged_page(
+        "ANCAMAN API",
+        "Kasus dan Simulasi BOLA: Pesanan Lintas Pengguna",
+        "Bandingkan respons ketika pemeriksaan kepemilikan dimatikan dan diaktifkan.",
+        [
+            ("Konteks dan input", "Khatarina memiliki token valid, lalu meminta GET /api/orders/ORD-ARYA-204 milik Arya."),
+            ("Kontrol mati", "Server hanya memeriksa token → respons 200 membocorkan detail pesanan Arya."),
+            ("Kontrol aktif", "Server membatasi query pada pemilik terautentikasi → akses ditolak tanpa mengirim isi objek."),
+            ("Uji hasil", "Uji baca, ubah, dan hapus dengan dua akun; gunakan 403 atau 404 sesuai kebijakan."),
+        ],
+        "ID acak, tombol tersembunyi, dan validasi browser bukan pengganti owner check di server.",
+    ),
+    SOURCE_PAGES[9],
+    merged_page(
+        "OAUTH 2.0",
+        "OAuth 2.0, OpenID Connect, dan Scope",
+        "Delegasikan akses terbatas tanpa membagikan password; bedakan otorisasi dari identitas pengguna.",
+        [
+            ("Peran dan tujuan", "Resource Owner menyetujui akses; Client meminta; Authorization Server menerbitkan token; Resource Server melindungi API."),
+            ("OAuth dan OIDC", "OAuth mengatur akses; OpenID Connect menambahkan identitas/login di atas OAuth."),
+            ("Scope dan consent", "Minta scope minimum seperti orders:read; pengguna dapat menyetujui atau menolak."),
+            ("Pemeriksaan API", "Scope membatasi jenis operasi, tetapi API tetap memeriksa izin tindakan dan kepemilikan objek."),
+        ],
+        "Jangan menyamakan persetujuan scope dengan izin universal untuk semua resource.",
+    ),
+    merged_page(
+        "OAUTH 2.0",
+        "Authorization Code + PKCE: Alur dan Pertukaran",
+        "Ikuti alur dari permintaan izin sampai API; verifier harus cocok sebelum token diterbitkan.",
+        [
+            ("1 · Challenge", "Client membuat verifier acak, menyimpan sementara, lalu mengirim S256(verifier) sebagai challenge."),
+            ("2 · Otorisasi", "Client memakai state dan scope minimum; pengguna login dan memberi consent pada Authorization Server."),
+            ("3 · Authorization code", "Code sekali pakai dikirim ke redirect URI yang terdaftar; client memvalidasi state."),
+            ("4 · Tukar dan akses", "Client menukar code + verifier; API kemudian memeriksa token, scope, dan izin resource."),
+        ],
+        "Verifier salah, code kedaluwarsa/dipakai ulang, atau redirect tidak cocok harus ditolak.",
+    ),
+    SOURCE_PAGES[15],
+    SOURCE_PAGES[16],
+    SOURCE_PAGES[17],
+    merged_page(
+        "BAGIAN 3 • JWT",
+        "Bagian 3: JSON Web Token (JWT)",
+        "JWT membawa klaim identitas dan akses yang dapat diverifikasi oleh API.",
+        [
+            ("Apa itu JWT?", "Format token ringkas untuk membawa klaim antara pihak; sering digunakan sebagai access token pada API."),
+            ("Tiga bagian", "Header, payload, dan signature dipisahkan titik. Header serta payload dapat dibaca setelah Base64URL decode."),
+            ("Tanda tangan", "Signature membantu memeriksa integritas token, tetapi tidak mengenkripsi isi payload."),
+            ("Periksa di API", "Server membatasi algoritma, memvalidasi signature dan claims, lalu memeriksa scope serta izin objek."),
+        ],
+        "JWT mulai di halaman ini; lanjutkan ke struktur, claims, decode, dan validasinya.",
+    ),
+    SOURCE_PAGES[18],
+    merged_page(
+        "JWT",
+        "Claims JWT dan Decode: Baca, Jangan Langsung Percaya",
+        "Payload dapat dibaca; hasil decode tidak membuktikan signature atau claims tepercaya.",
+        [
+            ("Header dan payload", "Header memuat metadata algoritma; payload dapat memuat sub, iss, aud, exp, dan scope."),
+            ("Makna claims", "Cocokkan subject, issuer, audience, masa berlaku, dan izin dengan konteks API."),
+            ("Simulasi perubahan", "Mengubah role/scope tanpa kunci mengubah token dan membuat signature tidak cocok."),
+            ("Keputusan server", "Batasi algoritma; verifikasi signature dan claims sebelum cek scope serta izin objek."),
+        ],
+        "Base64URL bukan enkripsi; jangan menaruh password atau rahasia di payload.",
+    ),
+    SOURCE_PAGES[21],
+    merged_page(
+        "PENGUJIAN",
+        "Uji Kegagalan dan Trade-off",
+        "Jalur gagal harus menolak dengan aman; pilih desain berdasarkan threat model dan kebutuhan operasional.",
+        [
+            ("Token / PKCE gagal", "Signature atau issuer salah, verifier tidak cocok, atau code kedaluwarsa → token/data tidak diberikan."),
+            ("Izin / objek gagal", "Scope kurang atau objek bukan milik peminta → operasi ditolak tanpa kebocoran."),
+            ("JWT vs sesi", "JWT dapat mengurangi lookup, tetapi pencabutan dan perubahan izin lebih rumit."),
+            ("Respons dan lapisan", "403 jelas; 404 dapat menyembunyikan resource. Gateway membantu, tetapi service tetap memeriksa izin."),
+        ],
+        "Uji log, pesan error, retry, dan efek samping; jangan sampai jalur penolakan membocorkan data.",
+    ),
+    SOURCE_PAGES[24],
+    SOURCE_PAGES[25],
+    merged_page(
+        "SIMULASI",
+        "Latihan dan Arsitektur Aman",
+        "Gunakan latihan terkontrol untuk membandingkan request rentan dengan pemeriksaan berlapis.",
+        [
+            ("Skenario dan prediksi", "Identifikasi aktor, resource, aksi, dan kontrol yang seharusnya lolos atau ditolak."),
+            ("Uji satu variabel", "Ubah scope, token, pemilik objek, atau status PKCE pada lingkungan yang diizinkan."),
+            ("Sebelum", "Client mengirim ID; API percaya token valid lalu mengambil objek tanpa cek owner atau scope."),
+            ("Sesudah", "Validasi token → scope/fungsi → query dalam cakupan pemilik → respons minimum; catat hasil dan perbaikan."),
+        ],
+        "Gateway adalah lapisan tambahan, bukan alasan menghapus otorisasi di service pemilik data.",
+    ),
+    SOURCE_PAGES[28],
+    merged_page(
+        "KUIS",
+        "Kuis Pemahaman dan Pembahasan",
+        "Coba jawab dahulu, lalu gunakan pembahasan untuk memeriksa alasan di balik setiap kontrol.",
+        [
+            ("1 · AuthN / AuthZ", "Apa bedanya? AuthN membuktikan identitas; AuthZ menentukan tindakan dan resource yang boleh diakses."),
+            ("2 · BOLA", "Mengapa token valid tak membuka semua order? Server wajib memeriksa izin dan pemilik objek."),
+            ("3 · PKCE", "Apa yang diverifikasi? Verifier harus cocok dengan challenge yang terikat pada permintaan otorisasi."),
+            ("4–5 · JWT", "Decode bukan verifikasi signature; cek signature serta claims seperti iss, aud, exp, dan nbf."),
+        ],
+        "Jika satu pemeriksaan gagal, request ditolak tanpa data; jangan hanya menghafal istilah.",
+    ),
+    SOURCE_PAGES[31],
+    SOURCE_PAGES[32],
+    SOURCE_PAGES[33],
+]
+
 
 def add_rect(slide, x, y, w, h, fill, line=None, radius=False, transparency=0):
     shape_type = MSO_SHAPE.ROUNDED_RECTANGLE if radius else MSO_SHAPE.RECTANGLE
@@ -559,7 +731,7 @@ def add_cards(slide, page):
 
 def add_content_page(prs, page, page_number):
     slide = prs.slides.add_slide(prs.slide_layouts[6])
-    background_number = min(page_number, 34)
+    background_number = min(page_number, 26)
     image_path = BACKGROUND_DIR / f"background{background_number}.jpeg"
     if not image_path.is_file():
         raise FileNotFoundError(f"Background image not found: {image_path}")
@@ -569,7 +741,7 @@ def add_content_page(prs, page, page_number):
     add_rect(slide, 0, 0, 13.333, 7.5, INK, transparency=15)
     add_rect(slide, 0.70, 0.34, 0.08, 0.36, CYAN)
     add_text(slide, page["section"], 0.90, 0.29, 8.6, 0.42, 11, CYAN, True)
-    add_text(slide, f"{page_number:02d} / 35", 11.55, 0.29, 1.05, 0.42, 11, MUTED, True)
+    add_text(slide, f"{page_number:02d} / 26", 11.55, 0.29, 1.05, 0.42, 11, MUTED, True)
     add_text(slide, page["title"], 0.68, 0.77, 12.0, 0.65, 30, YELLOW, True)
     add_text(slide, page["subtitle"], 0.72, 1.44, 11.9, 0.48, 15, SUBTITLE)
     add_cards(slide, page)
@@ -596,7 +768,7 @@ def preserve_cover_and_add_pages():
             continue
         text = shape.text.strip()
         if re.fullmatch(r"0?1\s*/\s*(?:10|34|35)", text):
-            shape.text = "01 / 35"
+            shape.text = "01 / 26"
 
     slide_ids = prs.slides._sldIdLst
     while len(slide_ids) > 1:
@@ -608,8 +780,8 @@ def preserve_cover_and_add_pages():
         if relation.reltype == RT.SLIDE and relation.rId != cover_rid:
             prs.part.drop_rel(relation.rId)
 
-    if len(PAGES) != 34:
-        raise ValueError(f"Expected 34 pages after the cover, found {len(PAGES)}")
+    if len(PAGES) != 25:
+        raise ValueError(f"Expected 25 pages after the cover, found {len(PAGES)}")
     for page_number, page in enumerate(PAGES, start=2):
         slide = add_content_page(prs, page, page_number)
         if page.get("notes"):

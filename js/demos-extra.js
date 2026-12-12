@@ -140,7 +140,7 @@ window.ExtraDemos = (function () {
   }
 
   // ------------------------------------------------------------------------
-  // DEMO F: PENYATUAN TIGA MATERI (Slide 29 — 6 Tahapan Request)
+  // DEMO F: PENYATUAN TIGA MATERI (Slide 21 — 6 Tahapan Request)
   // ------------------------------------------------------------------------
   const e2eSteps = [
     { layer: 'OAuth 2.0', color: '#7a0c1e', title: 'Langkah 1: Login & Izin (Code + PKCE)', detail: 'Khatarina login di auth.kampus.id dan menyetujui scope invoice:read. Aplikasi tidak pernah melihat password Khatarina.' },
