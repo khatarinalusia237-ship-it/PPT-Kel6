@@ -20,7 +20,24 @@
 
 @media (max-width: 720px) {
   .top-bar {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 7px;
     padding: 10px 14px;
+  }
+  .top-bar-left {
+    width: 100%;
+    justify-content: center;
+  }
+  .top-bar-right {
+    width: 100%;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 4px;
+  }
+  .top-bar .icon-btn {
+    padding: 4px 7px;
+    font-size: 0.66rem;
   }
   .stage-wrapper {
     padding: 6px 10px 64px;

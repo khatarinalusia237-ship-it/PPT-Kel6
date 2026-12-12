@@ -19,7 +19,7 @@ window.QuizSystem = (function () {
     {
       id: 2,
       kasus: true,
-      question: 'KASUS: Andi login, lalu mengubah /invoices/101 menjadi /invoices/102 dan melihat tagihan Sari. Penyebab utama dan perbaikannya?',
+      question: 'KASUS: Khatarina login, lalu mengubah /invoices/101 menjadi /invoices/102 dan melihat tagihan Arya. Penyebab utama dan perbaikannya?',
       options: [
         { key: 'A', text: 'Token terlalu lama; pendekkan exp' },
         { key: 'B', text: 'Password lemah; ganti password' },

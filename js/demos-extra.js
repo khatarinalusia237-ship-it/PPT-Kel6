@@ -140,15 +140,15 @@ window.ExtraDemos = (function () {
   }
 
   // ------------------------------------------------------------------------
-  // DEMO F: PENYATUAN TIGA MATERI (Slide 20 — 6 Tahapan Request)
+  // DEMO F: PENYATUAN TIGA MATERI (Slide 29 — 6 Tahapan Request)
   // ------------------------------------------------------------------------
   const e2eSteps = [
-    { layer: 'OAuth 2.0', color: '#7a0c1e', title: 'Langkah 1: Login & Izin (Code + PKCE)', detail: 'Andi login di auth.kampus.id dan menyetujui scope invoice:read. Aplikasi tidak pernah melihat password Andi.' },
-    { layer: 'JWT', color: '#7c3aed', title: 'Langkah 2: Terima Token (JWT Access Token)', detail: 'Authorization Server mengembalikan JWT berisi sub="andi", scope="invoice:read", iss, aud, dan exp.' },
+    { layer: 'OAuth 2.0', color: '#7a0c1e', title: 'Langkah 1: Login & Izin (Code + PKCE)', detail: 'Khatarina login di auth.kampus.id dan menyetujui scope invoice:read. Aplikasi tidak pernah melihat password Khatarina.' },
+    { layer: 'JWT', color: '#7c3aed', title: 'Langkah 2: Terima Token (JWT Access Token)', detail: 'Authorization Server mengembalikan JWT berisi sub="khatarina", scope="invoice:read", iss, aud, dan exp.' },
     { layer: 'JWT', color: '#7c3aed', title: 'Langkah 3: Kirim Request (Authorization: Bearer)', detail: 'Aplikasi memanggil GET /api/invoices/101 dengan menyertakan JWT di header Authorization.' },
     { layer: 'JWT', color: '#7c3aed', title: 'Langkah 4: Validasi Token', detail: 'API Gateway memverifikasi signature, exp/nbf, iss, dan aud secara stateless tanpa query database sesi.' },
     { layer: 'API Security', color: '#f97316', title: 'Langkah 5: Cek Izin (scope / role)', detail: 'Server memastikan token memiliki scope "invoice:read" untuk mengakses endpoint tagihan.' },
-    { layer: 'API Security', color: '#f97316', title: 'Langkah 6: Cek Pemilik (owner == sub, Anti-BOLA)', detail: 'Invoice Service memeriksa bahwa pemilik invoice 101 adalah "andi" (cocok dengan sub di token) → 200 OK Data Diterima!' }
+    { layer: 'API Security', color: '#f97316', title: 'Langkah 6: Cek Pemilik (owner == sub, Anti-BOLA)', detail: 'Invoice Service memeriksa bahwa pemilik invoice 101 adalah "khatarina" (cocok dengan sub di token) → 200 OK Data Diterima!' }
   ];
 
   function getE2eTemplate() {

@@ -1,5 +1,5 @@
 // ==========================================================================
-// 35 SLIDES DATA — API SECURITY, OAUTH 2.0, AND JWT
+// SOURCE SLIDE DATA (35 ENTRIES) — API SECURITY, OAUTH 2.0, AND JWT
 // ==========================================================================
 
 (function () {
@@ -305,37 +305,37 @@
               <div class="owasp-card-title">API1 – Broken Object Level Authorization (BOLA)</div>
               <div class="owasp-card-desc">Pengguna bisa melihat data milik orang lain karena sistem tidak memeriksa kepemilikan data.<br><strong>Contoh:</strong> Pembeli A berhasil melihat pesanan Pembeli B hanya dengan mengganti ID pesanan.</div>
             </div>
-            <div class="owasp-card">
-              <div class="owasp-card-title">API6 – Unrestricted Access to Sensitive Business Flows</div>
-              <div class="owasp-card-desc">Alur bisnis penting bisa disalahgunakan.<br><strong>Contoh:</strong> Bot melakukan pemesanan barang secara otomatis dalam jumlah besar sehingga merugikan toko.</div>
-            </div>
             <div class="owasp-card focus-highlight">
               <div class="owasp-card-title">API2 – Broken Authentication</div>
               <div class="owasp-card-desc">Sistem memiliki kelemahan dalam memeriksa identitas pengguna.<br><strong>Contoh:</strong> Orang lain bisa masuk ke akun pengguna karena proses login tidak terlindungi dengan baik.</div>
-            </div>
-            <div class="owasp-card">
-              <div class="owasp-card-title">API7 – Server Side Request Forgery (SSRF)</div>
-              <div class="owasp-card-desc">Penyerang memanipulasi server agar mengakses alamat atau sumber daya yang seharusnya tidak boleh diakses.<br><strong>Contoh:</strong> Server diarahkan untuk mengambil data dari layanan internal yang tidak boleh diakses pengguna.</div>
             </div>
             <div class="owasp-card">
               <div class="owasp-card-title">API3 – Broken Object Property Level Authorization</div>
               <div class="owasp-card-desc">Pengguna bisa melihat atau mengubah bagian data yang sebenarnya tidak boleh diakses.<br><strong>Contoh:</strong> Pembeli biasa bisa mengubah harga produk yang seharusnya hanya boleh diubah admin.</div>
             </div>
             <div class="owasp-card">
-              <div class="owasp-card-title">API8 – Security Misconfiguration</div>
-              <div class="owasp-card-desc">Kesalahan dalam pengaturan keamanan sistem.<br><strong>Contoh:</strong> Server menampilkan informasi konfigurasi atau pesan error yang seharusnya dirahasiakan.</div>
-            </div>
-            <div class="owasp-card">
               <div class="owasp-card-title">API4 – Unrestricted Resource Consumption</div>
               <div class="owasp-card-desc">API tidak membatasi penggunaan sumber daya sehingga server bisa terbebani.<br><strong>Contoh:</strong> Seseorang mengirim permintaan berkali-kali sampai server menjadi lambat.</div>
             </div>
             <div class="owasp-card">
-              <div class="owasp-card-title">API9 – Improper Inventory Management</div>
-              <div class="owasp-card-desc">API tidak dikelola dan didata dengan baik.<br><strong>Contoh:</strong> Endpoint API versi lama masih aktif, padahal sudah tidak digunakan dan memiliki celah keamanan.</div>
-            </div>
-            <div class="owasp-card">
               <div class="owasp-card-title">API5 – Broken Function Level Authorization</div>
               <div class="owasp-card-desc">Pengguna bisa menggunakan fitur yang bukan haknya.<br><strong>Contoh:</strong> Pembeli biasa bisa mengakses fitur admin untuk menghapus produk.</div>
+            </div>
+            <div class="owasp-card">
+              <div class="owasp-card-title">API6 – Unrestricted Access to Sensitive Business Flows</div>
+              <div class="owasp-card-desc">Alur bisnis penting bisa disalahgunakan.<br><strong>Contoh:</strong> Bot melakukan pemesanan barang secara otomatis dalam jumlah besar sehingga merugikan toko.</div>
+            </div>
+            <div class="owasp-card">
+              <div class="owasp-card-title">API7 – Server Side Request Forgery (SSRF)</div>
+              <div class="owasp-card-desc">Penyerang memanipulasi server agar mengakses alamat atau sumber daya yang seharusnya tidak boleh diakses.<br><strong>Contoh:</strong> Server diarahkan untuk mengambil data dari layanan internal yang tidak boleh diakses pengguna.</div>
+            </div>
+            <div class="owasp-card">
+              <div class="owasp-card-title">API8 – Security Misconfiguration</div>
+              <div class="owasp-card-desc">Kesalahan dalam pengaturan keamanan sistem.<br><strong>Contoh:</strong> Server menampilkan informasi konfigurasi atau pesan error yang seharusnya dirahasiakan.</div>
+            </div>
+            <div class="owasp-card">
+              <div class="owasp-card-title">API9 – Improper Inventory Management</div>
+              <div class="owasp-card-desc">API tidak dikelola dan didata dengan baik.<br><strong>Contoh:</strong> Endpoint API versi lama masih aktif, padahal sudah tidak digunakan dan memiliki celah keamanan.</div>
             </div>
             <div class="owasp-card">
               <div class="owasp-card-title">API10 – Unsafe Consumption of APIs</div>
@@ -1886,6 +1886,34 @@ HTTP/1.1 403 Forbidden</pre>
       callout: 'Verifier salah, code kedaluwarsa, atau code digunakan ulang harus berakhir tanpa token.'
     }),
     expandedSlide({
+      pageNum: 31,
+      section: 'JWT',
+      title: 'Claims JWT yang Perlu Dikenal',
+      subtitle: 'Claims menyatakan fakta tentang penerbitan token; server harus memvalidasi nilai dan konteksnya.',
+      demoBtn: practiceTrigger('jwt-claims'),
+      cards: [
+        ['iss dan sub', 'Issuer menerbitkan token; subject menyatakan principal yang diwakili token.'],
+        ['aud', 'Audience menentukan penerima token. API harus memastikan dirinya memang tujuan yang ditetapkan.'],
+        ['exp, nbf, iat', 'Mengatur batas waktu berlaku, waktu token mulai sah, dan waktu token diterbitkan.'],
+        ['scope dan jti', 'Scope dapat menyatakan izin terbatas; jti adalah ID token yang dapat membantu kebijakan anti-replay/revokasi.']
+      ],
+      callout: 'Jangan mempercayai claim sebelum signature, issuer, audience, dan batas waktunya tervalidasi.'
+    }),
+    expandedSlide({
+      pageNum: 33,
+      section: 'SIMULASI TERPADU',
+      title: 'Skenario Terpadu: Dari Login ke Pesanan',
+      subtitle: 'Ikuti satu alur dan periksa bagaimana setiap lapisan keamanan bekerja bersama.',
+      demoBtn: practiceTrigger('end-to-end'),
+      cards: [
+        ['1 · Login', 'Khatarina memulai Authorization Code + PKCE dengan state dan meminta scope minimum.'],
+        ['2 · Persetujuan', 'Khatarina menyetujui akses; code kembali ke redirect yang terdaftar dan verifier ditukar.'],
+        ['3 · API', 'Server memvalidasi signature, issuer, audience, expiry, scope, dan izin yang relevan.'],
+        ['4 · Kepemilikan', 'Khatarina meminta pesanan Arya; pemeriksaan BOLA menolak permintaan tanpa mengirim isi pesanan.']
+      ],
+      callout: 'Hasil yang diharapkan: pesanan milik Khatarina dapat diakses; pesanan Arya tetap terlindungi.'
+    }),
+    expandedSlide({
       pageNum: 29,
       section: 'OAUTH 2.0',
       title: 'Siklus Hidup dan Penyimpanan Token',
@@ -1914,20 +1942,6 @@ HTTP/1.1 403 Forbidden</pre>
       callout: 'Jangan menganggap aplikasi mobile sebagai tempat penyimpanan secret yang dapat dipercaya.'
     }),
     expandedSlide({
-      pageNum: 31,
-      section: 'JWT',
-      title: 'Claims JWT yang Perlu Dikenal',
-      subtitle: 'Claims menyatakan fakta tentang penerbitan token; server harus memvalidasi nilai dan konteksnya.',
-      demoBtn: practiceTrigger('jwt-claims'),
-      cards: [
-        ['iss dan sub', 'Issuer menerbitkan token; subject menyatakan principal yang diwakili token.'],
-        ['aud', 'Audience menentukan penerima token. API harus memastikan dirinya memang tujuan yang ditetapkan.'],
-        ['exp, nbf, iat', 'Mengatur batas waktu berlaku, waktu token mulai sah, dan waktu token diterbitkan.'],
-        ['scope dan jti', 'Scope dapat menyatakan izin terbatas; jti adalah ID token yang dapat membantu kebijakan anti-replay/revokasi.']
-      ],
-      callout: 'Jangan mempercayai claim sebelum signature, issuer, audience, dan batas waktunya tervalidasi.'
-    }),
-    expandedSlide({
       pageNum: 32,
       section: 'JWT',
       title: 'JWT: Decode Bukan Validasi',
@@ -1940,20 +1954,6 @@ HTTP/1.1 403 Forbidden</pre>
         ['JWS dan JWE', 'JWS ditandatangani; JWE dienkripsi. Pilih format sesuai kebutuhan integritas dan kerahasiaan.']
       ],
       callout: 'Hasil decode hanya inspeksi format; token tetap harus diverifikasi sebelum dipakai untuk keputusan akses.'
-    }),
-    expandedSlide({
-      pageNum: 33,
-      section: 'SIMULASI TERPADU',
-      title: 'Skenario Terpadu: Dari Login ke Pesanan',
-      subtitle: 'Ikuti satu alur dan periksa bagaimana setiap lapisan keamanan bekerja bersama.',
-      demoBtn: practiceTrigger('end-to-end'),
-      cards: [
-        ['1 · Login', 'Khatarina memulai Authorization Code + PKCE dengan state dan meminta scope minimum.'],
-        ['2 · Persetujuan', 'Khatarina menyetujui akses; code kembali ke redirect yang terdaftar dan verifier ditukar.'],
-        ['3 · API', 'Server memvalidasi signature, issuer, audience, expiry, scope, dan izin yang relevan.'],
-        ['4 · Kepemilikan', 'Khatarina meminta pesanan Arya; pemeriksaan BOLA menolak permintaan tanpa mengirim isi pesanan.']
-      ],
-      callout: 'Hasil yang diharapkan: pesanan milik Khatarina dapat diakses; pesanan Arya tetap terlindungi.'
     }),
     {
       section: 'REFERENSI',
@@ -2009,13 +2009,13 @@ HTTP/1.1 403 Forbidden</pre>
   );
 
   const slideOrder = [
-    0, 1, 23, 2, 24, 25, 3, 4, 5, 6, 7, 8, 9, 10, 11, 26, 12,
-    27, 28, 29, 13, 14, 15, 16, 30, 31, 17, 18, 19, 32, 20, 21,
-    22, 33, 34
+    0, 1, 23, 2, 24, 25, 3, 4, 5, 6, 7, 8, 9, 10, 11, 26,
+    12, 27, 30, 31, 13, 14, 15, 16, 28, 32, 17, 18, 19, 29,
+    20, 21, 22, 33, 34
   ];
   const sourceSlides = window.SLIDES_DATA;
-  if (sourceSlides.length !== slideOrder.length) {
-    throw new Error(`Expected ${slideOrder.length} slides, found ${sourceSlides.length}.`);
+  if (sourceSlides.length !== 35 || slideOrder.length !== 35) {
+    throw new Error(`Expected 35 source and final slides; found ${sourceSlides.length} and ${slideOrder.length}.`);
   }
 
   window.SLIDES_DATA = slideOrder.map((sourceIndex, index) => {

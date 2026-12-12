@@ -14,7 +14,7 @@ window.JwtPlayground = (function () {
     const now = Math.floor(Date.now() / 1000);
     return {
       iss: EXPECTED_ISS,
-      sub: 'andi',
+      sub: 'khatarina',
       aud: EXPECTED_AUD,
       scope: 'invoice:read',
       iat: now,

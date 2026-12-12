@@ -27,8 +27,8 @@ window.OAuthDemo = (function () {
     {
       title: '3. Pengguna melakukan login dan menyetujui izin',
       from: 0, to: 2,
-      desc: 'Resource Owner (Andi) login dengan kredensialnya dan menekan "Izinkan" tanpa memberikan password ke aplikasi.',
-      packet: 'POST /consent (user=andi, approved_scopes="{SCOPES}")'
+      desc: 'Resource Owner (Khatarina) login dengan kredensialnya dan menekan "Izinkan" tanpa memberikan password ke aplikasi.',
+      packet: 'POST /consent (user=khatarina, approved_scopes="{SCOPES}")'
     },
     {
       title: '4. Authorization Server mengembalikan authorization code',
@@ -95,7 +95,7 @@ window.OAuthDemo = (function () {
           <div id="oauth-actor-0" class="oauth-actor-card" style="background:rgba(100,116,139,0.16);border:2px solid #64748b;border-radius:12px;padding:12px;text-align:center;transition:all 0.25s;">
             <div style="font-size:0.7rem;font-weight:700;color:#cbd5e1;">AKTOR 1</div>
             <div style="font-size:0.88rem;font-weight:800;">Resource Owner</div>
-            <div style="font-size:0.74rem;color:#94a3b8;">Pengguna (Andi)</div>
+            <div style="font-size:0.74rem;color:#94a3b8;">Pengguna (Khatarina)</div>
           </div>
           <div id="oauth-actor-1" class="oauth-actor-card" style="background:rgba(124,58,237,0.16);border:2px solid #7c3aed;border-radius:12px;padding:12px;text-align:center;transition:all 0.25s;">
             <div style="font-size:0.7rem;font-weight:700;color:#c4b5fd;">AKTOR 2</div>
@@ -166,7 +166,7 @@ window.OAuthDemo = (function () {
     descEl.textContent = info.desc;
 
     let apiRes = hasInvoiceScope
-      ? `200 OK — { "id": 101, "owner": "andi", "item": "UKT Semester 5", "amount": 3500000 }\n(Izin sesuai scope: ${scopes})`
+      ? `200 OK — { "id": 101, "owner": "khatarina", "item": "UKT Semester 5", "amount": 3500000 }\n(Izin sesuai scope: ${scopes})`
       : `403 Forbidden — { "error": "insufficient_scope", "required": "invoice:read", "token_scope": "${scopes}" }`;
 
     pktEl.textContent = info.packet

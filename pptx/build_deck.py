@@ -13,19 +13,6 @@ from pptx.util import Inches, Pt
 ROOT = Path(__file__).resolve().parent.parent
 OUTPUT = Path(__file__).resolve().parent / "Keamanan_API_OAuth2_JWT.pptx"
 BACKGROUND_DIR = ROOT / "archive" / "legacy-presentation" / "background"
-BACKGROUND_FILES = [
-    "background1.jpg",
-    "background2.jpeg",
-    "background3.jpeg",
-    "background4.jpeg",
-    "background5.jpeg",
-    "background6.jpeg",
-    "background7.jpeg",
-    "background8.jpeg",
-    "background9.jpeg",
-    "background10.jpeg",
-]
-
 INK = RGBColor(7, 16, 31)
 PANEL = RGBColor(11, 27, 47)
 CREAM = RGBColor(246, 232, 200)
@@ -39,7 +26,7 @@ RED = RGBColor(255, 111, 124)
 
 
 # Slide 1 stays sourced from the existing static deck. The remaining slide
-# content follows the web presentation's 34-slide sequence.
+# content follows the web presentation's sequence after its preserved cover.
 PAGES = [
     {
         "section": "PEMBUKAAN",
@@ -421,18 +408,6 @@ PAGES = [
         "callout": "Jawaban yang baik juga menjelaskan hasil aman saat pemeriksaan gagal: request ditolak tanpa data.",
     },
     {
-        "section": "REFERENSI",
-        "title": "Referensi dan Bacaan Lanjutan",
-        "subtitle": "Gunakan dokumentasi primer dan spesifikasi resmi untuk detail implementasi terkini.",
-        "cards": [
-            ("OWASP", "OWASP API Security Top 10 dan OWASP Cheat Sheet Series."),
-            ("OAuth / OIDC", "RFC 6749 (OAuth 2.0), RFC 7636 (PKCE), dan OpenID Connect Core."),
-            ("JWT", "RFC 7519 (JSON Web Token) dan RFC 8725 (JWT Best Current Practices)."),
-            ("Praktik", "Dokumentasi resmi framework dan identity provider; uji implementasi sesuai threat model."),
-        ],
-        "callout": "Pastikan versi standar dan dokumentasi sesuai dengan platform yang digunakan.",
-    },
-    {
         "section": "SIMULASI TERPADU",
         "title": "Simulasi Terpadu · Alur Skenario",
         "subtitle": "Khatarina menggunakan aplikasi pesanan; seluruh kontrol OAuth, JWT, scope, dan BOLA diuji berurutan.",
@@ -443,6 +418,42 @@ PAGES = [
             ("4 · Pesanan", "Khatarina meminta order milik Arya: kontrol BOLA wajib menolak dan tidak mengirim isi pesanan."),
         ],
         "callout": "Hasil akhir yang diharapkan: jalur Khatarina ke order miliknya berhasil; jalur lintas pemilik ditolak.",
+    },
+    {
+        "section": "REFERENSI",
+        "title": "Referensi dan Bacaan Lanjutan",
+        "subtitle": "15 sumber primer, akademik, dan praktis sebagai acuan materi.",
+        "layout": "references",
+        "cards": [
+            ("01 · OWASP API Security Top 10 — 2023", "OWASP Foundation · web"),
+            ("02 · OWASP API Security Project", "OWASP Foundation · web"),
+            ("03 · Architectural Styles and the Design of Network-based Software Architectures", "Roy T. Fielding · disertasi · 2000"),
+            ("04 · RFC 6749: The OAuth 2.0 Authorization Framework", "IETF · standar · 2012"),
+            ("05 · RFC 6750: OAuth 2.0 Bearer Token Usage", "IETF · standar · 2012"),
+            ("06 · RFC 7636: Proof Key for Code Exchange (PKCE)", "IETF · standar · 2015"),
+            ("07 · RFC 8252: OAuth 2.0 for Native Apps", "IETF · praktik aplikasi native · 2017"),
+            ("08 · RFC 9700: OAuth 2.0 Security Best Current Practice", "IETF · praktik keamanan · 2025"),
+            ("09 · RFC 7519: JSON Web Token (JWT)", "IETF · standar · 2015"),
+            ("10 · RFC 8725: JSON Web Token Best Current Practices", "IETF · praktik keamanan · 2020"),
+            ("11 · RFC 7515: JSON Web Signature (JWS)", "IETF · standar · 2015"),
+            ("12 · OpenID Connect Core 1.0", "OpenID Foundation · spesifikasi"),
+            ("13 · NIST SP 800-63B-4: Authentication and Authenticator Management", "NIST · pedoman identitas digital · 2025"),
+            ("14 · A Comprehensive Formal Security Analysis of OAuth 2.0", "Fett, Küsters & Schmitz · ACM CCS · 2016"),
+            ("15 · API Security in Action", "Neil Madden · Manning Publications · buku · 2020"),
+        ],
+        "callout": "Buka tautan pada versi web untuk membaca dokumen sumber lengkap.",
+    },
+    {
+        "section": "PENUTUP",
+        "title": "Terima Kasih",
+        "subtitle": "Semoga materi ini bermanfaat untuk merancang API yang aman.",
+        "layout": "closing",
+        "cards": [
+            ("Sampiran", "Pergi ke taman memetik melati,\nBurung merpati hinggap di dahan."),
+            ("Isi", "OAuth dan JWT menjaga identitas diri,\nHak akses terjaga, data pun aman."),
+        ],
+        "callout": "Salam dari Kelompok 6",
+        "notes": "Pergi ke taman memetik melati, burung merpati hinggap di dahan. OAuth dan JWT menjaga identitas diri, hak akses terjaga, data pun aman.",
     },
 ]
 
@@ -491,6 +502,18 @@ def add_card(slide, card, x, y, w, h, compact=False):
 def add_cards(slide, page):
     cards = page["cards"]
     layout = page.get("layout")
+    if layout == "references":
+        left, gap, width, height = 0.72, 0.18, 5.86, 0.49
+        top, row_gap = 1.94, 0.055
+        for index, (title, source) in enumerate(cards):
+            row, col = divmod(index, 2)
+            x = left + col * (width + gap)
+            y = top + row * (height + row_gap)
+            add_rect(slide, x, y, width, height, PANEL, line=RGBColor(38, 72, 99), radius=True)
+            add_text(slide, title, x + 0.10, y + 0.015, width - 0.20, 0.26, 10, SUBTITLE, True)
+            add_text(slide, source, x + 0.10, y + 0.25, width - 0.20, 0.21, 8.5, CREAM)
+        return
+
     if layout == "owasp":
         left, gap, width, height = 0.70, 0.16, 2.35, 1.50
         top, row_gap = 2.05, 0.20
@@ -536,7 +559,8 @@ def add_cards(slide, page):
 
 def add_content_page(prs, page, page_number):
     slide = prs.slides.add_slide(prs.slide_layouts[6])
-    image_path = BACKGROUND_DIR / BACKGROUND_FILES[(page_number - 2) % len(BACKGROUND_FILES)]
+    background_number = min(page_number, 34)
+    image_path = BACKGROUND_DIR / f"background{background_number}.jpeg"
     if not image_path.is_file():
         raise FileNotFoundError(f"Background image not found: {image_path}")
     slide.shapes.add_picture(
@@ -545,7 +569,7 @@ def add_content_page(prs, page, page_number):
     add_rect(slide, 0, 0, 13.333, 7.5, INK, transparency=15)
     add_rect(slide, 0.70, 0.34, 0.08, 0.36, CYAN)
     add_text(slide, page["section"], 0.90, 0.29, 8.6, 0.42, 11, CYAN, True)
-    add_text(slide, f"{page_number:02d} / 34", 11.55, 0.29, 1.05, 0.42, 11, MUTED, True)
+    add_text(slide, f"{page_number:02d} / 35", 11.55, 0.29, 1.05, 0.42, 11, MUTED, True)
     add_text(slide, page["title"], 0.68, 0.77, 12.0, 0.65, 30, YELLOW, True)
     add_text(slide, page["subtitle"], 0.72, 1.44, 11.9, 0.48, 15, SUBTITLE)
     add_cards(slide, page)
@@ -571,8 +595,8 @@ def preserve_cover_and_add_pages():
         if not shape.has_text_frame:
             continue
         text = shape.text.strip()
-        if re.fullmatch(r"0?1\s*/\s*10", text):
-            shape.text = "01 / 34"
+        if re.fullmatch(r"0?1\s*/\s*(?:10|34|35)", text):
+            shape.text = "01 / 35"
 
     slide_ids = prs.slides._sldIdLst
     while len(slide_ids) > 1:
@@ -584,10 +608,12 @@ def preserve_cover_and_add_pages():
         if relation.reltype == RT.SLIDE and relation.rId != cover_rid:
             prs.part.drop_rel(relation.rId)
 
-    if len(PAGES) != 33:
-        raise ValueError(f"Expected 33 content pages, found {len(PAGES)}")
+    if len(PAGES) != 34:
+        raise ValueError(f"Expected 34 pages after the cover, found {len(PAGES)}")
     for page_number, page in enumerate(PAGES, start=2):
-        add_content_page(prs, page, page_number)
+        slide = add_content_page(prs, page, page_number)
+        if page.get("notes"):
+            slide.notes_slide.notes_text_frame.text = page["notes"]
 
     temporary_output = OUTPUT.with_name(OUTPUT.stem + ".tmp" + OUTPUT.suffix)
     try:

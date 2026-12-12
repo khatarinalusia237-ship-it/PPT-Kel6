@@ -4,8 +4,8 @@
 
 window.AuthDemo = (function () {
   const accounts = {
-    andi: { name: 'Andi', role: 'mahasiswa', perms: ['profil', 'tagihan_saya'] },
-    sari: { name: 'Sari', role: 'mahasiswa', perms: ['profil', 'tagihan_saya'] },
+    khatarina: { name: 'Khatarina', role: 'mahasiswa', perms: ['profil', 'tagihan_saya'] },
+    arya: { name: 'Arya', role: 'mahasiswa', perms: ['profil', 'tagihan_saya'] },
     admin: { name: 'Admin Kampus', role: 'admin', perms: ['profil', 'tagihan_saya', 'panel_admin'] }
   };
 
@@ -21,8 +21,8 @@ window.AuthDemo = (function () {
           </div>
           <p style="font-size:0.78rem;color:#94a3b8;margin-bottom:10px;">Analogi HP: masukkan PIN/login untuk membuktikan identitas ("Kamu itu siapa?").</p>
           <select id="auth-account" class="demo-select" style="margin-bottom:10px;">
-            <option value="andi">Andi (Role: mahasiswa)</option>
-            <option value="sari">Sari (Role: mahasiswa)</option>
+            <option value="khatarina">Khatarina (Role: mahasiswa)</option>
+            <option value="arya">Arya (Role: mahasiswa)</option>
             <option value="admin">Admin Kampus (Role: admin)</option>
           </select>
           <div style="display:flex;gap:8px;">
@@ -55,7 +55,7 @@ window.AuthDemo = (function () {
   }
 
   function loginSuccess() {
-    const sel = document.getElementById('auth-account')?.value || 'andi';
+    const sel = document.getElementById('auth-account')?.value || 'khatarina';
     currentUser = accounts[sel];
     setResult(true, `AuthN Berhasil: Selamat datang, ${currentUser.name} (role: ${currentUser.role}). Silakan uji akses fitur di Tahap 2.`);
     renderStatus();

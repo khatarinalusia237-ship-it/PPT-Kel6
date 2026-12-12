@@ -1,5 +1,5 @@
 // ==========================================================================
-// SPEAKER NOTES DRAWER & DATA (23 SLIDES)
+// SPEAKER NOTES DRAWER & DATA (35 FINAL SLIDES)
 // ==========================================================================
 
 window.SpeakerNotes = (function () {
@@ -7,12 +7,12 @@ window.SpeakerNotes = (function () {
 
   const notesData = [
     { duration: '1 menit', text: 'Slide 1 (Cover): Selamat datang pada presentasi Kelompok 6 Sistem Terdistribusi mengenai API Security, OAuth 2.0, dan JWT.' },
-    { duration: '1.5 menit', text: 'Slide 2 (Pembukaan): Studi kasus nyata aplikasi kampus—Andi mengubah /api/invoices/101 menjadi 102 dan melihat tagihan Sari. Inilah BOLA (OWASP API1).' },
+    { duration: '1.5 menit', text: 'Slide 2 (Pembukaan): Studi kasus nyata aplikasi kampus—Khatarina mengubah /api/invoices/101 menjadi 102 dan melihat tagihan Arya. Inilah BOLA (OWASP API1).' },
     { duration: '1 menit', text: 'Slide 3 (Pembatas Bagian 1): Pengenalan API Security dan 5 alasan mengapa keamanan API penting.' },
     { duration: '2 menit', text: 'Slide 4 (OWASP API Top 10): Peta 10 risiko keamanan API 2023. Fokus utama kita adalah API1 (BOLA), API2 (AuthN), API3, dan API5.' },
     { duration: '2 menit', text: 'Slide 5 (AuthN vs AuthZ): Bedakan Autentikasi (401) dan Otorisasi (403) dengan analogi HP. Klik tombol Demo AuthN vs AuthZ untuk simulasi.' },
     { duration: '1.5 menit', text: 'Slide 6 (BOLA): Penjelasan celah BOLA, contoh HTTP request/response rentan, serta contoh di domain rumah sakit & marketplace. Coba Simulasi BOLA.' },
-    { duration: '2 menit', text: 'Slide 7 (Diagram Serangan BOLA): Urutan 8 langkah interaksi App Andi, API Server, dan Database. Perhatikan langkah ke-6 yang hilang.' },
+    { duration: '2 menit', text: 'Slide 7 (Diagram Serangan BOLA): Urutan 8 langkah interaksi App Khatarina, API Server, dan Database. Perhatikan langkah ke-6 yang hilang.' },
     { duration: '2 menit', text: 'Slide 8 (Mitigasi BOLA): 6 cara pencegahan BOLA dan perbandingan kode Node.js/Express versi rentan vs versi aman (cek ownerId: req.user.sub).' },
     { duration: '1.5 menit', text: 'Slide 9 (Failure Scenario): Skenario skrip enumerasi ID 1..5000—apa yang gagal, dampak, cara mendeteksi, dan cara menangani.' },
     { duration: '1 menit', text: 'Slide 10 (Pembatas Bagian 2): Masuk ke OAuth 2.0—bagaimana aplikasi mendapat izin terbatas tanpa memegang password pengguna.' },
@@ -28,8 +28,31 @@ window.SpeakerNotes = (function () {
     { duration: '2 menit', text: 'Slide 20 (Penyatuan 3 Materi): 6 langkah dari login hingga cek pemilik + benang merah dengan Message Queue, Pub/Sub, dan Event-Driven.' },
     { duration: '1.5 menit', text: 'Slide 21 (Trade-off): Manfaat, biaya/keterbatasan, dan alternatif untuk API Security, OAuth 2.0, dan JWT.' },
     { duration: '1 menit', text: 'Slide 22 (Simpulan): Tiga hal wajib diingat dan urutan aman: Autentikasi > Token (OAuth/JWT) > Validasi > Otorisasi per objek.' },
-    { duration: '3 menit', text: 'Slide 23 (Kuis): Ajak audiens menjawab langsung 5 soal pilihan ganda (soal 2 dan 4 berbasis kasus) pada layar.' }
+    { duration: '3 menit', text: 'Slide 23 (Kuis): Ajak audiens menjawab langsung 5 soal pilihan ganda (soal 2 dan 4 berbasis kasus) pada layar.' },
+    { duration: '1 menit', text: 'Slide 24 (Tujuan Pembelajaran): Jelaskan kemampuan yang diharapkan dan urutan belajar dari dasar API sampai mitigasi.' },
+    { duration: '2 menit', text: 'Slide 25 (Dasar API): Bahas alur client-server, endpoint dan method, bagian request, serta response minimum.' },
+    { duration: '1.5 menit', text: 'Slide 26 (Aset dan Ancaman): Minta audiens menghubungkan aset yang dilindungi dengan ancaman, kerentanan, dan dampaknya.' },
+    { duration: '1.5 menit', text: 'Slide 27 (Scope dan Consent): Tegaskan bahwa scope membatasi jenis akses, tetapi API tetap harus memeriksa izin objek.' },
+    { duration: '2 menit', text: 'Slide 28 (PKCE): Jelaskan verifier acak, challenge S256, code sekali pakai, dan penolakan pertukaran jika verifier tidak cocok atau code kedaluwarsa/digunakan ulang.' },
+    { duration: '1.5 menit', text: 'Slide 29 (Siklus Token): Bahas access token, refresh token, penyimpanan, rotasi, dan pencabutan.' },
+    { duration: '1.5 menit', text: 'Slide 30 (Web dan Native): Bandingkan pola client, redirect URI, state, PKCE, dan perlindungan secret.' },
+    { duration: '1.5 menit', text: 'Slide 31 (JWT Claims): Jelaskan iss, sub, aud, exp, nbf, iat, scope, dan jti serta validasi yang harus dilakukan server.' },
+    { duration: '1.5 menit', text: 'Slide 32 (Decode dan Validasi): Tekankan bahwa payload dapat dibaca dan decode saja bukan verifikasi signature.' },
+    { duration: '2 menit', text: 'Slide 33 (Penyatuan 3 Materi): Telusuri enam langkah dari login hingga pemeriksaan kepemilikan dan hubungkan dengan Message Queue, Pub/Sub, serta Event-Driven.' },
+    { duration: '2 menit', text: 'Slide 29 (Referensi): Tunjukkan 15 sumber primer, standar, karya ilmiah, pedoman, dan buku untuk tindak lanjut.' },
+    { duration: '1 menit', text: 'Slide 30 (Penutup): Ucapkan terima kasih kepada audiens, lalu bacakan pantun: “Pergi ke taman memetik melati, burung merpati hinggap di dahan. OAuth dan JWT menjaga identitas diri, hak akses terjaga, data pun aman.”' }
   ];
+  // Keep notes aligned with the final slide order assembled in slides.js.
+  const noteOrder = [
+    0, 1, 23, 2, 24, 25, 3, 4, 5, 6, 7, 8, 9, 10, 11, 26,
+    12, 27, 28, 29, 13, 14, 15, 16, 30, 31, 17, 18, 19, 32,
+    20, 21, 22, 33, 34
+  ];
+  const orderedNotes = noteOrder.map((sourceIndex) => {
+    const note = notesData[sourceIndex];
+    if (!note) throw new Error(`Missing speaker note at source index ${sourceIndex}.`);
+    return note;
+  });
 
   function init() {
     const btnNotes = document.getElementById('btn-notes');
@@ -51,14 +74,14 @@ window.SpeakerNotes = (function () {
   }
 
   function update(index) {
-    const note = notesData[index];
+    const note = orderedNotes[index];
     if (!note) return;
     const titleEl = document.getElementById('notes-slide-title');
     const durEl = document.getElementById('notes-duration');
     const bodyEl = document.getElementById('notes-content');
-    if (titleEl) titleEl.textContent = `Slide ${index + 1} / ${notesData.length}`;
+    if (titleEl) titleEl.textContent = `Slide ${index + 1} / ${orderedNotes.length}`;
     if (durEl) durEl.textContent = `Est. ${note.duration}`;
-    if (bodyEl) bodyEl.textContent = note.text;
+    if (bodyEl) bodyEl.textContent = note.text.replace(/^Slide \d+/, `Slide ${index + 1}`);
   }
 
   return { init, toggle, close, update };

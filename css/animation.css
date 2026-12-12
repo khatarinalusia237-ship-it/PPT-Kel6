@@ -54,6 +54,33 @@
   }
 }
 
+@keyframes slideBackgroundDrift {
+  from {
+    transform: scale(1) translate3d(-1.2%, -0.5%, 0);
+  }
+  to {
+    transform: scale(1.12) translate3d(1.2%, 0.8%, 0);
+  }
+}
+
+@keyframes spiderTraverse {
+  from {
+    transform: translateX(0) rotate(-8deg);
+  }
+  to {
+    transform: translateX(120vw) rotate(8deg);
+  }
+}
+
+@keyframes avatarBob {
+  0%, 100% {
+    transform: translateY(0) rotate(-2deg);
+  }
+  50% {
+    transform: translateY(-9px) rotate(2deg);
+  }
+}
+
 .animate-slide-in {
   animation: fadeInSlide 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
@@ -71,6 +98,18 @@
   animation: dashFlow 1.2s linear infinite;
 }
 
+@media (prefers-reduced-motion: reduce) {
+  .slide-background,
+  .moving-spider,
+  .buto-avatar,
+  .slide-animal,
+  .cover-circle-r1,
+  .cover-circle-r3,
+  .cover-icon-bubble {
+    animation: none !important;
+  }
+}
+
 /* Staggered reveal for child elements */
 .stagger > * {
   opacity: 0;
@@ -83,4 +122,3 @@
 .stagger > *:nth-child(4) { animation-delay: 0.26s; }
 .stagger > *:nth-child(5) { animation-delay: 0.33s; }
 .stagger > *:nth-child(6) { animation-delay: 0.40s; }
-

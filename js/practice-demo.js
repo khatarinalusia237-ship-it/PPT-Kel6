@@ -164,6 +164,40 @@ window.PracticeDemo = (function () {
         }
       ]
     },
+    'oauth-security': {
+      title: 'Simulasi Alur OAuth yang Aman',
+      prompt: 'Uji persetujuan, PKCE, scope, dan siklus token dalam satu alur.',
+      choices: [
+        {
+          label: 'Scope minimum + consent',
+          request: 'Authorization request: scope=orders:read\nPengguna menyetujui akses',
+          status: 'CODE DITERBITKAN',
+          response: 'Authorization Server mengirim code ke redirect URI terdaftar',
+          lesson: 'Minta izin minimum dan lanjutkan hanya setelah persetujuan pengguna.'
+        },
+        {
+          label: 'PKCE verifier cocok',
+          request: 'challenge = S256(verifier)\nPOST /token: code + verifier',
+          status: '200 OK',
+          response: '{ "access_token": "issued-for-this-client" }',
+          lesson: 'Verifier mengikat penukaran authorization code kepada client yang memulai alur.'
+        },
+        {
+          label: 'Scope tidak cukup',
+          request: 'Token scope: orders:read\nPOST /api/orders',
+          status: '403 Forbidden',
+          response: '{ "error": "insufficient_scope" }',
+          lesson: 'Token valid tidak boleh menjalankan operasi di luar scope yang diberikan.'
+        },
+        {
+          label: 'Refresh token dicabut',
+          request: 'POST /token\nrefresh token: revoked',
+          status: '401 Unauthorized',
+          response: 'Token baru tidak diterbitkan; pengguna perlu login ulang',
+          lesson: 'Simpan refresh token dengan aman, rotasikan bila tersedia, dan hormati pencabutan.'
+        }
+      ]
+    },
     'oauth-client': {
       title: 'Pilih Pola Client OAuth',
       prompt: 'Pilih rancangan client untuk melihat praktik yang aman.',
@@ -269,6 +303,40 @@ window.PracticeDemo = (function () {
           status: 'DATA TERPAPAR',
           response: 'Pemegang token dapat membaca payload',
           lesson: 'JWS ditandatangani, bukan dienkripsi. Gunakan JWE bila memang memerlukan enkripsi.'
+        }
+      ]
+    },
+    'jwt-review': {
+      title: 'Uji Claims dan Validasi JWT',
+      prompt: 'Lihat mengapa payload yang terbaca belum cukup untuk mempercayai JWT.',
+      choices: [
+        {
+          label: 'Decode payload',
+          request: 'Base64URL decode bagian kedua JWT',
+          status: 'HANYA DIBACA',
+          response: '{ "sub": "khatarina", "aud": "orders-api" }',
+          lesson: 'Decode hanya membaca claims; signature belum diverifikasi.'
+        },
+        {
+          label: 'Signature dan claims sesuai',
+          request: 'signature valid\niss=auth.kampus.id\naud=orders-api\nexp=masih berlaku',
+          status: 'TOKEN VALID',
+          response: 'Lanjutkan pemeriksaan scope dan otorisasi objek',
+          lesson: 'Validasi signature, issuer, audience, dan waktu token sebelum menggunakannya.'
+        },
+        {
+          label: 'Audience salah atau token kedaluwarsa',
+          request: 'aud=billing-api atau exp=waktu lampau',
+          status: '401 Unauthorized',
+          response: '{ "error": "invalid_token" }',
+          lesson: 'Tolak token yang ditujukan untuk API lain atau sudah melewati batas berlaku.'
+        },
+        {
+          label: 'Simpan rahasia di payload JWS',
+          request: '{ "password": "...", "medical_record": "..." }',
+          status: 'DATA DAPAT DIBACA',
+          response: 'JWS ditandatangani, bukan dienkripsi',
+          lesson: 'Jangan taruh rahasia di JWS; gunakan enkripsi hanya jika kebutuhan kerahasiaan memang ada.'
         }
       ]
     },

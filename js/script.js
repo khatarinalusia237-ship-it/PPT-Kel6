@@ -5,19 +5,19 @@
 window.DemoManager = (function () {
   const registry = {
     bola: {
-      badge: 'DEMO 1 • SLIDE 9–12 (API SECURITY)',
+      badge: 'DEMO 1 • SLIDE 8–11 (API SECURITY)',
       title: 'Simulasi Serangan BOLA: Mode Rentan vs Mode Aman',
       render: () => window.BolaDemo?.getTemplate(),
       mount: () => window.BolaDemo?.init()
     },
     oauth: {
-      badge: 'DEMO 2 • SLIDE 17–21 (OAUTH 2.0)',
+      badge: 'DEMO 2 • SLIDE 16–18 (OAUTH 2.0)',
       title: 'OAuth 2.0 Authorization Code + PKCE Simulator',
       render: () => window.OAuthDemo?.getTemplate(),
       mount: () => window.OAuthDemo?.init()
     },
     jwt: {
-      badge: 'DEMO 3 • SLIDE 23–28 (JWT)',
+      badge: 'DEMO 3 • SLIDE 20–24 (JWT)',
       title: 'JWT Playground + Validator (Web Crypto HS256)',
       render: () => window.JwtPlayground?.getTemplate(),
       mount: () => window.JwtPlayground?.init()
