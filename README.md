@@ -28,7 +28,7 @@ Setiap halaman memiliki jaring dan beberapa avatar laba-laba yang bergerak melin
 Buka `index.html` di Google Chrome atau browser modern. Navigasi menggunakan tombol panah (`←` / `→`), `Space`, `Home`, dan `End`; tekan `F` untuk fullscreen dan `N` untuk catatan pembicara.
 Tombol musik `♫` di navigasi bawah mengaktifkan instrumen orisinal untuk transisi ke slide 2 dan penutup slide 26; audio dimulai setelah tombol diklik karena aturan autoplay browser.
 
-Presentasi web berisi 26 slide. Bagian JWT dimulai dengan pengantar pada slide 15 dan diikuti struktur, claims, decode, keamanan, serta validasi. Kuis berada di slide 24, referensi di slide 25, dan penutup di slide 26. Pantun penutup tersedia di Speaker Notes slide 26. Tombol JWT di navigasi atas langsung membuka slide 15; tombol Referensi membuka slide 25. Menu LAB/DEMO, Daftar Isi, dan Notes ditampilkan sebagai halaman penuh di tab yang sama. Simulasi lokal mencakup request API, BOLA/enumerasi, OAuth/PKCE, siklus token, JWT, dan skenario terpadu.
+Presentasi web berisi 26 slide. Bagian JWT dimulai dengan pengantar pada slide 15 dan diikuti struktur, claims, decode, keamanan, serta validasi. Kuis berada di slide 24, referensi di slide 25, dan penutup di slide 26. Pantun penutup tersedia di Speaker Notes slide 26. Tombol Referensi membuka slide 25. Menu LAB/DEMO, Daftar Isi, dan Notes ditampilkan sebagai halaman penuh di tab yang sama. Simulasi lokal mencakup request API, BOLA/enumerasi, OAuth/PKCE, siklus token, JWT, dan skenario terpadu.
 
 Panel Lab/Demo, Daftar Isi, dan Notes mengikuti tampilan visual deck. Slide referensi menyediakan 15 tautan ke panduan OWASP/Microsoft, standar RFC dan NIST, makalah akademik, serta buku API security.
 

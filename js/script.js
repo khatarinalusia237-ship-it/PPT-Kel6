@@ -187,10 +187,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
-  // JWT and quiz shortcuts use zero-based slide indexes.
-  document.getElementById('btn-jwt')?.addEventListener('click', () => {
-    window.PresentationNav.goTo(14);
-  });
+  // Quiz shortcut uses a zero-based slide index.
   document.getElementById('btn-kuis')?.addEventListener('click', () => {
     window.PresentationNav.goTo(23);
   });

@@ -1537,7 +1537,6 @@ HTTP/1.1 403 Forbidden</pre>
         pageNum: 19,
         dotIdx: 2,
         source: 'Sumber: RFC 7519; RFC 7518 (JWA); OWASP API2:2023',
-        demoBtn: demoTrigger('jwt', 'JWT Playground + Validator', 'trigger-purple'),
         body: `
           <div class="s19-grid">
             <div class="pdf-card" style="padding:22px 26px;display:flex;flex-direction:column;justify-content:flex-start;gap:16px;">
