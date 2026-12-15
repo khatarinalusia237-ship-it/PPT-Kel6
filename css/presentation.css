@@ -2505,6 +2505,31 @@
   opacity: 1;
 }
 
+/* Quiz answer feedback must stay visible over the global blue control theme. */
+#app #slide-canvas .pdf-slide .s23-opt-btn.opt-correct,
+#app #slide-canvas .pdf-slide .s23-opt-btn.opt-correct:hover:not(:disabled) {
+  background: #dcfce7 !important;
+  border-color: #16a34a !important;
+  color: #14532d !important;
+}
+
+#app #slide-canvas .pdf-slide .s23-opt-btn.opt-correct *,
+#app #slide-canvas .pdf-slide .s23-opt-btn.opt-correct:hover:not(:disabled) * {
+  color: #14532d !important;
+}
+
+#app #slide-canvas .pdf-slide .s23-opt-btn.opt-wrong,
+#app #slide-canvas .pdf-slide .s23-opt-btn.opt-wrong:hover:not(:disabled) {
+  background: #fee2e2 !important;
+  border-color: #c8102e !important;
+  color: #7f1d1d !important;
+}
+
+#app #slide-canvas .pdf-slide .s23-opt-btn.opt-wrong *,
+#app #slide-canvas .pdf-slide .s23-opt-btn.opt-wrong:hover:not(:disabled) * {
+  color: #7f1d1d !important;
+}
+
 #app #slide-canvas .anim-controls-bar {
   background: rgba(5, 24, 58, 0.9);
   border-color: rgba(112, 190, 255, 0.78);
